@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://unexgen.vercel.app/sitemap.xml',
+    sitemap: 'https://unexgentechnology.in/sitemap.xml',
   }
 }

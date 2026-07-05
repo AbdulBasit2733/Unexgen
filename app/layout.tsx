@@ -14,7 +14,7 @@ const inter = Inter({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://unexgen.vercel.app'),
+  metadataBase: new URL('https://unexgentechnology.in'),
   title: 'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
   description:
     'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact. India\'s trusted green cooling and renewable energy company.',
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
     description: 'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
-    url: 'https://unexgen.vercel.app',
+    url: 'https://unexgentechnology.in',
     siteName: 'Unexgen Technology',
     images: [
       {
@@ -67,6 +67,12 @@ export const metadata: Metadata = {
       'max-snippet': -1,
     },
   },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
+    description: 'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
+    images: ['/hero.png'],
+  },
 }
 
 export const viewport: Viewport = {
@@ -85,11 +91,11 @@ export default function RootLayout({
     '@graph': [
       {
         '@type': 'Organization',
-        '@id': 'https://unexgen.vercel.app/#organization',
+        '@id': 'https://unexgentechnology.in/#organization',
         name: 'Unexgen Technology Pvt. Ltd.',
-        url: 'https://unexgen.vercel.app',
-        logo: 'https://unexgen.vercel.app/icon.svg',
-        image: 'https://unexgen.vercel.app/hero.png',
+        url: 'https://unexgentechnology.in',
+        logo: 'https://unexgentechnology.in/icon.svg',
+        image: 'https://unexgentechnology.in/hero.png',
         description: 'Green cooling and renewable energy engineering for a sustainable future.',
         address: {
           '@type': 'PostalAddress',
@@ -114,12 +120,12 @@ export default function RootLayout({
       },
       {
         '@type': 'WebSite',
-        '@id': 'https://unexgen.vercel.app/#website',
-        url: 'https://unexgen.vercel.app',
+        '@id': 'https://unexgentechnology.in/#website',
+        url: 'https://unexgentechnology.in',
         name: 'Unexgen Technology Pvt. Ltd.',
         description: 'Green Cold Storage & Solar EPC Solutions',
         publisher: {
-          '@id': 'https://unexgen.vercel.app/#organization'
+          '@id': 'https://unexgentechnology.in/#organization'
         }
       }
     ]
