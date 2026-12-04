@@ -9,11 +9,11 @@ export default function manifest(): MetadataRoute.Manifest {
     description: 'Green Cold Storage & Solar EPC Solutions',
     start_url: '/',
     display: 'standalone',
-    background_color: '#ffffff',
-    theme_color: '#27C08D',
+    background_color: '#F2F0E9',
+    theme_color: '#0B3048',
     icons: [
       {
-        src: '/icon-dark-32x32.png',
+        src: '/favicon-32x32.png',
         sizes: '32x32',
         type: 'image/png',
       },
@@ -23,9 +23,9 @@ export default function manifest(): MetadataRoute.Manifest {
         type: 'image/png',
       },
       {
-        src: '/icon.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
+        src: '/android-chrome-512x512.png',
+        sizes: '512x512',
+        type: 'image/png',
       },
     ],
   }

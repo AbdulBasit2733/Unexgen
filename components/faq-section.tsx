@@ -1,11 +1,3 @@
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion'
-import { AnimateIn } from '@/components/animate-in'
-
 const faqs = [
   {
     q: 'What is Green Cold Storage?',
@@ -62,31 +54,16 @@ export function FaqSection() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
       <div className="mx-auto max-w-3xl px-4 md:px-6">
-        <AnimateIn animation="fade-up" className="text-center">
-          <span className="section-eyebrow">FAQ</span>
-          <h2 className="mt-3 font-heading text-3xl font-bold text-balance text-foreground md:text-4xl">
-            Frequently Asked Questions
-          </h2>
-        </AnimateIn>
-
-        <AnimateIn animation="fade-up" delay={200}>
-          <Accordion type="single" collapsible className="mt-10 w-full">
-            {faqs.map((faq, i) => (
-              <AccordionItem
-                key={faq.q}
-                value={`item-${i}`}
-                className="border-b border-border"
-              >
-                <AccordionTrigger className="text-left font-heading text-base font-semibold text-foreground hover:text-primary hover:no-underline transition-colors">
-                  {faq.q}
-                </AccordionTrigger>
-                <AccordionContent className="leading-relaxed text-muted-foreground">
-                  {faq.a}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </AnimateIn>
+        <p className="kicker">FAQ</p>
+        <h2>Frequently asked questions</h2>
+        <div className="mt-8">
+          {faqs.map((faq) => (
+            <details key={faq.q} className="border-b border-border py-4">
+              <summary className="font-semibold">{faq.q}</summary>
+              <p className="mt-3">{faq.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   )

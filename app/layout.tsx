@@ -1,23 +1,20 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Poppins, Inter } from 'next/font/google'
+import { SiteHeader } from '@/components/site-header'
+import { SiteFooter } from '@/components/site-footer'
+import { WhatsappFloat } from '@/components/whatsapp-float'
 import './globals.css'
+import { Geist } from "next/font/google";
+import { cn } from "@/lib/utils";
 
-const poppins = Poppins({
-  variable: '--font-heading',
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
-})
-const inter = Inter({
-  variable: '--font-body',
-  subsets: ['latin'],
-})
+const geist = Geist({subsets:['latin'],variable:'--font-sans'});
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://unexgentechnology.in'),
-  title: 'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
+  title:
+    'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
   description:
-    'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact. India\'s trusted green cooling and renewable energy company.',
+    "Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact. India's trusted green cooling and renewable energy company.",
   keywords: [
     'Cold Storage Company India',
     'Solar Cold Storage Solutions',
@@ -41,13 +38,15 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title: 'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
-    description: 'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
+    title:
+      'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
+    description:
+      'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
     url: 'https://unexgentechnology.in',
     siteName: 'Unexgen Technology',
     images: [
       {
-        url: '/hero.png', // Fallback to hero image for og:image
+        url: '/images/project-coldstorage.png', // Fallback to hero image for og:image
         width: 1200,
         height: 630,
         alt: 'Unexgen Technology - Green Cold Storage and Solar EPC',
@@ -69,14 +68,16 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
-    description: 'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
-    images: ['/hero.png'],
+    title:
+      'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
+    description:
+      'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
+    images: ['/images/project-coldstorage.png'],
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#27C08D',
+  themeColor: '#0B3048',
   width: 'device-width',
   initialScale: 1,
 }
@@ -94,29 +95,30 @@ export default function RootLayout({
         '@id': 'https://unexgentechnology.in/#organization',
         name: 'Unexgen Technology Pvt. Ltd.',
         url: 'https://unexgentechnology.in',
-        logo: 'https://unexgentechnology.in/icon.svg',
-        image: 'https://unexgentechnology.in/hero.png',
-        description: 'Green cooling and renewable energy engineering for a sustainable future.',
+        logo: 'https://unexgentechnology.in/android-chrome-192x192.png',
+        image: 'https://unexgentechnology.in/images/project-coldstorage.png',
+        description:
+          'Green cooling and renewable energy engineering for a sustainable future.',
         address: {
           '@type': 'PostalAddress',
           streetAddress: 'Chikalthana MIDC, Naregaon',
           addressLocality: 'Chhatrapati Sambhajinagar (Aurangabad)',
           addressRegion: 'Maharashtra',
           postalCode: '431001',
-          addressCountry: 'IN'
+          addressCountry: 'IN',
         },
         contactPoint: {
           '@type': 'ContactPoint',
           telephone: '+91-7972745051',
           contactType: 'customer service',
           email: 'office.unexgentechnology@gmail.com',
-          availableLanguage: ['English', 'Hindi', 'Marathi']
+          availableLanguage: ['English', 'Hindi', 'Marathi'],
         },
         sameAs: [
           'https://linkedin.com',
           'https://facebook.com',
-          'https://instagram.com'
-        ]
+          'https://instagram.com',
+        ],
       },
       {
         '@type': 'WebSite',
@@ -125,14 +127,14 @@ export default function RootLayout({
         name: 'Unexgen Technology Pvt. Ltd.',
         description: 'Green Cold Storage & Solar EPC Solutions',
         publisher: {
-          '@id': 'https://unexgentechnology.in/#organization'
-        }
-      }
-    ]
+          '@id': 'https://unexgentechnology.in/#organization',
+        },
+      },
+    ],
   }
 
   return (
-    <html lang="en" className={`light ${poppins.variable} ${inter.variable} bg-background`}>
+    <html lang="en" className={cn("light bg-background", "font-sans", geist.variable)}>
       <head>
         <script
           type="application/ld+json"
@@ -140,7 +142,10 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased">
+        <SiteHeader />
         {children}
+        <SiteFooter />
+        <WhatsappFloat />
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
