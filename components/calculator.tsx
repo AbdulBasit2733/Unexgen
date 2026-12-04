@@ -1,31 +1,41 @@
 'use client'
 import { useState } from 'react'
+import { ArrowUpRight, Copy, Check } from 'lucide-react'
 import type { Kind } from '@/lib/catalogue'
 import { defaults, fields, size, estimateText } from '@/lib/sizing'
 import { whatsapp } from '@/lib/contact'
 import { SizingPreview } from './sizing-preview'
 
 export function Calculator({ kind, name }: { kind: Kind; name: string }) {
-  const [values, setValues] = useState(() => defaults(kind)),
-    [contact, setContact] = useState(''),
-    [copy, setCopy] = useState('')
+  const [values, setValues] = useState(() => defaults(kind))
+  const [contact, setContact] = useState('')
+  const [copy, setCopy] = useState('')
   const result = size(kind, values)
   const message =
     'model' in result ? estimateText(name, kind, values, result, contact) : ''
+
   return (
     <section id="calculator" className="section">
       <div className="wrap">
-        <p className="kicker">Project sizing</p>
-        <h2>{name} calculator</h2>
-        <p>
-          Enter your site conditions for a preliminary engineering estimate.
-        </p>
+        <div className="section-head">
+          <div className="section-head-copy">
+            <p className="kicker">Project sizing</p>
+            <h2>{name} calculator</h2>
+            <p>
+              Enter your site conditions in metric units for a preliminary
+              engineering estimate.
+            </p>
+          </div>
+        </div>
+
         <div className="calc">
           <div className="fields">
             {fields[kind].map((f) => (
               <label key={f.key}>
-                {f.label}
-                {f.unit ? ' (' + f.unit + ')' : ''}
+                <span>
+                  {f.label}
+                  {f.unit ? ' (' + f.unit + ')' : ''}
+                </span>
                 {f.choices ? (
                   <select
                     value={values[f.key]}
@@ -58,6 +68,7 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
               <textarea
                 value={contact}
                 maxLength={600}
+                placeholder="Commodity details, site location or operating notes..."
                 onChange={(e) => {
                   setContact(e.target.value)
                   setCopy('')
@@ -65,13 +76,21 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
               />
             </label>
           </div>
+
           <div>
             {'error' in result ? (
-              <p role="status">{result.error}</p>
+              <p
+                role="status"
+                className="rounded-md border border-destructive/40 bg-secondary p-4 font-medium text-destructive"
+              >
+                {result.error}
+              </p>
             ) : (
               <>
                 <SizingPreview model={result.model} />
-                <output aria-live="polite">{result.outputs.join(' · ')}</output>
+                <output aria-live="polite">
+                  {result.outputs.join(' | ')}
+                </output>
                 <p className="fine">{result.assumptions}</p>
                 <div className="actions">
                   <a
@@ -80,9 +99,12 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Send estimate via WhatsApp ↗
+                    Send estimate via WhatsApp{' '}
+                    <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                   <button
+                    type="button"
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-[var(--border-strong)]"
                     onClick={async () => {
                       try {
                         await navigator.clipboard.writeText(message)
@@ -92,15 +114,28 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                       }
                     }}
                   >
+                    {copy === 'Copied estimate.' ? (
+                      <Check size={15} aria-hidden="true" />
+                    ) : (
+                      <Copy size={15} aria-hidden="true" />
+                    )}
                     Copy estimate
                   </button>
                 </div>
-                <small>Press Send in WhatsApp to share this estimate.</small>
-                <p role="status">{copy}</p>
+                <small className="mt-3 block">
+                  Press Send in WhatsApp to share this estimate with our
+                  engineers.
+                </small>
+                {copy && (
+                  <p role="status" className="mt-2 text-sm font-semibold">
+                    {copy}
+                  </p>
+                )}
                 {copy.startsWith('Select') && (
                   <textarea
                     readOnly
                     aria-label="Estimate to copy"
+                    className="mt-2"
                     value={message}
                     onFocus={(e) => e.target.select()}
                   />

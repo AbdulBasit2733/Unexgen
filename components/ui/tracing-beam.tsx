@@ -13,114 +13,95 @@ export const TracingBeam = ({
   const ref = useRef<HTMLDivElement>(null)
   const { scrollYProgress } = useScroll({
     target: ref,
-    offset: ['start start', 'end start'],
+    offset: ['start center', 'end center'],
   })
 
   const contentRef = useRef<HTMLDivElement>(null)
   const [svgHeight, setSvgHeight] = useState(0)
 
   useEffect(() => {
-    if (contentRef.current) {
-      setSvgHeight(contentRef.current.offsetHeight)
-    }
+    const node = contentRef.current
+    if (!node) return
+    const update = () => setSvgHeight(node.offsetHeight)
+    update()
+    const observer = new ResizeObserver(update)
+    observer.observe(node)
+    return () => observer.disconnect()
   }, [])
 
   const y1 = useSpring(
-    useTransform(scrollYProgress, [0, 0.8], [50, svgHeight]),
+    useTransform(scrollYProgress, [0, 0.85], [40, Math.max(svgHeight, 120)]),
     {
-      stiffness: 500,
-      damping: 90,
+      stiffness: 420,
+      damping: 85,
     },
   )
   const y2 = useSpring(
-    useTransform(scrollYProgress, [0, 1], [50, svgHeight - 200]),
+    useTransform(
+      scrollYProgress,
+      [0, 1],
+      [40, Math.max(svgHeight - 160, 60)],
+    ),
     {
-      stiffness: 500,
-      damping: 90,
+      stiffness: 420,
+      damping: 85,
     },
   )
 
   return (
     <motion.div
       ref={ref}
-      className={cn('relative mx-auto h-full w-full max-w-4xl', className)}
+      className={cn('relative mx-auto h-full w-full', className)}
     >
       <div
         aria-hidden="true"
-        className="absolute top-3 -left-7 motion-reduce:hidden"
+        className="absolute top-3 -left-6 motion-reduce:hidden max-sm:hidden"
       >
         <motion.div
-          transition={{
-            duration: 0.2,
-            delay: 0.5,
-          }}
-          animate={{
-            boxShadow:
-              scrollYProgress.get() > 0
-                ? 'none'
-                : 'rgba(0, 0, 0, 0.24) 0px 3px 8px',
-          }}
-          className="border-border ml-[27px] flex h-4 w-4 items-center justify-center rounded-full border shadow-sm"
+          transition={{ duration: 0.2 }}
+          style={{ boxShadow: 'var(--shadow-sm)' }}
+          className="ml-[19px] flex h-4 w-4 items-center justify-center rounded-full border border-border bg-card"
         >
-          <motion.div
-            transition={{
-              duration: 0.2,
-              delay: 0.5,
-            }}
-            animate={{
-              backgroundColor:
-                scrollYProgress.get() > 0 ? 'white' : 'var(--primary)',
-              borderColor: scrollYProgress.get() > 0 ? 'white' : 'var(--brand)',
-            }}
-            className="h-2 w-2 rounded-full border border-neutral-300 bg-white"
-          />
+          <span className="h-2 w-2 rounded-full bg-primary" />
         </motion.div>
-        <svg
-          viewBox={`0 0 20 ${svgHeight}`}
-          width="20"
-          height={svgHeight} // Set the SVG height
-          className="ml-4 block"
-          aria-hidden="true"
-        >
-          <motion.path
-            d={`M 1 0V -36 l 18 24 V ${svgHeight * 0.8} l -18 24V ${svgHeight}`}
-            fill="none"
-            stroke="var(--brand)"
-            strokeOpacity="0.16"
-            transition={{
-              duration: 10,
-            }}
-          ></motion.path>
-          <motion.path
-            d={`M 1 0V -36 l 18 24 V ${svgHeight * 0.8} l -18 24V ${svgHeight}`}
-            fill="none"
-            stroke="url(#gradient)"
-            strokeWidth="1.25"
-            className="motion-reduce:hidden"
-            transition={{
-              duration: 10,
-            }}
-          ></motion.path>
-          <defs>
-            <motion.linearGradient
-              id="gradient"
-              gradientUnits="userSpaceOnUse"
-              x1="0"
-              x2="0"
-              y1={y1} // set y1 for gradient
-              y2={y2} // set y2 for gradient
-            >
-              <stop stopColor="var(--brand)" stopOpacity="0"></stop>
-              <stop stopColor="var(--brand)"></stop>
-              <stop offset="0.325" stopColor="var(--brand)"></stop>
-              <stop
-                offset="1"
-                stopColor="var(--primary)"
-                stopOpacity="0"
-              ></stop>
-            </motion.linearGradient>
-          </defs>
-        </svg>
+        {svgHeight > 0 && (
+          <svg
+            viewBox={`0 0 20 ${svgHeight}`}
+            width="20"
+            height={svgHeight}
+            className="ml-2 block"
+            aria-hidden="true"
+          >
+            <motion.path
+              d={`M 1 0V -36 l 18 24 V ${svgHeight * 0.8} l -18 24V ${svgHeight}`}
+              fill="none"
+              stroke="var(--brand)"
+              strokeOpacity="0.16"
+            />
+            <motion.path
+              d={`M 1 0V -36 l 18 24 V ${svgHeight * 0.8} l -18 24V ${svgHeight}`}
+              fill="none"
+              stroke="url(#tracing-beam-gradient)"
+              strokeWidth="1.75"
+              className="motion-reduce:hidden"
+            />
+            <defs>
+              <motion.linearGradient
+                id="tracing-beam-gradient"
+                gradientUnits="userSpaceOnUse"
+                x1="0"
+                x2="0"
+                y1={y1}
+                y2={y2}
+              >
+                <stop stopColor="var(--brand)" stopOpacity="0" />
+                <stop stopColor="var(--brand)" />
+                <stop offset="0.45" stopColor="var(--primary)" />
+                <stop offset="1" stopColor="var(--primary)" stopOpacity="0" />
+              </motion.linearGradient>
+            </defs>
+          </svg>
+        )}
       </div>
       <div ref={contentRef}>{children}</div>
     </motion.div>

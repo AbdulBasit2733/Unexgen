@@ -122,3 +122,21 @@ export const quotePath = (service: string, product = '') =>
   '/?' +
   new URLSearchParams({ service, ...(product ? { product } : {}) }) +
   '#contact'
+
+export function resolvePrefill(search: string): {
+  service: string
+  product: string
+} {
+  const q = new URLSearchParams(search)
+  const matchedService = services.find((s) => s.slug === q.get('service'))
+  if (!matchedService) {
+    return { service: '', product: '' }
+  }
+  const matchedProduct = products.find(
+    (p) => p.title === q.get('product') && p.service === matchedService.slug,
+  )
+  return {
+    service: matchedService.slug,
+    product: matchedProduct?.title || '',
+  }
+}

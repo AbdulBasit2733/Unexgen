@@ -4,10 +4,14 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsappFloat } from '@/components/whatsapp-float'
 import './globals.css'
-import { Geist } from "next/font/google";
-import { cn } from "@/lib/utils";
+import { Inter } from 'next/font/google'
+import { cn } from '@/lib/utils'
 
-const geist = Geist({subsets:['latin'],variable:'--font-sans'});
+const inter = Inter({
+  subsets: ['latin'],
+  display: 'swap',
+  variable: '--font-inter',
+})
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://unexgentechnology.in'),
@@ -134,7 +138,10 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="en" className={cn("light bg-background", "font-sans", geist.variable)}>
+    <html
+      lang="en"
+      className={cn('light bg-background font-sans', inter.variable)}
+    >
       <head>
         <script
           type="application/ld+json"

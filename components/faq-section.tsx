@@ -1,3 +1,6 @@
+import { ArrowUpRight, Plus } from 'lucide-react'
+import { SpotlightCard } from './ui/spotlight-card'
+
 const faqs = [
   {
     q: 'What is Green Cold Storage?',
@@ -5,7 +8,7 @@ const faqs = [
   },
   {
     q: 'How much energy can be saved?',
-    a: 'Our integrated solar and smart cooling systems typically reduce grid consumption by 20–30%, with significant diesel savings of 3,000–4,000 liters per year for facilities that previously relied on backup generators.',
+    a: 'Our integrated solar and smart cooling systems typically reduce grid consumption by 20 to 30%, with diesel savings of 3,000 to 4,000 liters per year for facilities that previously relied on backup generators.',
   },
   {
     q: 'What is Thermal Energy Storage?',
@@ -13,11 +16,11 @@ const faqs = [
   },
   {
     q: 'Do you provide Solar EPC services?',
-    a: 'Yes. We offer complete Solar EPC including rooftop solar plants, ground-mounted projects, hybrid solar systems and solar monitoring solutions, fully integrated with your cooling infrastructure.',
+    a: 'Yes. We offer complete Solar EPC including rooftop solar plants, ground-mounted projects, hybrid solar systems and solar monitoring solutions, integrated directly with your cooling infrastructure.',
   },
   {
     q: 'Do you handle complete project execution?',
-    a: 'Absolutely. We manage everything from design and engineering to installation, commissioning and ongoing support, so you have a single accountable partner throughout.',
+    a: 'Yes. We manage everything from design and engineering to installation, commissioning and ongoing support, so you have a single accountable partner throughout.',
   },
   {
     q: 'Is government subsidy support available?',
@@ -29,10 +32,11 @@ const faqs = [
   },
   {
     q: 'Do you offer AMC and maintenance?',
-    a: 'Yes. We provide long-term support and Annual Maintenance Contracts (AMC) to ensure your systems run reliably and efficiently for their full lifespan.',
+    a: 'Yes. We provide long-term support and Annual Maintenance Contracts (AMC) to keep your systems running reliably and efficiently across their operating lifespan.',
   },
 ]
 
+// Server component built on native <details>: every answer is reachable without JavaScript.
 export function FaqSection() {
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -48,21 +52,52 @@ export function FaqSection() {
   }
 
   return (
-    <section className="bg-secondary py-20 md:py-28">
+    <section id="faq" className="band">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <div className="mx-auto max-w-3xl px-4 md:px-6">
-        <p className="kicker">FAQ</p>
-        <h2>Frequently asked questions</h2>
-        <div className="mt-8">
-          {faqs.map((faq) => (
-            <details key={faq.q} className="border-b border-border py-4">
-              <summary className="font-semibold">{faq.q}</summary>
-              <p className="mt-3">{faq.a}</p>
-            </details>
-          ))}
+      <div className="wrap">
+        <div className="bento-12 items-start">
+          <div className="col-span-12 lg:sticky lg:top-28 lg:col-span-4">
+            <SpotlightCard variant="dark">
+              <div>
+                <p className="kicker">FAQ</p>
+                <h2>Frequently asked questions</h2>
+                <p className="mt-3 text-[var(--muted-on-dark)]">
+                  Answers on solar cold rooms, thermal storage buffering,
+                  subsidies and turnkey EPC execution. Have site-specific
+                  dimensions ready?
+                </p>
+              </div>
+              <div className="actions mt-2">
+                <a className="cta" href="#contact">
+                  Ask an engineer <ArrowUpRight size={16} aria-hidden="true" />
+                </a>
+              </div>
+            </SpotlightCard>
+          </div>
+
+          <div className="col-span-12 lg:col-span-8">
+            <div className="faq-list">
+              {faqs.map((faq, idx) => (
+                <details
+                  key={faq.q}
+                  name="faq"
+                  open={idx === 0}
+                  className="faq-item"
+                >
+                  <summary className="faq-trigger">
+                    <span>{faq.q}</span>
+                    <span className="faq-trigger-icon" aria-hidden="true">
+                      <Plus size={16} />
+                    </span>
+                  </summary>
+                  <p className="faq-panel-body">{faq.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
