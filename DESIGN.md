@@ -55,7 +55,7 @@ Write in direct, reassuring, accountable English for Unexgen's Indian industrial
 
 ## Layout and spacing
 
-Use a centered fixed-max-width container of `1280px`. Use full-bleed section bands in the defined surface palette. On mobile, collapse multicolumn layouts to a single column with `20–24px` horizontal gutters. Follow the 4/8px spacing rhythm: 4, 8, 16, 24, and 32px component gutters; 64px standard section spacing; 96px large section spacing; 32px desktop page margin.
+Use a fluid full-width container capped at `1440px` (`w-full max-w-[1440px] mx-auto`). Use full-bleed section bands in the defined surface palette. On mobile, collapse multicolumn layouts to a single column with `20–24px` horizontal gutters. Follow the 4/8px spacing rhythm: 4, 8, 16, 24, and 32px component gutters; 64px standard section spacing; 96px large section spacing; 32px desktop page margin.
 
 ## Surfaces, shapes, and motion
 

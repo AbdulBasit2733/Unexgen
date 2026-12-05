@@ -3,7 +3,6 @@ import {
   ArrowUpRight,
   Clock,
   Cog,
-  Globe,
   Mail,
   MapPin,
   MessageCircle,
@@ -20,7 +19,6 @@ import { ProjectsSection } from "./projects-section";
 import { ApproachSection } from "./approach-section";
 import { CommitmentsSection } from "./commitments-section";
 import { FaqSection } from "./faq-section";
-import { ReadinessSection } from "./readiness-section";
 import { ManagedForm } from "./managed-form";
 import { companyProfile, salesEmail, whatsapp } from "@/lib/contact";
 
@@ -167,30 +165,6 @@ const teamMembers = [
   { name: "Danish Khan", role: "Team member" },
 ] as const;
 
-const engineeringUpdates = [
-  {
-    area: "HVAC & VRF Commissioning",
-    summary:
-      "Precision industrial ducting, water and oil chillers, and VRF commissioning engineered for demanding plant environments.",
-    href: "/services/hvac-solutions",
-    action: "View HVAC solutions",
-  },
-  {
-    area: "Cold Storage Systems",
-    summary:
-      "PUF insulated cold rooms and solar-integrated refrigeration engineering for agricultural and commercial storage.",
-    href: "/services/green-cold-storage",
-    action: "View cold storage",
-  },
-  {
-    area: "Solar EPC & Thermal Storage",
-    summary:
-      "Integrating industrial rooftop solar infrastructure with thermal energy storage and heat exchange systems.",
-    href: "/services/solar-epc",
-    action: "View Solar EPC",
-  },
-] as const;
-
 export function StitchMain() {
   return (
     <>
@@ -201,7 +175,7 @@ export function StitchMain() {
         data-scroll-state="service-showcase-transitions"
         className="py-16 lg:py-24 bg-surface"
       >
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
+        <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
             <h2
               data-design-text-token="display-md"
@@ -308,7 +282,7 @@ export function StitchMain() {
         data-scroll-state="manufacturing-exploded-view"
         className="py-16 lg:py-24 bg-neutral-card"
       >
-        <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+        <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
             <h2
               data-design-text-token="display-md"
@@ -356,7 +330,7 @@ export function StitchMain() {
       </SectionReveal>
 
       <SectionReveal id="industries" className="py-16 lg:py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
+        <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <h2
               data-design-text-token="display-md"
@@ -393,33 +367,10 @@ export function StitchMain() {
         </div>
       </SectionReveal>
 
-      <SectionReveal className="py-6 bg-surface border-y border-outline-variant overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-wrap items-center justify-between gap-4 text-dark-slate">
-          <span className="font-body text-body-md font-medium">
-            Industrial Manufacturing
-          </span>
-          <span
-            className="font-body text-body-md font-medium sm:border-l sm:border-outline-variant sm:pl-6"
-          >
-            HVAC &amp; Chiller Systems
-          </span>
-          <span
-            className="font-body text-body-md font-medium sm:border-l sm:border-outline-variant sm:pl-6"
-          >
-            20 MT Green Cold Storage
-          </span>
-          <span
-            className="font-body text-body-md font-medium sm:border-l sm:border-outline-variant sm:pl-6"
-          >
-            Solar EPC &amp; Thermal Storage
-          </span>
-        </div>
-      </SectionReveal>
-
       <ProjectsSection />
 
       <SectionReveal id="clients" className="py-16 lg:py-20 bg-neutral-card">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
+        <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <h2
               data-design-text-token="headline-lg"
@@ -443,7 +394,7 @@ export function StitchMain() {
       <SolarLab />
 
       <SectionReveal id="about" className="py-16 lg:py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
+        <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
             <div className="lg:col-span-6 flex flex-col gap-gutter-md">
               <h2
@@ -557,7 +508,7 @@ export function StitchMain() {
         aria-labelledby="team-title"
         className="py-16 lg:py-24 bg-sage-surface"
       >
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
+        <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="max-w-3xl flex flex-col gap-gutter-sm">
             <h2
               id="team-title"
@@ -604,153 +555,10 @@ export function StitchMain() {
         </div>
       </SectionReveal>
 
-      <SectionReveal id="updates" className="py-16 lg:py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
-          <div className="flex flex-wrap items-end justify-between gap-gutter-md">
-            <div className="flex flex-col gap-gutter-xs max-w-2xl">
-              <h2
-                data-design-text-token="headline-lg"
-                className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary"
-              >
-                Engineering beyond the drawing board.
-              </h2>
-
-              <p
-                data-design-text-token="body-md"
-                className="font-body text-body-md text-on-surface-variant"
-              >
-                Updates across industrial manufacturing, HVAC &amp; VRF
-                commissioning, cold storage systems, and solar EPC engineering.
-              </p>
-            </div>
-
-            <div className="flex items-center gap-gutter-sm">
-              <a
-                href="https://unexgentechnology.in/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface px-4 py-2 font-label text-label-md text-dark-slate hover:bg-sage-surface transition-colors duration-state-change"
-              >
-                <Globe size={16} aria-hidden="true" className="text-primary" />
-                <span>Website</span>
-              </a>
-
-              <a
-                href={whatsapp()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface px-4 py-2 font-label text-label-md text-dark-slate hover:bg-sage-surface transition-colors duration-state-change"
-              >
-                <MessageCircle
-                  size={16}
-                  aria-hidden="true"
-                  className="text-primary"
-                />
-                <span>WhatsApp</span>
-              </a>
-            </div>
-          </div>
-
-          <div
-            id="social-feed"
-            className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-outline-variant pt-8"
-          >
-            {engineeringUpdates.map((item) => (
-              <article
-                key={item.area}
-                className="flex flex-col justify-between gap-5 border-b border-outline-variant pb-6 md:border-b-0 md:pb-0"
-              >
-                <div className="flex flex-col gap-2">
-                  <h3 className="font-title text-title-lg font-medium text-primary">
-                    {item.area}
-                  </h3>
-                  <p className="font-body text-body-sm text-on-surface">
-                    {item.summary}
-                  </p>
-                </div>
-                <Link
-                  href={item.href}
-                  className="inline-flex w-fit items-center gap-1.5 font-label text-label-md text-primary underline underline-offset-4 hover:text-deep-pine"
-                >
-                  {item.action}
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </SectionReveal>
-
       <FaqSection />
 
-      <ReadinessSection />
-
-      <SectionReveal
-        id="newsletter"
-        className="py-16 lg:py-20 bg-dark-slate text-on-dark-slate"
-      >
-        <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
-            <h2
-              data-design-text-token="headline-lg"
-              className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-slate"
-            >
-              Technical briefings on industrial engineering
-            </h2>
-
-            <p
-              data-design-text-token="body-md"
-              className="font-body text-body-md text-mint-surface max-w-prose"
-            >
-              Engineering insights on HVAC systems, green cold storage, thermal
-              energy management, and industrial solar infrastructure.
-            </p>
-          </div>
-
-          <ManagedForm
-            kind="newsletter"
-            id="newsletter-form"
-            className="lg:col-span-6 flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm"
-          >
-            <label
-              data-component-id="input-field-icon"
-              data-component-type="input-field"
-              data-component-variant="with-icon"
-              className="flex-1 flex flex-col gap-gutter-xs"
-            >
-              <span
-                data-design-text-token="label-md"
-                className="font-label text-label-md text-on-dark-slate"
-              >
-                Work Email
-              </span>
-
-              <input
-                type="email"
-                id="newsletter-email"
-                name="Work email"
-                autoComplete="email"
-                required
-                placeholder="name@company.in"
-                className="w-full min-h-[46px] rounded-lg border border-outline bg-dark-slate px-4 py-3 font-body text-body-md text-on-dark-slate placeholder:text-outline focus:border-lime-accent focus:ring-lime-accent"
-              />
-            </label>
-
-            <button
-              type="submit"
-              data-component-id="button-primary"
-              data-component-type="button"
-              data-component-variant="primary"
-              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface shrink-0"
-            >
-              Subscribe
-            </button>
-          </ManagedForm>
-        </div>
-      </SectionReveal>
-
       <SectionReveal id="contact" className="py-16 lg:py-24 bg-sage-surface">
-        <div className="max-w-7xl mx-auto px-5 md:px-8">
+        <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8">
           <div className="rounded-lg bg-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch border border-outline-variant">
             <div className="lg:col-span-5 bg-deep-pine text-on-deep-pine flex flex-col justify-between">
               <img
@@ -896,7 +704,7 @@ export function StitchMain() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 p-6 md:px-12 pt-12 flex flex-col gap-gutter-lg justify-center">
+            <div className="lg:col-span-7 p-6 md:p-12 flex flex-col gap-gutter-lg justify-center">
               <div className="flex flex-col gap-gutter-xs">
                 <h2
                   data-design-text-token="display-md"
@@ -914,236 +722,7 @@ export function StitchMain() {
                 </p>
               </div>
 
-              <ManagedForm
-                kind="contact"
-                id="contact-form"
-                className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
-              >
-                <label
-                  data-component-id="input-field-text"
-                  data-component-type="input-field"
-                  data-component-variant="text"
-                  className="flex flex-col gap-gutter-xs"
-                >
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Full Name
-                  </span>
-
-                  <input
-                    type="text"
-                    id="contact-name"
-                    name="Full name"
-                    autoComplete="name"
-                    required
-                    placeholder="Rajesh Kulkarni"
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"
-                  />
-                </label>
-
-                <label
-                  data-component-id="input-field-text"
-                  data-component-type="input-field"
-                  data-component-variant="text"
-                  className="flex flex-col gap-gutter-xs"
-                >
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Company Name
-                  </span>
-
-                  <input
-                    type="text"
-                    id="contact-company"
-                    name="Company"
-                    autoComplete="organization"
-                    required
-                    placeholder="Organization or Plant Name"
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"
-                  />
-                </label>
-
-                <label
-                  data-component-id="input-field-text"
-                  data-component-type="input-field"
-                  data-component-variant="text"
-                  className="flex flex-col gap-gutter-xs"
-                >
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Email Address
-                  </span>
-
-                  <input
-                    type="email"
-                    id="contact-email"
-                    name="Email"
-                    autoComplete="email"
-                    required
-                    placeholder="name@company.in"
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"
-                  />
-                </label>
-
-                <label
-                  data-component-id="input-field-text"
-                  data-component-type="input-field"
-                  data-component-variant="text"
-                  className="flex flex-col gap-gutter-xs"
-                >
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Phone Number
-                  </span>
-
-                  <input
-                    type="tel"
-                    id="contact-phone"
-                    name="Phone"
-                    autoComplete="tel"
-                    placeholder="+91 98XXX XXXXX"
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-gutter-xs">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Industry
-                  </span>
-
-                  <select
-                    id="contact-industry"
-                    name="Industry"
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"
-                  >
-                    <option value="Industrial Manufacturing">
-                      Industrial Manufacturing
-                    </option>
-                    <option value="Agriculture & Horticulture">
-                      Agriculture &amp; Horticulture
-                    </option>
-                    <option value="Food Processing">Food Processing</option>
-                    <option value="Pharmaceutical Industries">
-                      Pharmaceutical Industries
-                    </option>
-                    <option value="Warehousing & Logistics">
-                      Warehousing &amp; Logistics
-                    </option>
-                    <option value="Healthcare">Healthcare</option>
-                    <option value="Commercial Infrastructure">
-                      Commercial Infrastructure
-                    </option>
-                  </select>
-                </label>
-
-                <label className="flex flex-col gap-gutter-xs">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Required Service
-                  </span>
-
-                  <select
-                    id="contact-service"
-                    name="Required service"
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface focus:border-primary focus:ring-primary"
-                  >
-                    <option value="Industrial Manufacturing">
-                      Industrial Manufacturing
-                    </option>
-                    <option value="HVAC & Industrial Cooling">
-                      HVAC &amp; Industrial Cooling
-                    </option>
-                    <option value="Green Cold Storage">
-                      Green Cold Storage
-                    </option>
-                    <option value="Thermal Energy Storage">
-                      Thermal Energy Storage
-                    </option>
-                    <option value="Solar EPC & Renewable Energy">
-                      Solar EPC &amp; Renewable Energy
-                    </option>
-                    <option value="Engineering Consultancy">
-                      Engineering Consultancy
-                    </option>
-                  </select>
-                </label>
-
-                <label
-                  data-component-id="input-field-text"
-                  data-component-type="input-field"
-                  data-component-variant="text"
-                  className="sm:col-span-2 flex flex-col gap-gutter-xs"
-                >
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Project Location
-                  </span>
-
-                  <input
-                    type="text"
-                    id="contact-location"
-                    name="Project location"
-                    placeholder="City, Industrial Area / MIDC, State"
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"
-                  />
-                </label>
-
-                <label className="sm:col-span-2 flex flex-col gap-gutter-xs">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Project Requirements
-                  </span>
-
-                  <textarea
-                    id="contact-message"
-                    name="Project requirements"
-                    rows={3}
-                    placeholder="Describe capacity, dimensions, cooling load, or technical specifications..."
-                    className="rounded-lg border border-outline-variant bg-surface px-4 py-3 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary"
-                  ></textarea>
-                </label>
-
-                <div className="sm:col-span-2 flex flex-wrap items-center gap-gutter-sm pt-2">
-                  <button
-                    type="submit"
-                    data-component-id="button-primary-forest"
-                    data-component-type="button"
-                    data-component-variant="primary"
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine"
-                  >
-                    Request a Consultation
-                  </button>
-
-                  <a
-                    href={whatsapp()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-component-id="button-secondary"
-                    data-component-type="button"
-                    data-component-variant="secondary"
-                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-surface-variant text-on-surface-variant px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface"
-                  >
-                    Connect on WhatsApp
-                  </a>
-                </div>
-              </ManagedForm>
+              <ManagedForm id="contact-form" />
             </div>
           </div>
         </div>

@@ -71,7 +71,7 @@ export function HomepageHero() {
         </svg>
       </div>
 
-      <div className="hero-scroll-content relative z-10 flex min-h-svh items-center max-[960px]:min-h-0 max-w-7xl mx-auto px-5 md:px-8 py-4 sm:py-5 md:py-12 lg:py-14">
+      <div className="hero-scroll-content relative z-10 flex min-h-svh items-center max-[960px]:min-h-0 w-full max-w-[1440px] mx-auto px-5 md:px-8 py-4 sm:py-5 md:py-12 lg:py-14">
         {/* Hero narrative and interactive scene share the pinned story layout. */}
         <ScrollFacilityHero targetRef={heroRef} />
       </div>

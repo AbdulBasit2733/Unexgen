@@ -1,4 +1,5 @@
 import { solarLayout, KW_PER_TR } from "./engineering.ts";
+import { sanitizePlainText } from "./form-security.ts";
 import type { Kind } from "./catalogue";
 
 type Field = {
@@ -268,6 +269,7 @@ export function estimateText(
   result: Extract<Result, { model: Model }>,
   contact: string,
 ) {
+  const safeContact = sanitizePlainText(contact, 600, true);
   return [
     "Unexgen | Preliminary sizing enquiry",
     service,
@@ -277,7 +279,7 @@ export function estimateText(
     ...result.outputs,
     result.assumptions,
     ...result.warnings,
-    contact.trim(),
+    safeContact,
   ]
     .filter(Boolean)
     .join("\n");

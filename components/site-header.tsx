@@ -65,12 +65,6 @@ export const nav: NavItem[] = [
           "Meet the people working across our engineering and operations teams.",
       },
       {
-        label: "Updates",
-        href: "/#updates",
-        description:
-          "Browse recent insights into our industrial systems and engineering work.",
-      },
-      {
         label: "FAQs",
         href: "/#faq",
         description:
@@ -162,7 +156,7 @@ export function SiteHeader() {
         }
       }}
     >
-      <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-5 md:px-8">
+      <div className="mx-auto flex h-20 w-full max-w-[1440px] items-center justify-between gap-4 px-5 md:px-8">
         <Brand />
         <nav
           aria-label="Main navigation"

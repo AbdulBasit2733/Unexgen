@@ -50,12 +50,13 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                 ) : (
                   <input
                     type="number"
+                    inputMode={f.whole ? "numeric" : "decimal"}
                     step={f.whole ? 1 : "any"}
                     min={f.min}
                     max={f.max}
                     value={values[f.key]}
                     onChange={(e) => {
-                      setValues({ ...values, [f.key]: e.target.value });
+                      setValues({ ...values, [f.key]: e.target.value.slice(0, 16) });
                       setCopy("");
                     }}
                   />
@@ -99,7 +100,7 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                     className="cta whitespace-nowrap"
                     href={whatsapp(message)}
                     target="_blank"
-                    rel="noreferrer"
+                    rel="noopener noreferrer"
                   >
                     Send estimate via WhatsApp{" "}
                     <ArrowUpRight size={17} aria-hidden="true" />

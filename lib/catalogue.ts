@@ -177,8 +177,6 @@ export const products = (
   ] satisfies Product[]
 ).map(validateProduct);
 
-export const teamMembers: { name: string; role: string; portrait: string }[] =
-  [];
 export const servicePath = (s: Service) => "/services/" + s.slug;
 export const quotePath = (service: string, product = "") =>
   "/?" +

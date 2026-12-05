@@ -44,7 +44,7 @@ export function ProjectsSection({
     "inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full border border-outline-variant px-3 py-2 transition-colors hover:bg-mint-surface hover:text-dark-slate";
   return (
     <section id="projects" className="bg-sage-surface py-16 lg:py-24">
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:px-8">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-5 md:px-8">
         <div className="max-w-prose">
           <h2 className="font-display text-display-md-mobile text-primary lg:text-display-md">
             Real engineering. Real applications.
@@ -170,7 +170,7 @@ export function ProjectsSection({
               move(e.key === "ArrowRight" ? 1 : -1);
             }
           }}
-          className="m-auto max-h-[92dvh] w-[96vw] max-w-6xl overflow-auto rounded-lg bg-surface p-4 text-on-surface backdrop:bg-dark-slate/75 md:p-6"
+          className="m-auto max-h-[92dvh] w-[96vw] max-w-[1440px] overflow-auto rounded-lg bg-surface p-4 text-on-surface backdrop:bg-dark-slate/75 md:p-6"
         >
           {project && photo && (
             <>
