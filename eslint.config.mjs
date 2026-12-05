@@ -1,5 +1,5 @@
-import nextCoreVitals from 'eslint-config-next/core-web-vitals'
+import nextCoreVitals from "eslint-config-next/core-web-vitals";
 
-const config = [...nextCoreVitals]
+const config = [...nextCoreVitals];
 
-export default config
+export default config;

@@ -1,25 +1,24 @@
-'use client'
-import { useState } from 'react'
-import { ArrowUpRight, Copy, Check } from 'lucide-react'
-import type { Kind } from '@/lib/catalogue'
-import { defaults, fields, size, estimateText } from '@/lib/sizing'
-import { whatsapp } from '@/lib/contact'
-import { SizingPreview } from './sizing-preview'
+"use client";
+import { useState } from "react";
+import { ArrowUpRight, Copy, Check } from "lucide-react";
+import type { Kind } from "@/lib/catalogue";
+import { defaults, fields, size, estimateText } from "@/lib/sizing";
+import { whatsapp } from "@/lib/contact";
+import { SizingPreview } from "./sizing-preview";
 
 export function Calculator({ kind, name }: { kind: Kind; name: string }) {
-  const [values, setValues] = useState(() => defaults(kind))
-  const [contact, setContact] = useState('')
-  const [copy, setCopy] = useState('')
-  const result = size(kind, values)
+  const [values, setValues] = useState(() => defaults(kind));
+  const [contact, setContact] = useState("");
+  const [copy, setCopy] = useState("");
+  const result = size(kind, values);
   const message =
-    'model' in result ? estimateText(name, kind, values, result, contact) : ''
+    "model" in result ? estimateText(name, kind, values, result, contact) : "";
 
   return (
     <section id="calculator" className="section">
       <div className="wrap">
         <div className="section-head">
           <div className="section-head-copy">
-            <p className="kicker">Project sizing</p>
             <h2>{name} calculator</h2>
             <p>
               Enter your site conditions in metric units for a preliminary
@@ -34,14 +33,14 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
               <label key={f.key}>
                 <span>
                   {f.label}
-                  {f.unit ? ' (' + f.unit + ')' : ''}
+                  {f.unit ? " (" + f.unit + ")" : ""}
                 </span>
                 {f.choices ? (
                   <select
                     value={values[f.key]}
                     onChange={(e) => {
-                      setValues({ ...values, [f.key]: e.target.value })
-                      setCopy('')
+                      setValues({ ...values, [f.key]: e.target.value });
+                      setCopy("");
                     }}
                   >
                     {f.choices.map((c) => (
@@ -51,13 +50,13 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                 ) : (
                   <input
                     type="number"
-                    step={f.whole ? 1 : 'any'}
+                    step={f.whole ? 1 : "any"}
                     min={f.min}
                     max={f.max}
                     value={values[f.key]}
                     onChange={(e) => {
-                      setValues({ ...values, [f.key]: e.target.value })
-                      setCopy('')
+                      setValues({ ...values, [f.key]: e.target.value });
+                      setCopy("");
                     }}
                   />
                 )}
@@ -70,15 +69,15 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                 maxLength={600}
                 placeholder="Commodity details, site location or operating notes..."
                 onChange={(e) => {
-                  setContact(e.target.value)
-                  setCopy('')
+                  setContact(e.target.value);
+                  setCopy("");
                 }}
               />
             </label>
           </div>
 
           <div>
-            {'error' in result ? (
+            {"error" in result ? (
               <p
                 role="status"
                 className="rounded-md border border-destructive/40 bg-secondary p-4 font-medium text-destructive"
@@ -88,18 +87,21 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
             ) : (
               <>
                 <SizingPreview model={result.model} />
-                <output aria-live="polite">
-                  {result.outputs.join(' | ')}
-                </output>
+                <output aria-live="polite">{result.outputs.join(" | ")}</output>
                 <p className="fine">{result.assumptions}</p>
+                <ul className="fine list-disc pl-5">
+                  {result.warnings.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
                 <div className="actions">
                   <a
-                    className="cta"
+                    className="cta whitespace-nowrap"
                     href={whatsapp(message)}
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Send estimate via WhatsApp{' '}
+                    Send estimate via WhatsApp{" "}
                     <ArrowUpRight size={17} aria-hidden="true" />
                   </a>
                   <button
@@ -107,14 +109,14 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                     className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-border bg-background px-4 py-2 text-sm font-semibold text-foreground hover:border-[var(--border-strong)]"
                     onClick={async () => {
                       try {
-                        await navigator.clipboard.writeText(message)
-                        setCopy('Copied estimate.')
+                        await navigator.clipboard.writeText(message);
+                        setCopy("Copied estimate.");
                       } catch {
-                        setCopy('Select and copy the estimate below.')
+                        setCopy("Select and copy the estimate below.");
                       }
                     }}
                   >
-                    {copy === 'Copied estimate.' ? (
+                    {copy === "Copied estimate." ? (
                       <Check size={15} aria-hidden="true" />
                     ) : (
                       <Copy size={15} aria-hidden="true" />
@@ -131,7 +133,7 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                     {copy}
                   </p>
                 )}
-                {copy.startsWith('Select') && (
+                {copy.startsWith("Select") && (
                   <textarea
                     readOnly
                     aria-label="Estimate to copy"
@@ -146,5 +148,5 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
         </div>
       </div>
     </section>
-  )
+  );
 }
