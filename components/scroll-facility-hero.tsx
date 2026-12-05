@@ -694,7 +694,7 @@ export function ScrollFacilityHero({
   return (
     <div className="hero-experience-grid grid w-full grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] items-center gap-[clamp(1.5rem,3vw,3rem)] max-[960px]:grid-cols-1 max-[960px]:gap-3 max-md:gap-2">
       <div
-        className="hero-story-copy grid min-w-0 grid-cols-[minmax(0,1fr)] content-center max-md:hidden"
+        className="hero-story-copy grid min-w-0 grid-cols-[minmax(0,1fr)] content-center"
         aria-live="polite"
       >
         {chapters.map((chapter, index) => (
@@ -708,30 +708,30 @@ export function ScrollFacilityHero({
             inert={activeChapter !== index}
           >
             {index === 0 ? (
-              <h1 className="my-4 font-display text-[clamp(2rem,3.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-.04em] text-balance text-primary max-[960px]:text-[clamp(2rem,6vw,3rem)]">
+              <h1 className="my-4 font-display text-[clamp(2rem,3.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-.04em] text-balance text-primary max-[960px]:text-[clamp(2rem,6vw,3rem)] max-md:my-2 max-md:max-w-[17ch] max-md:text-[clamp(1.875rem,8vw,2.375rem)] max-md:leading-[1.12] max-md:tracking-[-.03em]">
                 {chapter.title}
               </h1>
             ) : (
-              <h2 className="my-4 font-display text-[clamp(2rem,3.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-.04em] text-balance text-primary max-[960px]:text-[clamp(2rem,6vw,3rem)]">
+              <h2 className="my-4 font-display text-[clamp(2rem,3.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-.04em] text-balance text-primary max-[960px]:text-[clamp(2rem,6vw,3rem)] max-md:my-2 max-md:text-[clamp(1.75rem,7vw,2.25rem)] max-md:leading-[1.12]">
                 {chapter.title}
               </h2>
             )}
             <p className="hero-chapter-kicker mb-2 font-label text-label-md font-medium text-on-surface-variant tabular-nums">
               Stage {index + 1} of 5, {chapter.label}
             </p>
-            <p className="max-w-[46ch] text-[1.0625rem] leading-[1.6] text-on-surface-variant max-[960px]:text-base">
+            <p className="max-w-[46ch] text-[1.0625rem] leading-[1.6] text-on-surface-variant max-[960px]:text-base max-md:sr-only">
               {chapter.description}
             </p>
             {index === 0 && (
-              <div className="hero-final-actions mt-5 flex flex-wrap gap-2 max-[560px]:flex-col max-[560px]:items-stretch">
+              <div className="hero-final-actions mt-5 flex flex-wrap gap-2 max-md:mt-3 max-[560px]:flex-col max-[560px]:items-stretch">
                 <a
-                  className="hero-primary-action inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none"
+                  className="hero-primary-action inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none max-md:hidden"
                   href="#solutions"
                 >
                   Explore Our Solutions
                 </a>
                 <a
-                  className="hero-secondary-action inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-primary transition-colors duration-150 hover:bg-sage-surface motion-reduce:transition-none"
+                  className="hero-secondary-action inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-primary transition-colors duration-150 hover:bg-sage-surface motion-reduce:transition-none max-md:w-fit max-md:border-transparent max-md:bg-primary max-md:text-on-primary max-md:hover:bg-deep-pine"
                   href="#contact"
                 >
                   Talk to an Engineer
@@ -739,7 +739,7 @@ export function ScrollFacilityHero({
               </div>
             )}
             {index === 4 && (
-              <div className="hero-final-actions mt-5 flex flex-wrap gap-2 max-[560px]:flex-col max-[560px]:items-stretch">
+              <div className="hero-final-actions mt-5 flex flex-wrap gap-2 max-md:mt-3 max-[560px]:flex-col max-[560px]:items-stretch">
                 <a
                   className="hero-primary-action inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none"
                   href="#contact"
@@ -747,7 +747,7 @@ export function ScrollFacilityHero({
                   Request a Consultation
                 </a>
                 <a
-                  className="hero-secondary-action inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-primary transition-colors duration-150 hover:bg-sage-surface motion-reduce:transition-none"
+                  className="hero-secondary-action inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-primary transition-colors duration-150 hover:bg-sage-surface motion-reduce:transition-none max-md:hidden"
                   href="#solutions"
                 >
                   Explore Engineering Solutions
@@ -756,26 +756,6 @@ export function ScrollFacilityHero({
             )}
           </div>
         ))}
-      </div>
-      <div className="hero-mobile-intro hidden min-w-0 grid-cols-[minmax(0,1fr)] justify-items-start gap-2 max-md:grid">
-        <h1 className="m-0 max-w-[17ch] font-display text-[clamp(1.875rem,8vw,2.375rem)] font-semibold leading-[1.12] tracking-[-.03em] text-balance text-primary">
-          Industrial challenges. Intelligent solutions.
-        </h1>
-        <p
-          className="hero-mobile-stage text-label-md leading-[1.4] text-on-surface-variant tabular-nums"
-          aria-live="polite"
-        >
-          Stage {activeChapter + 1} of 5, {chapters[activeChapter].label}
-        </p>
-        <p className="sr-only" aria-live="polite">
-          {chapters[activeChapter].description}
-        </p>
-        <a
-          className="hero-primary-action inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none"
-          href="#contact"
-        >
-          Talk to an Engineer
-        </a>
       </div>
       <div className="hero-scene-stage relative min-w-0 py-3 sm:p-3">
         {/* Decorative framing shapes & technical contours around the visual stage */}

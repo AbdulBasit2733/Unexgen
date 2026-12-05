@@ -462,7 +462,7 @@ export function SolarLab() {
       data-scroll-state="interactive-engineering-calculator"
       className="bg-sage-surface py-16 lg:py-24"
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-5 md:px-8">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-8 px-5 md:px-8">
         <div className="max-w-prose">
           <h2 className="font-display text-display-md-mobile text-primary lg:text-display-md">
             Configure your 3D solar facility.
@@ -496,6 +496,8 @@ export function SolarLab() {
                   <input
                     id={`solar-${key}`}
                     type="number"
+                    inputMode={key === "floors" ? "numeric" : "decimal"}
+                    aria-invalid={!result.valid}
                     value={
                       Number.isNaN(configuration[key]) ? "" : configuration[key]
                     }

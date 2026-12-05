@@ -42,7 +42,6 @@ test("header retains five destinations, hover disclosures and accessible Tailwin
     "projects",
     "about",
     "team",
-    "updates",
     "faq",
     "contact",
   ])
@@ -279,4 +278,33 @@ test("mobile tab navigation renders 4 primary tabs + More overflow sheet when > 
   assert.match(homeHtml, /aria-label="Mobile tab navigation"/);
   assert.match(homeHtml, /id="mobile-tab-more-btn"/);
   assert.match(homeHtml, /id="mobile-more-sheet"/);
+  assert.equal((homeHtml.match(/<h1\b/g) || []).length, 1);
+});
+
+test("containers stretch full-width up to 1440px and contact form enforces security attributes", () => {
+  const css = fs.readFileSync("app/globals.css", "utf8");
+  const form = fs.readFileSync("components/managed-form.tsx", "utf8");
+  assert.match(css, /max-width:\s*1440px/);
+  assert.match(form, /noValidate/);
+  assert.match(form, /name="website"/);
+  assert.match(form, /tabIndex=\{-1\}/);
+  assert.match(form, /FORM_COOLDOWN_MS/);
+  assert.match(form, /validateConsultationForm/);
+  for (const dir of ["app", "components"]) {
+    for (const entry of fs.readdirSync(dir, {
+      recursive: true,
+      withFileTypes: true,
+    })) {
+      if (!entry.isFile() || !/\.(tsx|ts|css)$/.test(entry.name)) continue;
+      const content = fs.readFileSync(
+        `${entry.parentPath}/${entry.name}`,
+        "utf8",
+      );
+      assert.doesNotMatch(
+        content,
+        /\bmax-w-7xl\b/,
+        `Unexpected max-w-7xl in ${entry.parentPath}/${entry.name}`,
+      );
+    }
+  }
 });

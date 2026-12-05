@@ -6,7 +6,7 @@ export function FaqSection() {
   const [opened, setOpened] = useState<number[]>([0]);
   return (
     <section id="faq" className="bg-surface py-16 lg:py-24">
-      <div className="mx-auto grid max-w-7xl gap-8 px-5 md:px-8 lg:grid-cols-12">
+      <div className="mx-auto grid w-full max-w-[1440px] gap-8 px-5 md:px-8 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <h2 className="font-display text-display-md-mobile text-primary lg:text-display-md">
             Frequently asked questions

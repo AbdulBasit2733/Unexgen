@@ -71,12 +71,6 @@ const mobileNavItems: TabItem[] = [
     description: "Engineering leadership",
   },
   {
-    id: "updates",
-    label: "Updates",
-    href: "/#updates",
-    description: "HVAC, cold storage & solar insights",
-  },
-  {
     id: "faq",
     label: "FAQs",
     href: "/#faq",
@@ -173,7 +167,7 @@ export function MobileTabNav() {
           aria-label="More navigation destinations"
           aria-hidden={!moreOpen}
           inert={!moreOpen}
-          className={`fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-lg px-3 transition-[opacity,transform,visibility] duration-250 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none ${
+          className={`fixed inset-x-0 bottom-[calc(4.5rem+env(safe-area-inset-bottom))] z-50 mx-auto w-full max-w-[1440px] px-3 transition-[opacity,transform,visibility] duration-250 ease-[cubic-bezier(0.2,0,0,1)] motion-reduce:transition-none ${
             moreOpen
               ? "visible translate-y-0 opacity-100 pointer-events-auto"
               : "invisible translate-y-3 opacity-0 pointer-events-none"
@@ -283,7 +277,7 @@ export function MobileTabNav() {
         aria-label="Mobile tab navigation"
         className="relative z-50 w-full border-t border-outline-variant bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md"
       >
-        <div className="mx-auto grid max-w-lg grid-cols-5 items-stretch gap-1 px-1.5 py-1.5">
+        <div className="mx-auto grid w-full max-w-[1440px] grid-cols-5 items-stretch gap-1 px-1.5 py-1.5 sm:px-5 md:px-8">
           {primaryTabs.map((tab) => {
             const active = !moreOpen && activeTabId === tab.id;
             return (

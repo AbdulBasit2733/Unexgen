@@ -98,7 +98,7 @@ function SocialIcon({ name }: { name: (typeof socialLinks)[number]["name"] }) {
 export function SiteFooter() {
   return (
     <footer className="bg-deep-pine pb-10 pt-16 text-on-deep-pine">
-      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 md:px-8">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-col gap-gutter-xl px-5 md:px-8">
         <div className="flex flex-col items-center justify-between gap-gutter-lg border-b border-primary pb-12 md:flex-row">
           <h2 className="font-headline text-headline-sm">
             Engineering the Next Generation of Industry.
