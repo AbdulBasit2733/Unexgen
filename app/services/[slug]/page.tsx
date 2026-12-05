@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import Link from 'next/link'
 import Image from 'next/image'
 import { ArrowDown, ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import { services, products, quotePath, servicePath } from '@/lib/catalogue'
@@ -50,15 +51,15 @@ export default async function ServicePage({ params }: Props) {
       <section className="hero">
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <a className="textlink mb-2" href="/#services">
+            <Link className="textlink mb-2" href="/#solutions">
               <ArrowLeft size={16} aria-hidden="true" /> All services
-            </a>
+            </Link>
             <h1>{s.name}</h1>
             <p>{s.description}</p>
             <div className="actions">
-              <a className="cta" href={quotePath(s.slug)}>
+              <Link className="cta" href={quotePath(s.slug)}>
                 Request a quote <ArrowUpRight size={17} aria-hidden="true" />
-              </a>
+              </Link>
               {s.calculator && (
                 <a className="textlink" href="#calculator">
                   Open calculator <ArrowDown size={16} aria-hidden="true" />
@@ -86,10 +87,10 @@ export default async function ServicePage({ params }: Props) {
               <h2>Applications</h2>
             </div>
             {(s.calculator === 'cold' || s.calculator === null) && (
-              <a className="textlink" href="/#projects">
+              <Link className="textlink" href="/#projects">
                 View the 20 MT cold storage project{' '}
                 <ArrowUpRight size={16} aria-hidden="true" />
-              </a>
+              </Link>
             )}
           </div>
 

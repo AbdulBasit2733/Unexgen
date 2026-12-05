@@ -1,7 +1,13 @@
+'use client'
+
+import { usePathname } from 'next/navigation'
 import { whatsapp } from '@/lib/contact'
 import Image from 'next/image'
 
 export function WhatsappFloat() {
+  const pathname = usePathname()
+  if (pathname === '/') return null
+
   return (
     <a
       href={whatsapp()}

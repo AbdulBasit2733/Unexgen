@@ -41,7 +41,7 @@ export const services = [
   {
     slug: 'solar-epc',
     name: 'Solar EPC',
-    image: 'solar1.jpg',
+    image: '4.png',
     description:
       'Plan, build and commission solar generation around the available space and operating load.',
     applications: [
@@ -105,10 +105,10 @@ export const products = (
       description:
         'Photovoltaic modules configured for on-site electricity generation.',
       images: [
-        { file: 'solar1.jpg', alt: 'Solar array installation' },
+        { file: '4.png', alt: 'Unexgen industrial facility with rooftop solar panels' },
         {
-          file: 'solar2.jpg',
-          alt: 'Second view of solar generation equipment',
+          file: '1.png',
+          alt: 'Unexgen industrial manufacturing facility',
         },
       ],
     },

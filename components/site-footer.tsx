@@ -1,64 +1,84 @@
-import { services, servicePath } from '@/lib/catalogue'
 import { salesEmail, whatsapp } from '@/lib/contact'
+import Link from 'next/link'
+
+const groups = [
+  {
+    title: 'Company',
+    links: [
+      ['Home', '#home'],
+      ['About Us', '#about'],
+      ['Our Team', '#team'],
+      ['Our Approach', '#approach'],
+      ['Projects', '#projects'],
+    ],
+  },
+  {
+    title: 'Engineering Solutions',
+    links: [
+      ['Industrial Manufacturing', '#solutions'],
+      ['HVAC & Industrial Cooling', '#solutions'],
+      ['Green Cold Storage', '#solutions'],
+      ['Thermal Energy Storage', '#solutions'],
+      ['Solar EPC & Consultancy', '#solutions'],
+    ],
+  },
+  {
+    title: 'Engineering Lab',
+    links: [
+      ['3D Facility Configurator', '#engineering-lab'],
+      ['Manufacturing Capabilities', '#manufacturing'],
+      ['Industries We Serve', '#industries'],
+      ['Technical FAQs', '#faq'],
+    ],
+  },
+]
 
 export function SiteFooter() {
   return (
-    <footer>
-      <div className="wrap">
-        <div className="footgrid">
-          <div>
-            <h3>Unexgen Technology Pvt. Ltd.</h3>
-            <p>
-              Green cold storage, HVAC, thermal energy storage and solar EPC
-              engineering.
-            </p>
-            <p className="mt-3">
-              Chikalthana MIDC, Naregaon
-              <br />
-              Chhatrapati Sambhajinagar, Maharashtra 431001
-            </p>
+    <footer className="bg-deep-pine pb-10 pt-16 text-on-deep-pine">
+      <div className="mx-auto flex max-w-7xl flex-col gap-gutter-xl px-5 md:px-8">
+        <div className="flex flex-col items-center justify-between gap-gutter-lg border-b border-primary pb-12 md:flex-row">
+          <h2 className="font-headline text-headline-sm">Engineering the Next Generation of Industry.</h2>
+          <Link href="/#contact" className="inline-flex items-center justify-center rounded-full bg-lime-accent px-6 py-3 font-label text-label-lg text-on-lime-accent transition-colors duration-state-change hover:bg-mint-surface">
+            Request a Consultation
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-gutter-xl py-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="flex flex-col gap-gutter-md">
+            <Link href="/#home" className="inline-flex w-fit items-center gap-3">
+              <svg className="size-8 shrink-0 text-lime-accent" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                <rect width="36" height="36" rx="8" fill="var(--primary)" />
+                <path d="M10 11V21C10 24.3137 12.6863 27 16 27H20C23.3137 27 26 24.3137 26 21V11" stroke="var(--lime-accent)" strokeWidth="2.5" strokeLinecap="round" />
+                <path d="M15 11L21 21M21 11L15 21" stroke="var(--surface)" strokeWidth="2" strokeLinecap="round" />
+              </svg>
+              <span className="font-body text-body-lg font-semibold">Unexgen Technology</span>
+            </Link>
+            <p className="font-body text-body-sm text-mint-surface">Industrial manufacturing, engineering consultancy, advanced cooling and sustainable energy solutions.</p>
+            <Link href="/#contact" className="inline-flex w-fit items-center justify-center rounded-full bg-surface px-5 py-2 font-label text-label-md text-dark-slate transition-colors duration-state-change hover:bg-lime-accent">Project Enquiry</Link>
           </div>
-          <div>
-            <h3>Services</h3>
-            {services.map((s) => (
-              <a key={s.slug} href={servicePath(s)}>
-                {s.name}
-              </a>
-            ))}
-          </div>
-          <div>
-            <h3>Explore</h3>
-            {[
-              ['Products', 'products'],
-              ['Projects', 'projects'],
-              ['Calculators', 'calculators'],
-              ['Testimonials', 'testimonials'],
-              ['FAQ', 'faq'],
-              ['Team', 'team'],
-            ].map(([label, id]) => (
-              <a key={id} href={'/#' + id}>
-                {label}
-              </a>
-            ))}
-          </div>
-          <div>
-            <h3>Contact</h3>
-            <a href={whatsapp()}>WhatsApp: +91 82755 82562</a>
-            <a href={'mailto:' + salesEmail}>{salesEmail}</a>
-            <a href="https://www.linkedin.com/in/unexgen-technology-24539739a/">
-              LinkedIn
-            </a>
-            <a href="https://www.instagram.com/u.nexgen.technology/">
-              Instagram
-            </a>
-            <a href="https://www.facebook.com/61584401981736/about/">
-              Facebook
-            </a>
+
+          {groups.map((group) => (
+            <div key={group.title} className="flex flex-col gap-gutter-sm">
+              <h3 className="font-title text-title-lg">{group.title}</h3>
+              {group.links.map(([label, href]) => (
+                <Link key={label} href={'/' + href} className="font-body text-body-sm text-mint-surface hover:text-lime-accent">{label}</Link>
+              ))}
+            </div>
+          ))}
+
+          <div className="flex flex-col gap-gutter-sm">
+            <h3 className="font-title text-title-lg">Contact Details</h3>
+            <a href="tel:+917972745051" className="font-body text-body-sm text-mint-surface hover:text-lime-accent">+91 79727 45051</a>
+            <a href={whatsapp()} target="_blank" rel="noopener noreferrer" className="font-body text-body-sm text-mint-surface hover:text-lime-accent">WhatsApp: +91 82755 82562</a>
+            <a href={'mailto:' + salesEmail} className="break-all font-body text-body-sm text-mint-surface hover:text-lime-accent">{salesEmail}</a>
+            <span className="font-body text-body-sm text-mint-surface">Chikalthana MIDC, Chhatrapati Sambhajinagar, Maharashtra</span>
           </div>
         </div>
-        <div className="foot-bottom">
-          <span>Unexgen Technology Pvt. Ltd.</span>
-          <span>Chhatrapati Sambhajinagar, Maharashtra</span>
+
+        <div className="flex flex-col items-center justify-between gap-gutter-md border-t border-primary pt-8 text-mint-surface sm:flex-row">
+          <span className="font-body text-body-sm">© 2026 Unexgen Technology Pvt. Ltd. All rights reserved.</span>
+          <span className="font-body text-body-sm">Chhatrapati Sambhajinagar, Maharashtra, India</span>
         </div>
       </div>
     </footer>

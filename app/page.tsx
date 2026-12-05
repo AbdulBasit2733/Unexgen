@@ -1,451 +1,309 @@
-import Image from 'next/image'
-import {
-  ArrowUpRight,
-  Snowflake,
-  Wind,
-  BatteryCharging,
-  Sun,
-  Calculator,
-  Sprout,
-  PackageCheck,
-  Factory,
-  Building2,
-} from 'lucide-react'
-import { AnimatedTooltip } from '@/components/ui/animated-tooltip'
-import { Hero } from '@/components/hero'
-import { ProductGallery } from '@/components/product-gallery'
-import { BentoGrid } from '@/components/ui/bento-grid'
-import { SpotlightCard } from '@/components/ui/spotlight-card'
-import { TracingBeam } from '@/components/ui/tracing-beam'
-import { AnimateIn } from '@/components/animate-in'
-import { TestimonialsSection } from '@/components/testimonials-section'
-import { FaqSection } from '@/components/faq-section'
-import { ContactSection } from '@/components/contact-section'
-import {
-  products,
-  services,
-  servicePath,
-  quotePath,
-  teamMembers,
-} from '@/lib/catalogue'
+'use client'
 
-const serviceMeta = {
-  'green-cold-storage': {
-    icon: Snowflake,
-    span: 'col-span-12 lg:col-span-7',
-    variant: 'dark' as const,
-    calcOutputs: 'Internal volume (m³) & refrigeration load (kW)',
-  },
-  'solar-epc': {
-    icon: Sun,
-    span: 'col-span-12 lg:col-span-5',
-    variant: 'light' as const,
-    calcOutputs: 'Module layout count & DC capacity (kWp)',
-  },
-  'hvac-solutions': {
-    icon: Wind,
-    span: 'col-span-12 lg:col-span-5',
-    variant: 'light' as const,
-    calcOutputs: 'Sensible cooling load (kW) & tonnage (TR)',
-  },
-  'thermal-energy-storage': {
-    icon: BatteryCharging,
-    span: 'col-span-12 lg:col-span-7',
-    variant: 'subtle' as const,
-    calcOutputs: '',
-  },
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent, type MouseEvent } from 'react'
+import { useMotionValueEvent, useScroll } from 'motion/react'
+import { StitchMain } from '@/components/stitch-main'
+import type { LabConfiguration, LabView } from '@/components/engineering-lab-scene'
+import { salesEmail, whatsapp } from '@/lib/contact'
+
+function setTabActive(tab: HTMLButtonElement) {
+  const tablist = tab.closest('[role="tablist"]')
+  if (!tablist) return
+  const targetId = tab.getAttribute('aria-controls')
+  const isProcessTab = tab.classList.contains('proc-tab')
+
+  tablist.querySelectorAll<HTMLButtonElement>('[role="tab"]').forEach((item) => {
+    const active = item === tab
+    item.setAttribute('aria-selected', String(active))
+    item.tabIndex = active ? 0 : -1
+    if (isProcessTab) {
+      item.classList.toggle('bg-lime-accent', active)
+      item.classList.toggle('text-on-lime-accent', active)
+      item.classList.toggle('bg-primary', !active)
+      item.classList.toggle('text-on-primary', !active)
+    } else {
+      item.classList.toggle('bg-primary', active)
+      item.classList.toggle('text-on-primary', active)
+      item.classList.toggle('bg-surface', !active)
+      item.classList.toggle('text-on-surface', !active)
+      item.classList.toggle('border', !active)
+      item.classList.toggle('border-outline-variant', !active)
+    }
+  })
+
+  tablist.parentElement?.querySelectorAll<HTMLElement>('[role="tabpanel"]').forEach((panel) => {
+    const active = panel.id === targetId
+    panel.classList.toggle('hidden', !active)
+    if (active) {
+      panel.classList.remove('guarantee-panel-enter')
+      void panel.offsetHeight
+      panel.classList.add('guarantee-panel-enter')
+    }
+  })
 }
 
-const orderedServices = [
-  services[0], // Green Cold Storage (7 cols)
-  services[3], // Solar EPC (5 cols)
-  services[1], // HVAC Solutions (5 cols)
-  services[2], // Thermal Energy Storage (7 cols)
-]
+function updateLabEstimates(loadFactor: number) {
+  const read = (id: string, fallback: number) => {
+    const field = document.getElementById(id) as HTMLInputElement | null
+    if (!field) return fallback
+    const value = field.valueAsNumber
+    if (!Number.isFinite(value)) return fallback
+    return Math.min(Number(field.max) || Infinity, Math.max(Number(field.min) || 0, value))
+  }
+  const select = (id: string, fallback: string) =>
+    (document.getElementById(id) as HTMLSelectElement | null)?.value || fallback
 
-const industries = [
-  {
-    name: 'Agriculture & Horticulture',
-    detail: 'Pre-cooling, ripening chambers and multi-commodity farm storage.',
-    icon: Sprout,
-    variant: 'light' as const,
-  },
-  {
-    name: 'Food Processing',
-    detail: 'Blast freezing, temperature-controlled staging and cold dispatch.',
-    icon: PackageCheck,
-    variant: 'subtle' as const,
-  },
-  {
-    name: 'Manufacturing & Pharma',
-    detail: 'Close-tolerance process cooling, clean airflow and chiller banks.',
-    icon: Factory,
-    variant: 'subtle' as const,
-  },
-  {
-    name: 'Commercial & Institutions',
-    detail: 'Campus HVAC, hospital air handling and rooftop solar integration.',
-    icon: Building2,
-    variant: 'light' as const,
-  },
-]
+  const length = read('lab-length', 40)
+  const width = read('lab-width', 25)
+  const height = read('lab-height', 8)
+  const floors = read('lab-floors', 1)
+  const occupancy = read('lab-occupancy', 45)
+  const equipment = read('lab-equipment', 6)
+  const storage = read('lab-storage', 20)
+  const hvac = select('lab-hvac', 'Chilled Water + AHU')
+  const solar = select('lab-solar', 'Yes')
+  const tes = select('lab-tes', 'Integrated')
 
-const coolingSteps = [
-  {
-    step: '01',
-    title: 'Generate on site',
-    detail:
-      'Photovoltaic modules supply clean electricity directly during peak daylight hours, cutting daytime grid draw.',
-  },
-  {
-    step: '02',
-    title: 'Store thermal energy',
-    detail:
-      'Available solar and off-peak capacity charges the thermal storage medium so cooling stays buffered for later demand.',
-  },
-  {
-    step: '03',
-    title: 'Maintain the cold chain',
-    detail:
-      'Automated controls coordinate compressor runtime and stored thermal capacity as ambient conditions shift.',
-  },
-]
+  const footprint = length * width
+  const area = footprint * floors
+  const volume = area * height
+  const coolingLoad = Math.round(area * loadFactor + occupancy * 0.12 + equipment * 1.5)
+  const airflow = coolingLoad * 400
+  const solarCapacity = solar === 'Yes' ? Math.round(footprint * 0.1) : 0
+  const format = (value: number) => value.toLocaleString('en-IN')
+
+  const results: Record<string, string> = {
+    'res-area': format(area) + ' m²',
+    'res-volume': format(volume) + ' m³',
+    'res-cooling': format(coolingLoad) + ' TR',
+    'res-airflow': format(airflow) + ' CFM',
+    'res-equipment': equipment + ' units · ' + hvac,
+    'res-solar': solarCapacity > 0 ? format(solarCapacity) + ' kWp' : 'Grid Only',
+    'res-storage': storage + ' MT Cold Room · ' + (tes === 'Integrated' ? 'Integrated TES' : 'Standard'),
+  }
+  for (const [id, value] of Object.entries(results)) {
+    const output = document.getElementById(id)
+    if (output) output.textContent = value
+  }
+}
+
+function readLabConfiguration(): LabConfiguration {
+  const read = (id: string, fallback: number, min: number, max: number) => {
+    const input = document.getElementById(id) as HTMLInputElement | null
+    const value = input?.valueAsNumber
+    return Number.isFinite(value) ? Math.min(max, Math.max(min, value as number)) : fallback
+  }
+  const select = (id: string, fallback: string) =>
+    (document.getElementById(id) as HTMLSelectElement | null)?.value || fallback
+
+  return {
+    length: read('lab-length', 40, 10, 200),
+    width: read('lab-width', 25, 10, 150),
+    height: read('lab-height', 8, 3, 30),
+    floors: read('lab-floors', 1, 1, 10),
+    equipment: read('lab-equipment', 6, 1, 100),
+    storage: read('lab-storage', 20, 0, 5000),
+    hvac: select('lab-hvac', 'Chilled Water + AHU'),
+    solar: select('lab-solar', 'Yes') === 'Yes',
+    tes: select('lab-tes', 'Integrated') === 'Integrated',
+  }
+}
 
 export default function HomePage() {
+  const [loadFactor, setLoadFactor] = useState(0.045)
+  const [labConfiguration, setLabConfiguration] = useState<LabConfiguration>({
+    length: 40, width: 25, height: 8, floors: 1, equipment: 6, storage: 20,
+    hvac: 'Chilled Water + AHU', solar: true, tes: true,
+  })
+  const [labView, setLabView] = useState<LabView>('Exterior')
+  const commitmentsRef = useRef<HTMLElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: commitmentsRef,
+    offset: ['start start', 'end end'],
+  })
+
+  useEffect(() => {
+    document.querySelectorAll<HTMLButtonElement>('.lab-industry-btn').forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === 0))
+    })
+    document.querySelectorAll<HTMLButtonElement>('.lab-view-btn').forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(index === 0))
+    })
+    updateLabEstimates(0.045)
+  }, [])
+
+  useMotionValueEvent(scrollYProgress, 'change', (progress) => {
+    if (!window.matchMedia('(min-width: 1024px)').matches) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const step = Math.min(2, Math.floor(Math.min(0.999, Math.max(0, progress)) * 3))
+    const tab = document.getElementById(`tab-garantie-${step + 1}`) as HTMLButtonElement | null
+    if (tab && tab.getAttribute('aria-selected') !== 'true') setTabActive(tab)
+  })
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const sections = Array.from(document.querySelectorAll<HTMLElement>('main section'))
+    const observer = new IntersectionObserver((entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return
+        const section = entry.target as HTMLElement
+        section.classList.add('section-motion-entering')
+        void section.offsetHeight
+        requestAnimationFrame(() => {
+          section.classList.remove('section-motion-entering')
+          section.classList.add('section-motion-entered')
+        })
+        currentObserver.unobserve(section)
+      })
+    }, { threshold: 0.08, rootMargin: '0px 0px -4% 0px' })
+    sections.forEach((section, index) => {
+      section.dataset.motionDirection = ['up', 'left', 'right', 'scale'][index % 4]
+      observer.observe(section)
+    })
+    return () => observer.disconnect()
+  }, [])
+
+  function handleClick(event: MouseEvent<HTMLElement>) {
+    const target = event.target as HTMLElement
+    const button = target.closest<HTMLButtonElement>('button')
+    if (!button) {
+      if (target.closest('#mobile-menu a')) {
+        document.getElementById('mobile-menu-btn')?.setAttribute('aria-expanded', 'false')
+        document.getElementById('mobile-menu')?.classList.add('hidden')
+      }
+      return
+    }
+
+    if (button.id === 'mobile-menu-btn') {
+      const menu = document.getElementById('mobile-menu')
+      if (menu) {
+        const open = menu.classList.toggle('hidden') === false
+        button.setAttribute('aria-expanded', String(open))
+        button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu')
+      }
+      return
+    }
+
+    if (button.matches('[role="tab"]')) {
+      setTabActive(button)
+      return
+    }
+
+    if (button.classList.contains('lab-industry-btn')) {
+      const factor = Number(button.dataset.loadFactor) || 0.045
+      setLoadFactor(factor)
+      setLabConfiguration(readLabConfiguration())
+      document.querySelectorAll<HTMLButtonElement>('.lab-industry-btn').forEach((item) => {
+        const active = item === button
+        item.classList.toggle('bg-primary', active)
+        item.classList.toggle('text-on-primary', active)
+        item.classList.toggle('bg-surface', !active)
+        item.classList.toggle('text-on-surface', !active)
+        item.classList.toggle('border', !active)
+        item.classList.toggle('border-outline-variant', !active)
+        item.setAttribute('aria-pressed', String(active))
+      })
+      const badge = document.getElementById('lab-active-industry-badge')
+      if (badge) badge.textContent = button.dataset.industry || 'Industrial Manufacturing'
+      updateLabEstimates(factor)
+      return
+    }
+
+    if (button.classList.contains('lab-view-btn')) {
+      document.querySelectorAll<HTMLButtonElement>('.lab-view-btn').forEach((item) => {
+        const active = item === button
+        item.classList.toggle('bg-lime-accent', active)
+        item.classList.toggle('text-on-lime-accent', active)
+        item.classList.toggle('bg-primary', !active)
+        item.classList.toggle('text-on-primary', !active)
+        item.setAttribute('aria-pressed', String(active))
+      })
+      setLabView((button.dataset.view || 'Exterior') as LabView)
+      const caption = document.getElementById('lab-view-caption')
+      if (caption && button.dataset.caption) caption.textContent = button.dataset.caption
+      return
+    }
+
+    if (button.id === 'lab-mobile-toggle') {
+      const controls = document.getElementById('lab-controls-body')
+      if (controls) {
+        const hidden = controls.classList.toggle('hidden')
+        button.setAttribute('aria-expanded', String(!hidden))
+        button.textContent = hidden ? 'Show configuration controls' : 'Hide configuration controls'
+      }
+      return
+    }
+
+    if (button.classList.contains('bilan-choice')) {
+      const feedback = document.getElementById('bilan-feedback')
+      if (feedback) feedback.textContent = button.dataset.bilanMsg || ''
+      return
+    }
+
+    if (button.classList.contains('faq-toggle')) {
+      const panelId = button.getAttribute('aria-controls')
+      const panel = panelId ? document.getElementById(panelId) : null
+      if (panel) {
+        const expanded = button.getAttribute('aria-expanded') !== 'true'
+        button.setAttribute('aria-expanded', String(expanded))
+        button.closest<HTMLElement>('.faq-item')?.setAttribute('data-open', String(expanded))
+        panel.setAttribute('aria-hidden', String(!expanded))
+        panel.inert = !expanded
+      }
+    }
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
+    const current = (event.target as HTMLElement).closest<HTMLButtonElement>('[role="tab"]')
+    if (!current) return
+    const tablist = current.closest('[role="tablist"]')
+    const tabs = Array.from(tablist?.querySelectorAll<HTMLButtonElement>('[role="tab"]') || [])
+    const index = tabs.indexOf(current)
+    let nextIndex = index
+    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (index + 1) % tabs.length
+    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (index - 1 + tabs.length) % tabs.length
+    else if (event.key === 'Home') nextIndex = 0
+    else if (event.key === 'End') nextIndex = tabs.length - 1
+    else return
+    event.preventDefault()
+    tabs[nextIndex]?.focus()
+    if (tabs[nextIndex]) setTabActive(tabs[nextIndex])
+  }
+
+  function handleChange(event: FormEvent<HTMLElement>) {
+    if ((event.target as HTMLElement).closest('#engineering-lab')) {
+      updateLabEstimates(loadFactor)
+      setLabConfiguration(readLabConfiguration())
+    }
+  }
+
+  function handleSubmit(event: FormEvent<HTMLElement>) {
+    const form = event.target as HTMLFormElement
+    if (form.id === 'newsletter-form') {
+      event.preventDefault()
+      const status = document.getElementById('newsletter-status')
+      if (!status) return
+      status.textContent = `Newsletter sign-up is not available yet. Email ${salesEmail} to stay in touch.`
+      status.classList.remove('hidden')
+      return
+    }
+    if (form.id !== 'contact-form') return
+    event.preventDefault()
+    const fields: string[] = ['Unexgen | Engineering consultation request']
+    new FormData(form).forEach((value, key) => {
+      if (String(value).trim()) fields.push(`${key}: ${value}`)
+    })
+    window.open(whatsapp(fields.join('\n')), '_blank', 'noopener,noreferrer')
+    const status = document.getElementById('contact-status')
+    if (status) {
+      status.textContent = 'Your enquiry is ready in WhatsApp. Review it there and tap Send to contact our team.'
+      status.classList.remove('hidden')
+    }
+  }
+
   return (
-    <main>
-      <Hero />
-
-      {/* Asymmetric 12-column Engineering Services Bento */}
-      <section id="services" className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <p className="kicker">Our services</p>
-              <h2>Engineering capabilities</h2>
-              <p>
-                Integrated cooling, thermal storage and solar systems engineered
-                around your site load and operating schedule.
-              </p>
-            </div>
-            <a className="textlink" href="#calculators">
-              Open sizing tools <ArrowUpRight size={16} aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="bento-12">
-            {orderedServices.map((s, idx) => {
-              const meta = serviceMeta[s.slug]
-              const Icon = meta.icon
-              return (
-                <AnimateIn
-                  key={s.slug}
-                  delay={idx * 60}
-                  className={meta.span}
-                >
-                  <SpotlightCard
-                    href={servicePath(s)}
-                    variant={meta.variant}
-                    className="h-full"
-                  >
-                    <div className="flex items-start justify-between gap-4">
-                      <span className="bento-icon">
-                        <Icon size={22} strokeWidth={1.75} aria-hidden="true" />
-                      </span>
-                      <span
-                        className="inline-flex size-9 items-center justify-center rounded-full border border-current/20 transition-transform duration-200 group-hover/spot:translate-x-0.5 group-hover/spot:-translate-y-0.5"
-                        aria-hidden="true"
-                      >
-                        <ArrowUpRight size={18} />
-                      </span>
-                    </div>
-
-                    <div>
-                      <h3>{s.name}</h3>
-                      <p
-                        className={
-                          meta.variant === 'dark'
-                            ? 'mt-2 text-[var(--muted-on-dark)]'
-                            : 'mt-2 text-muted-foreground'
-                        }
-                      >
-                        {s.description}
-                      </p>
-                    </div>
-
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {s.applications.map((app) => (
-                        <span key={app} className="pill-tag">
-                          {app}
-                        </span>
-                      ))}
-                    </div>
-                  </SpotlightCard>
-                </AnimateIn>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Featured 20 MT Cold Storage Project Bento */}
-      <section id="projects" className="band">
-        <div className="wrap">
-          <div className="bento-12 items-stretch">
-            <div className="col-span-12 lg:col-span-7">
-              <div className="project-media h-full">
-                <Image
-                  src="/images/greencoldstorage2.png"
-                  width={800}
-                  height={500}
-                  loading="lazy"
-                  alt="Interior view of the 20 MT refrigerated cold storage installation"
-                />
-              </div>
-            </div>
-            <div className="col-span-12 lg:col-span-5">
-              <SpotlightCard variant="light" className="h-full">
-                <div>
-                  <p className="kicker">Featured project</p>
-                  <h2>20 MT Green Cold Storage</h2>
-                  <p className="mt-3 text-muted-foreground">
-                    Solar generation, thermal storage and monitored
-                    refrigeration work together to keep produce cool through
-                    changing power conditions.
-                  </p>
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    <span className="pill-tag">20 MT Capacity</span>
-                    <span className="pill-tag">Solar + Thermal Buffer</span>
-                    <span className="pill-tag">Continuous Cold Chain</span>
-                  </div>
-                </div>
-                <div className="actions mt-2">
-                  <a
-                    className="cta"
-                    href={quotePath('green-cold-storage')}
-                  >
-                    Quote similar plant{' '}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                  <a className="textlink" href="/services/green-cold-storage">
-                    Explore cold storage{' '}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </SpotlightCard>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Product Catalogue Bento Grid */}
-      <section id="products" className="section">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <p className="kicker">Product catalogue</p>
-              <h2>Systems for your facility</h2>
-              <p>
-                Explore modular equipment for refrigeration, air handling and
-                on-site solar power generation.
-              </p>
-            </div>
-          </div>
-          <BentoGrid>
-            {products.map((p, i) => (
-              <ProductGallery
-                key={p.title}
-                product={p}
-                className={
-                  i === 0
-                    ? 'md:col-span-12 xl:col-span-6'
-                    : 'md:col-span-6 xl:col-span-3'
-                }
-              />
-            ))}
-          </BentoGrid>
-        </div>
-      </section>
-
-      {/* Engineering Sizing Calculators Dark Bento Band */}
-      <section id="calculators" className="band dark">
-        <div className="wrap">
-          <div className="section-head">
-            <div className="section-head-copy">
-              <p className="kicker">Sizing tools</p>
-              <h2>Plan your installation</h2>
-              <p>
-                Run preliminary metric calculations for room volume, cooling
-                tonnage or rooftop solar array capacity before requesting a
-                detailed quote.
-              </p>
-            </div>
-          </div>
-          <div className="bento-12">
-            {services
-              .filter((s) => s.calculator)
-              .map((s, idx) => {
-                const meta = serviceMeta[s.slug]
-                const Icon = meta.icon
-                return (
-                  <AnimateIn
-                    key={s.slug}
-                    delay={idx * 60}
-                    className="col-span-12 md:col-span-4"
-                  >
-                    <SpotlightCard
-                      href={servicePath(s) + '#calculator'}
-                      variant="dark"
-                      className="h-full bg-[var(--surface-dark-elevated)]"
-                    >
-                      <div className="flex items-center justify-between gap-3">
-                        <span className="bento-icon">
-                          <Icon size={20} aria-hidden="true" />
-                        </span>
-                        <span className="pill-tag">
-                          <Calculator size={13} aria-hidden="true" />
-                          Interactive tool
-                        </span>
-                      </div>
-                      <div>
-                        <h3>{s.name} calculator</h3>
-                        <p className="mt-2 text-sm text-[var(--muted-on-dark)]">
-                          {meta.calcOutputs}
-                        </p>
-                      </div>
-                      <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary">
-                        Launch calculator{' '}
-                        <ArrowUpRight size={16} aria-hidden="true" />
-                      </span>
-                    </SpotlightCard>
-                  </AnimateIn>
-                )
-              })}
-          </div>
-        </div>
-      </section>
-
-      {/* Cooling Sequence with Aceternity Tracing Beam */}
-      <section id="technology" className="section">
-        <div className="wrap">
-          <div className="bento-12 items-start">
-            <div
-              id="sustainability"
-              className="col-span-12 lg:sticky lg:top-28 lg:col-span-5"
-            >
-              <p className="kicker">Cooling technology</p>
-              <h2>From sunlight to cold storage</h2>
-              <p className="mt-3 text-muted-foreground">
-                By coupling solar PV generation with thermal energy storage and
-                intelligent refrigeration controls, facilities lower grid
-                dependence and diesel backup costs.
-              </p>
-            </div>
-            <div className="col-span-12 lg:col-span-7">
-              <TracingBeam>
-                <ol className="steps">
-                  {coolingSteps.map((item) => (
-                    <li key={item.step} className="bento-card">
-                      <div className="flex items-start gap-4">
-                        <span className="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-brand font-semibold text-primary tabular-nums">
-                          {item.step}
-                        </span>
-                        <div>
-                          <h3>{item.title}</h3>
-                          <p className="mt-2 text-muted-foreground">
-                            {item.detail}
-                          </p>
-                        </div>
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              </TracingBeam>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <TestimonialsSection />
-
-      {/* Company & Sectors Bento */}
-      <section className="section" id="about">
-        <div className="wrap">
-          <div className="bento-12 items-stretch">
-            <div className="col-span-12 lg:col-span-5">
-              <SpotlightCard variant="dark" className="h-full">
-                <div>
-                  <p className="kicker">Company</p>
-                  <h2 id="team">The engineering team</h2>
-                  <p className="mt-3 text-[var(--muted-on-dark)]">
-                    Unexgen Technology brings cooling, energy storage and solar
-                    engineering together in Chhatrapati Sambhajinagar,
-                    Maharashtra. Our team handles system design, installation,
-                    commissioning and ongoing Annual Maintenance Contracts
-                    (AMC).
-                  </p>
-                  {teamMembers.length > 0 && (
-                    <div className="my-6">
-                      <div className="mb-4 flex">
-                        <AnimatedTooltip
-                          items={teamMembers.map((m, id) => ({
-                            id,
-                            name: m.name,
-                            designation: m.role,
-                            image: m.portrait,
-                          }))}
-                        />
-                      </div>
-                      <ul className="space-y-1 text-sm">
-                        {teamMembers.map((m) => (
-                          <li key={m.name}>
-                            {m.name}, {m.role}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-                <div className="actions mt-2">
-                  <a className="cta" href="#contact">
-                    Discuss your project{' '}
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                </div>
-              </SpotlightCard>
-            </div>
-
-            <div
-              id="industries"
-              className="col-span-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:col-span-7"
-            >
-              {industries.map((sector) => {
-                const Icon = sector.icon
-                return (
-                  <SpotlightCard
-                    key={sector.name}
-                    variant={sector.variant}
-                    className="h-full"
-                  >
-                    <span className="bento-icon">
-                      <Icon size={20} strokeWidth={1.75} aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h3>{sector.name}</h3>
-                      <p className="mt-2 text-sm text-muted-foreground">
-                        {sector.detail}
-                      </p>
-                    </div>
-                  </SpotlightCard>
-                )
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <FaqSection />
-      <ContactSection />
+    <main onClick={handleClick} onKeyDown={handleKeyDown} onChange={handleChange} onInput={handleChange} onSubmit={handleSubmit}>
+      <StitchMain labConfiguration={labConfiguration} labView={labView} commitmentsRef={commitmentsRef} />
     </main>
   )
 }

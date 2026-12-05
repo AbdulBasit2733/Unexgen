@@ -4,21 +4,21 @@ import { SiteHeader } from '@/components/site-header'
 import { SiteFooter } from '@/components/site-footer'
 import { WhatsappFloat } from '@/components/whatsapp-float'
 import './globals.css'
-import { Inter } from 'next/font/google'
+import { Poppins } from 'next/font/google'
 import { cn } from '@/lib/utils'
 
-const inter = Inter({
+const poppins = Poppins({
   subsets: ['latin'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-poppins',
+  weight: ['400', '500', '600', '700'],
 })
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://unexgentechnology.in'),
-  title:
-    'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
+  title: 'Unexgen Technology Pvt. Ltd. | Engineering the Next Generation of Industry',
   description:
-    "Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact. India's trusted green cooling and renewable energy company.",
+    "Precision manufacturing, intelligent cooling systems, technical consultancy and integrated energy solutions for India's industrial future.",
   keywords: [
     'Cold Storage Company India',
     'Solar Cold Storage Solutions',
@@ -42,15 +42,14 @@ export const metadata: Metadata = {
     canonical: '/',
   },
   openGraph: {
-    title:
-      'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
+    title: 'Unexgen Technology Pvt. Ltd. | Engineering the Next Generation of Industry',
     description:
-      'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
+      "Precision manufacturing, intelligent cooling systems, technical consultancy and integrated energy solutions for India's industrial future.",
     url: 'https://unexgentechnology.in',
     siteName: 'Unexgen Technology',
     images: [
       {
-        url: '/images/project-coldstorage.png', // Fallback to hero image for og:image
+        url: '/images/greencoldstorage2.png',
         width: 1200,
         height: 630,
         alt: 'Unexgen Technology - Green Cold Storage and Solar EPC',
@@ -72,16 +71,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title:
-      'Unexgen Technology Pvt. Ltd. | Green Cold Storage & Solar EPC Solutions',
+    title: 'Unexgen Technology Pvt. Ltd. | Engineering the Next Generation of Industry',
     description:
-      'Unexgen Technology delivers Green Cold Storage, HVAC Engineering, Thermal Energy Storage and Solar EPC solutions that improve profitability while reducing environmental impact.',
-    images: ['/images/project-coldstorage.png'],
+      "Precision manufacturing, intelligent cooling systems, technical consultancy and integrated energy solutions for India's industrial future.",
+      images: ['/images/greencoldstorage2.png'],
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0B3048',
+  themeColor: '#115740',
   width: 'device-width',
   initialScale: 1,
 }
@@ -100,7 +98,7 @@ export default function RootLayout({
         name: 'Unexgen Technology Pvt. Ltd.',
         url: 'https://unexgentechnology.in',
         logo: 'https://unexgentechnology.in/android-chrome-192x192.png',
-        image: 'https://unexgentechnology.in/images/project-coldstorage.png',
+        image: 'https://unexgentechnology.in/images/greencoldstorage2.png',
         description:
           'Green cooling and renewable energy engineering for a sustainable future.',
         address: {
@@ -140,15 +138,18 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={cn('light bg-background font-sans', inter.variable)}
+      className={cn('light bg-background font-sans', poppins.variable)}
     >
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="font-sans antialiased">
+      <body className="flex min-h-screen flex-col font-sans antialiased">
         <SiteHeader />
         {children}
         <SiteFooter />
