@@ -1,29 +1,29 @@
-import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
-import Link from 'next/link'
-import Image from 'next/image'
-import { ArrowDown, ArrowLeft, ArrowUpRight, CheckCircle2 } from 'lucide-react'
-import { services, products, quotePath, servicePath } from '@/lib/catalogue'
-import { ProductGallery } from '@/components/product-gallery'
-import { Calculator } from '@/components/calculator'
-import { BentoGrid } from '@/components/ui/bento-grid'
-import { SpotlightCard } from '@/components/ui/spotlight-card'
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import Image from "next/image";
+import { ArrowDown, ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { services, products, quotePath, servicePath } from "@/lib/catalogue";
+import { ProductGallery } from "@/components/product-gallery";
+import { Calculator } from "@/components/calculator";
+import { BentoGrid } from "@/components/ui/bento-grid";
+import { SpotlightCard } from "@/components/ui/spotlight-card";
 
-type Props = { params: Promise<{ slug: string }> }
-export const dynamicParams = false
+type Props = { params: Promise<{ slug: string }> };
+export const dynamicParams = false;
 
 export function generateStaticParams() {
-  return services.map(({ slug }) => ({ slug }))
+  return services.map(({ slug }) => ({ slug }));
 }
 
-async function selected(params: Props['params']) {
-  const { slug } = await params
-  return services.find((s) => s.slug === slug) ?? notFound()
+async function selected(params: Props["params"]) {
+  const { slug } = await params;
+  return services.find((s) => s.slug === slug) ?? notFound();
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const s = await selected(params)
-  const title = s.name + ' | Unexgen Technology'
+  const s = await selected(params);
+  const title = s.name + " | Unexgen Technology";
   return {
     title,
     description: s.description,
@@ -32,19 +32,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description: s.description,
       url: servicePath(s),
-      images: ['/images/' + s.image],
+      images: ["/images/" + s.image],
     },
     twitter: {
       title,
       description: s.description,
-      images: ['/images/' + s.image],
+      images: ["/images/" + s.image],
     },
-  }
+  };
 }
 
 export default async function ServicePage({ params }: Props) {
-  const s = await selected(params)
-  const items = products.filter((p) => p.service === s.slug)
+  const s = await selected(params);
+  const items = products.filter((p) => p.service === s.slug);
 
   return (
     <main>
@@ -69,11 +69,11 @@ export default async function ServicePage({ params }: Props) {
           </div>
           <div className="hero-photo">
             <Image
-              src={'/images/' + s.image}
+              src={"/images/" + s.image}
               fill
               priority
               sizes="(min-width:960px) 50vw, 100vw"
-              alt={s.name + ' equipment'}
+              alt={s.name + " equipment"}
             />
           </div>
         </div>
@@ -86,9 +86,9 @@ export default async function ServicePage({ params }: Props) {
               <p className="kicker">Scope &amp; deployment</p>
               <h2>Applications</h2>
             </div>
-            {(s.calculator === 'cold' || s.calculator === null) && (
+            {(s.calculator === "cold" || s.calculator === null) && (
               <Link className="textlink" href="/#projects">
-                View the 20 MT cold storage project{' '}
+                View the 20 MT cold storage project{" "}
                 <ArrowUpRight size={16} aria-hidden="true" />
               </Link>
             )}
@@ -98,7 +98,7 @@ export default async function ServicePage({ params }: Props) {
             {s.applications.map((a, idx) => (
               <SpotlightCard
                 key={a}
-                variant={idx === 0 ? 'dark' : 'light'}
+                variant={idx === 0 ? "dark" : "light"}
                 className="col-span-12 md:col-span-4"
               >
                 <div className="flex items-center justify-between gap-3">
@@ -140,5 +140,5 @@ export default async function ServicePage({ params }: Props) {
         </section>
       )}
     </main>
-  )
+  );
 }

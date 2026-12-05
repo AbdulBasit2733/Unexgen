@@ -1,23 +1,18 @@
-import { cn } from '@/lib/utils'
+import { cn } from "@/lib/utils";
 
 export const BentoGrid = ({
   className,
   children,
 }: {
-  className?: string
-  children?: React.ReactNode
+  className?: string;
+  children?: React.ReactNode;
 }) => {
   return (
-    <div
-      className={cn(
-        'grid grid-cols-1 gap-5 md:grid-cols-12',
-        className,
-      )}
-    >
+    <div className={cn("grid grid-cols-1 gap-5 md:grid-cols-12", className)}>
       {children}
     </div>
-  )
-}
+  );
+};
 
 export const BentoGridItem = ({
   className,
@@ -26,14 +21,14 @@ export const BentoGridItem = ({
   header,
   icon,
 }: {
-  className?: string
-  title?: string | React.ReactNode
-  description?: string | React.ReactNode
-  header?: React.ReactNode
-  icon?: React.ReactNode
+  className?: string;
+  title?: string | React.ReactNode;
+  description?: string | React.ReactNode;
+  header?: React.ReactNode;
+  icon?: React.ReactNode;
 }) => {
   return (
-    <article className={cn('group/bento product', className)}>
+    <article className={cn("group/bento product", className)}>
       {header}
       <div className="product-copy">
         {icon}
@@ -43,5 +38,5 @@ export const BentoGridItem = ({
         </div>
       </div>
     </article>
-  )
-}
+  );
+};

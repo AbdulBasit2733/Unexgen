@@ -6,28 +6,28 @@ Use the supplied Stitch design system as the visual source of truth for Unexgen'
 
 Build around Unexgen's industrial engineering, solar EPC, HVAC, thermal energy storage, and green cold-storage work. Use the photographs in `public/images` and verify attribution before identifying people or installations. Use these semantic color tokens from `app/globals.css`:
 
-| Token | Value | Usage |
-|---|---|---|
-| `--primary` | `#115740` | Forest green for brand headings, structural accents, and primary navigation |
-| `--on-primary` | `#FDFDFD` | Text and icons on forest green |
-| `--deep-pine` | `#072E29` | High-contrast process surfaces and footer |
-| `--on-deep-pine` | `#FDFDFD` | Text and icons on deep pine |
-| `--dark-slate` | `#132529` | Deep neutral surface and text on lime |
-| `--on-dark-slate` | `#FDFDFD` | Text on dark slate |
-| `--lime-accent` | `#D3FC9C` | Primary actions and key value highlights; pair with dark slate text |
-| `--on-lime-accent` | `#132529` | Text and icons on lime |
-| `--surface` | `#FDFDFD` | Main reading surface and photography ground |
-| `--on-surface` | `#333333` | Text on the main surface |
-| `--sage-surface` | `#EAF4EC` | Soft full-width section bands |
-| `--on-sage-surface` | `#115740` | Text and icons on sage |
-| `--mint-surface` | `#CAEDE1` | Secondary highlights and containers |
-| `--on-mint-surface` | `#132529` | Text and icons on mint |
-| `--neutral-card` | `#F2F2F2` | Neutral card surface |
-| `--on-neutral-card` | `#132529` | Text on neutral cards |
-| `--surface-variant` | `#D8E6DB` | Quiet interactive and section surface |
-| `--on-surface-variant` | `#425B58` | Secondary text and icons |
-| `--outline` | `#89938D` | Accessible outlines where needed |
-| `--outline-variant` | `#DBE5DE` | Hairline borders on inputs and outlined controls |
+| Token                  | Value     | Usage                                                                       |
+| ---------------------- | --------- | --------------------------------------------------------------------------- |
+| `--primary`            | `#115740` | Forest green for brand headings, structural accents, and primary navigation |
+| `--on-primary`         | `#FDFDFD` | Text and icons on forest green                                              |
+| `--deep-pine`          | `#072E29` | High-contrast process surfaces and footer                                   |
+| `--on-deep-pine`       | `#FDFDFD` | Text and icons on deep pine                                                 |
+| `--dark-slate`         | `#132529` | Deep neutral surface and text on lime                                       |
+| `--on-dark-slate`      | `#FDFDFD` | Text on dark slate                                                          |
+| `--lime-accent`        | `#D3FC9C` | Primary actions and key value highlights; pair with dark slate text         |
+| `--on-lime-accent`     | `#132529` | Text and icons on lime                                                      |
+| `--surface`            | `#FDFDFD` | Main reading surface and photography ground                                 |
+| `--on-surface`         | `#333333` | Text on the main surface                                                    |
+| `--sage-surface`       | `#EAF4EC` | Soft full-width section bands                                               |
+| `--on-sage-surface`    | `#115740` | Text and icons on sage                                                      |
+| `--mint-surface`       | `#CAEDE1` | Secondary highlights and containers                                         |
+| `--on-mint-surface`    | `#132529` | Text and icons on mint                                                      |
+| `--neutral-card`       | `#F2F2F2` | Neutral card surface                                                        |
+| `--on-neutral-card`    | `#132529` | Text on neutral cards                                                       |
+| `--surface-variant`    | `#D8E6DB` | Quiet interactive and section surface                                       |
+| `--on-surface-variant` | `#425B58` | Secondary text and icons                                                    |
+| `--outline`            | `#89938D` | Accessible outlines where needed                                            |
+| `--outline-variant`    | `#DBE5DE` | Hairline borders on inputs and outlined controls                            |
 
 Use semantic tokens, not repeated literal colors. Keep text contrast accessible, with lime actions using dark slate text. Use visible focus rings with sufficient contrast on both light and dark surfaces.
 
@@ -35,19 +35,19 @@ Use semantic tokens, not repeated literal colors. Keep text contrast accessible,
 
 Use Poppins throughout the hierarchy. Preserve the supplied type scale (font size / line height / weight / tracking):
 
-| Style | Desktop | Mobile |
-|---|---|---|
-| Display large | 72 / 78px, 600, -1.5px | 32 / 38px, 600, -0.5px |
-| Display medium | 44 / 52px, 600, -0.75px | 30 / 36px, 600, -0.4px |
-| Headline large | 38 / 46px, 600, -0.5px | 28 / 34px, 600, -0.25px |
-| Headline medium | 32 / 40px, 500, -0.3px | — |
-| Headline small | 24 / 32px, 500, -0.2px | — |
-| Title large | 20 / 28px, 500, 0 | — |
-| Body large | 18 / 28px, 400, 0 | — |
-| Body medium | 16 / 24px, 400, 0 | — |
-| Body small | 14 / 20px, 400, 0 | — |
-| Label large | 15 / 20px, 500, 0 | — |
-| Label medium | 13 / 18px, 500, 0.1px | — |
+| Style           | Desktop                 | Mobile                  |
+| --------------- | ----------------------- | ----------------------- |
+| Display large   | 72 / 78px, 600, -1.5px  | 32 / 38px, 600, -0.5px  |
+| Display medium  | 44 / 52px, 600, -0.75px | 30 / 36px, 600, -0.4px  |
+| Headline large  | 38 / 46px, 600, -0.5px  | 28 / 34px, 600, -0.25px |
+| Headline medium | 32 / 40px, 500, -0.3px  | —                       |
+| Headline small  | 24 / 32px, 500, -0.2px  | —                       |
+| Title large     | 20 / 28px, 500, 0       | —                       |
+| Body large      | 18 / 28px, 400, 0       | —                       |
+| Body medium     | 16 / 24px, 400, 0       | —                       |
+| Body small      | 14 / 20px, 400, 0       | —                       |
+| Label large     | 15 / 20px, 500, 0       | —                       |
+| Label medium    | 13 / 18px, 500, 0.1px   | —                       |
 
 Use tabular numerals for calculated results.
 

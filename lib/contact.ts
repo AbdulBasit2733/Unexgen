@@ -1,9 +1,9 @@
-export const salesNumber = '918275582562'
-export const salesEmail = 'office.unexgentechnology@gmail.com'
-export function whatsapp(message = '') {
+export const salesNumber = "918275582562";
+export const salesEmail = "office.unexgentechnology@gmail.com";
+export function whatsapp(message = "") {
   return (
-    'https://wa.me/' +
+    "https://wa.me/" +
     salesNumber +
-    (message ? '?text=' + encodeURIComponent(message) : '')
-  )
+    (message ? "?text=" + encodeURIComponent(message) : "")
+  );
 }

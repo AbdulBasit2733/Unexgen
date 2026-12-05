@@ -1,12 +1,12 @@
-'use client'
+"use client";
 
-import { usePathname } from 'next/navigation'
-import { whatsapp } from '@/lib/contact'
-import Image from 'next/image'
+import { usePathname } from "next/navigation";
+import { whatsapp } from "@/lib/contact";
+import Image from "next/image";
 
 export function WhatsappFloat() {
-  const pathname = usePathname()
-  if (pathname === '/') return null
+  const pathname = usePathname();
+  if (pathname === "/") return null;
 
   return (
     <a
@@ -25,5 +25,5 @@ export function WhatsappFloat() {
         className="h-7 w-7 object-contain"
       />
     </a>
-  )
+  );
 }

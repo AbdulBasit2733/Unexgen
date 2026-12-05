@@ -1,46 +1,52 @@
-'use client'
+"use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type MouseEvent } from 'react'
-import Link from 'next/link'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+} from "react";
+import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
 
-type NavLink = { label: string; href: string }
-type NavItem = { label: string; href?: string; children?: NavLink[] }
+type NavLink = { label: string; href: string };
+type NavItem = { label: string; href?: string; children?: NavLink[] };
 
 const nav: NavItem[] = [
-  { label: 'Home', href: '/#home' },
+  { label: "Home", href: "/#home" },
   {
-    label: 'Solutions',
+    label: "Solutions",
     children: [
-      { label: 'Our Solutions', href: '/#solutions' },
-      { label: 'Manufacturing', href: '/#manufacturing' },
-      { label: 'Industries', href: '/#industries' },
-      { label: 'Engineering Lab', href: '/#engineering-lab' },
+      { label: "Our Solutions", href: "/#solutions" },
+      { label: "Manufacturing", href: "/#manufacturing" },
+      { label: "Industries", href: "/#industries" },
+      { label: "Engineering Lab", href: "/#engineering-lab" },
     ],
   },
-  { label: 'Projects', href: '/#projects' },
+  { label: "Projects", href: "/#projects" },
   {
-    label: 'Company',
+    label: "Company",
     children: [
-      { label: 'Our Approach', href: '/#approach' },
-      { label: 'Engineering Commitments', href: '/#commitments' },
-      { label: 'About Us', href: '/#about' },
-      { label: 'Our Team', href: '/#team' },
-      { label: 'Updates', href: '/#updates' },
-      { label: 'FAQs', href: '/#faq' },
+      { label: "Our Approach", href: "/#approach" },
+      { label: "Engineering Commitments", href: "/#commitments" },
+      { label: "About Us", href: "/#about" },
+      { label: "Our Team", href: "/#team" },
+      { label: "Updates", href: "/#updates" },
+      { label: "FAQs", href: "/#faq" },
     ],
   },
-  { label: 'Contact', href: '/#contact' },
-]
+  { label: "Contact", href: "/#contact" },
+];
 
 const dropdownTransition = {
   duration: 0.2,
   ease: [0.2, 0, 0, 1] as const,
-}
+};
 
 function navId(label: string) {
-  return label.toLowerCase().replaceAll(' ', '-')
+  return label.toLowerCase().replaceAll(" ", "-");
 }
 
 function Brand() {
@@ -49,60 +55,78 @@ function Brand() {
       href="/#home"
       className="inline-flex shrink-0 items-center gap-3 rounded-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
     >
-      <svg className="size-9" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+      <svg
+        className="size-9"
+        viewBox="0 0 36 36"
+        fill="none"
+        aria-hidden="true"
+      >
         <rect width="36" height="36" rx="8" fill="currentColor" />
-        <path d="M10 11V21C10 24.3137 12.6863 27 16 27H20C23.3137 27 26 24.3137 26 21V11" stroke="var(--lime-accent)" strokeWidth="2.5" strokeLinecap="round" />
-        <path d="M15 11L21 21M21 11L15 21" stroke="var(--surface)" strokeWidth="2" strokeLinecap="round" />
+        <path
+          d="M10 11V21C10 24.3137 12.6863 27 16 27H20C23.3137 27 26 24.3137 26 21V11"
+          stroke="var(--lime-accent)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M15 11L21 21M21 11L15 21"
+          stroke="var(--surface)"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
       </svg>
-      <span className="font-title text-title-lg font-semibold tracking-tight">Unexgen Technology</span>
+      <span className="font-title text-title-lg font-semibold tracking-tight">
+        Unexgen Technology
+      </span>
     </Link>
-  )
+  );
 }
 
 export function SiteHeader() {
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState<string | null>(null)
-  const headerRef = useRef<HTMLElement>(null)
-  const mobileToggleRef = useRef<HTMLButtonElement>(null)
-  const dropdownTriggerRef = useRef<HTMLButtonElement>(null)
-  const prefersReducedMotion = useReducedMotion()
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const mobileToggleRef = useRef<HTMLButtonElement>(null);
+  const dropdownTriggerRef = useRef<HTMLButtonElement>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     function closeOnOutsidePointer(event: PointerEvent) {
       if (!headerRef.current?.contains(event.target as Node)) {
-        setOpenDropdown(null)
-        setMobileOpen(false)
+        setOpenDropdown(null);
+        setMobileOpen(false);
       }
     }
 
-    document.addEventListener('pointerdown', closeOnOutsidePointer)
-    return () => document.removeEventListener('pointerdown', closeOnOutsidePointer)
-  }, [])
+    document.addEventListener("pointerdown", closeOnOutsidePointer);
+    return () =>
+      document.removeEventListener("pointerdown", closeOnOutsidePointer);
+  }, []);
 
   function handleKeyDown(event: KeyboardEvent<HTMLElement>) {
-    if (event.key !== 'Escape') return
+    if (event.key !== "Escape") return;
     if (openDropdown) {
-      event.preventDefault()
-      setOpenDropdown(null)
-      dropdownTriggerRef.current?.focus()
-      return
+      event.preventDefault();
+      setOpenDropdown(null);
+      dropdownTriggerRef.current?.focus();
+      return;
     }
     if (mobileOpen) {
-      event.preventDefault()
-      setMobileOpen(false)
-      mobileToggleRef.current?.focus()
+      event.preventDefault();
+      setMobileOpen(false);
+      mobileToggleRef.current?.focus();
     }
   }
 
   function handleNavClick() {
-    setOpenDropdown(null)
-    setMobileOpen(false)
+    setOpenDropdown(null);
+    setMobileOpen(false);
   }
 
   function toggleDropdown(label: string, event: MouseEvent<HTMLButtonElement>) {
-    const willOpen = openDropdown !== label
-    dropdownTriggerRef.current = willOpen ? event.currentTarget : null
-    setOpenDropdown(willOpen ? label : null)
+    const willOpen = openDropdown !== label;
+    dropdownTriggerRef.current = willOpen ? event.currentTarget : null;
+    setOpenDropdown(willOpen ? label : null);
   }
 
   const dropdownMotion = prefersReducedMotion
@@ -117,7 +141,7 @@ export function SiteHeader() {
         animate: { opacity: 1, y: 0 },
         exit: { opacity: 0, y: -3 },
         transition: dropdownTransition,
-      }
+      };
 
   return (
     <header
@@ -128,7 +152,10 @@ export function SiteHeader() {
       <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-gutter-md px-5 md:px-8">
         <Brand />
 
-        <nav className="hidden items-center gap-1 xl:flex" aria-label="Main navigation">
+        <nav
+          className="hidden items-center gap-1 xl:flex"
+          aria-label="Main navigation"
+        >
           {nav.map((item) => {
             if (!item.children) {
               return (
@@ -140,11 +167,11 @@ export function SiteHeader() {
                 >
                   {item.label}
                 </Link>
-              )
+              );
             }
 
-            const id = navId(item.label)
-            const expanded = openDropdown === item.label
+            const id = navId(item.label);
+            const expanded = openDropdown === item.label;
             return (
               <div key={item.label} className="site-nav-dropdown">
                 <button
@@ -156,7 +183,11 @@ export function SiteHeader() {
                   className="site-nav-link site-nav-trigger font-label text-label-md text-on-surface"
                 >
                   {item.label}
-                  <ChevronDown className="site-nav-chevron" size={16} aria-hidden="true" />
+                  <ChevronDown
+                    className="site-nav-chevron"
+                    size={16}
+                    aria-hidden="true"
+                  />
                 </button>
                 <AnimatePresence initial={false}>
                   {expanded && (
@@ -180,28 +211,36 @@ export function SiteHeader() {
                   )}
                 </AnimatePresence>
               </div>
-            )
+            );
           })}
         </nav>
 
         <div className="flex shrink-0 items-center gap-gutter-sm">
-          <Link href="/#contact" onClick={handleNavClick} className="hidden items-center justify-center rounded-full bg-primary px-5 py-3 font-label text-label-md text-on-primary transition-colors duration-state-change hover:bg-deep-pine sm:inline-flex">
+          <Link
+            href="/#contact"
+            onClick={handleNavClick}
+            className="hidden items-center justify-center rounded-full bg-primary px-5 py-3 font-label text-label-md text-on-primary transition-colors duration-state-change hover:bg-deep-pine sm:inline-flex"
+          >
             Request a Consultation
           </Link>
           <button
             ref={mobileToggleRef}
             id="mobile-menu-btn"
             type="button"
-            aria-label={mobileOpen ? 'Close navigation' : 'Open navigation'}
+            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             onClick={() => {
-              setMobileOpen((value) => !value)
-              setOpenDropdown(null)
+              setMobileOpen((value) => !value);
+              setOpenDropdown(null);
             }}
             className="inline-flex size-11 items-center justify-center rounded-full border border-outline-variant bg-surface text-primary xl:hidden"
           >
-            {mobileOpen ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+            {mobileOpen ? (
+              <X aria-hidden="true" />
+            ) : (
+              <Menu aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
@@ -210,10 +249,13 @@ export function SiteHeader() {
         id="mobile-menu"
         aria-hidden={!mobileOpen}
         inert={!mobileOpen}
-        className={`mobile-nav-shell xl:hidden${mobileOpen ? ' is-open' : ''}`}
+        className={`mobile-nav-shell xl:hidden${mobileOpen ? " is-open" : ""}`}
       >
         <div className="mobile-nav-inner border-t border-outline-variant bg-surface px-5 py-4">
-          <nav aria-label="Mobile navigation" className="mx-auto flex max-w-7xl flex-col gap-2">
+          <nav
+            aria-label="Mobile navigation"
+            className="mx-auto flex max-w-7xl flex-col gap-2"
+          >
             {nav.map((item) => {
               if (!item.children) {
                 return (
@@ -225,11 +267,11 @@ export function SiteHeader() {
                   >
                     {item.label}
                   </Link>
-                )
+                );
               }
 
-              const id = navId(item.label)
-              const expanded = openDropdown === item.label
+              const id = navId(item.label);
+              const expanded = openDropdown === item.label;
               return (
                 <div key={item.label} className="mobile-nav-group">
                   <button
@@ -241,13 +283,17 @@ export function SiteHeader() {
                     className="mobile-nav-link mobile-nav-trigger w-full justify-between font-label text-label-lg text-on-surface"
                   >
                     {item.label}
-                    <ChevronDown className="site-nav-chevron" size={18} aria-hidden="true" />
+                    <ChevronDown
+                      className="site-nav-chevron"
+                      size={18}
+                      aria-hidden="true"
+                    />
                   </button>
                   <div
                     id={`mobile-nav-panel-${id}`}
                     aria-hidden={!expanded}
                     inert={!expanded}
-                    className={`mobile-nav-submenu${expanded ? ' is-open' : ''}`}
+                    className={`mobile-nav-submenu${expanded ? " is-open" : ""}`}
                   >
                     <div className="mobile-nav-submenu-inner flex flex-col gap-1">
                       {item.children.map((child) => (
@@ -263,14 +309,19 @@ export function SiteHeader() {
                     </div>
                   </div>
                 </div>
-              )
+              );
             })}
-            <Link href="/#contact" onClick={handleNavClick} className="mt-2 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 font-label text-label-lg text-on-primary sm:hidden">
-              Request a Consultation <ArrowUpRight size={16} aria-hidden="true" />
+            <Link
+              href="/#contact"
+              onClick={handleNavClick}
+              className="mt-2 inline-flex min-h-11 w-fit items-center justify-center gap-2 rounded-full bg-primary px-6 py-2.5 font-label text-label-lg text-on-primary sm:hidden"
+            >
+              Request a Consultation{" "}
+              <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </nav>
         </div>
       </div>
     </header>
-  )
+  );
 }

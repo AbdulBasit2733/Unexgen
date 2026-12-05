@@ -1,29 +1,29 @@
-'use client'
-import Image from 'next/image'
-import { BentoGridItem } from './ui/bento-grid'
-import { useState } from 'react'
-import { ArrowUpRight, ChevronLeft, ChevronRight } from 'lucide-react'
-import { motion, AnimatePresence, useReducedMotion } from 'motion/react'
-import { type Product, quotePath, services } from '@/lib/catalogue'
-import { cn } from '@/lib/utils'
+"use client";
+import Image from "next/image";
+import { BentoGridItem } from "./ui/bento-grid";
+import { useState } from "react";
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "motion/react";
+import { type Product, quotePath, services } from "@/lib/catalogue";
+import { cn } from "@/lib/utils";
 
 export function ProductGallery({
   product: p,
   className,
 }: {
-  product: Product
-  className?: string
+  product: Product;
+  className?: string;
 }) {
-  const [index, setIndex] = useState(0)
-  const reduced = useReducedMotion()
-  const photo = p.images[index]
-  const count = p.images.length
+  const [index, setIndex] = useState(0);
+  const reduced = useReducedMotion();
+  const photo = p.images[index];
+  const count = p.images.length;
   const serviceName =
-    services.find((s) => s.slug === p.service)?.name ?? 'Engineering system'
+    services.find((s) => s.slug === p.service)?.name ?? "Engineering system";
 
   return (
     <BentoGridItem
-      className={cn('product', className)}
+      className={cn("product", className)}
       header={
         <div className="product-photo">
           <AnimatePresence mode="wait" initial={false}>
@@ -32,11 +32,11 @@ export function ProductGallery({
               initial={reduced ? false : { opacity: 0.35 }}
               animate={{ opacity: 1 }}
               exit={reduced ? undefined : { opacity: 0.35 }}
-              transition={{ duration: reduced ? 0 : 0.2, ease: 'easeOut' }}
+              transition={{ duration: reduced ? 0 : 0.2, ease: "easeOut" }}
               className="relative h-full w-full"
             >
               <Image
-                src={'/images/' + photo.file}
+                src={"/images/" + photo.file}
                 alt={photo.alt}
                 fill
                 loading="lazy"
@@ -48,7 +48,7 @@ export function ProductGallery({
             <div className="gallery-controls">
               <button
                 type="button"
-                aria-label={'Previous image of ' + p.title}
+                aria-label={"Previous image of " + p.title}
                 onClick={() => setIndex((index + count - 1) % count)}
               >
                 <ChevronLeft size={18} aria-hidden="true" />
@@ -58,7 +58,7 @@ export function ProductGallery({
               </span>
               <button
                 type="button"
-                aria-label={'Next image of ' + p.title}
+                aria-label={"Next image of " + p.title}
                 onClick={() => setIndex((index + 1) % count)}
               >
                 <ChevronRight size={18} aria-hidden="true" />
@@ -78,5 +78,5 @@ export function ProductGallery({
         </>
       }
     />
-  )
+  );
 }
