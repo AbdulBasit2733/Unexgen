@@ -22,7 +22,7 @@ import { CommitmentsSection } from "./commitments-section";
 import { FaqSection } from "./faq-section";
 import { ReadinessSection } from "./readiness-section";
 import { ManagedForm } from "./managed-form";
-import { salesEmail, whatsapp } from "@/lib/contact";
+import { companyProfile, salesEmail, whatsapp } from "@/lib/contact";
 
 const corePillars = [
   {
@@ -79,7 +79,7 @@ const complementaryOfferings = [
   {
     title: "Solar EPC & Renewable Energy",
     summary:
-      "Industrial and commercial rooftop solar EPC, inverter integration and sustainable power infrastructure.",
+      "Solar consultation, rooftop & ground-mounted solar installation, inverter integration and power infrastructure in Chhatrapati Sambhajinagar (Aurangabad) and across Maharashtra.",
     scope: "Commercial offering",
     cta: "Explore Solar EPC",
     href: "/services/solar-epc",
@@ -87,7 +87,7 @@ const complementaryOfferings = [
   {
     title: "Engineering Consultancy",
     summary:
-      "Technical feasibility assessment, system design, equipment selection and project planning before execution.",
+      "On-site solar and thermal feasibility assessment, system design, equipment selection and project planning before execution.",
     scope: "Commercial offering",
     cta: "Consult an engineer",
     href: "#contact",
@@ -784,11 +784,11 @@ export function StitchMain() {
                       </span>
 
                       <a
-                        href="tel:+917972745051"
+                        href={companyProfile.phoneHref}
                         data-design-text-token="body-sm"
                         className="font-body text-body-sm text-on-deep-pine hover:text-lime-accent"
                       >
-                        +91 79727 45051
+                        {companyProfile.phoneDisplay}
                       </a>
                     </div>
                   </div>
@@ -815,7 +815,7 @@ export function StitchMain() {
                         data-design-text-token="body-sm"
                         className="font-body text-body-sm text-on-deep-pine hover:text-lime-accent"
                       >
-                        +91 82755 82562
+                        {companyProfile.whatsappDisplay}
                       </a>
                     </div>
                   </div>
@@ -864,8 +864,7 @@ export function StitchMain() {
                         data-design-text-token="body-sm"
                         className="font-body text-body-sm text-on-deep-pine"
                       >
-                        Chilkalthana MIDC, Naregaon, Chhatrapati Sambhajinagar,
-                        Maharashtra, India
+                        {companyProfile.address.fullLine}
                       </span>
                     </div>
                   </div>
@@ -889,7 +888,7 @@ export function StitchMain() {
                         data-design-text-token="body-sm"
                         className="font-body text-body-sm text-on-deep-pine"
                       >
-                        Monday to Saturday, 9 AM to 5 PM (subject to confirmation)
+                        {companyProfile.hoursDisplay}
                       </span>
                     </div>
                   </div>
@@ -897,7 +896,7 @@ export function StitchMain() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 p-6 md:p-12 flex flex-col gap-gutter-lg justify-center">
+            <div className="lg:col-span-7 p-6 md:px-12 pt-12 flex flex-col gap-gutter-lg justify-center">
               <div className="flex flex-col gap-gutter-xs">
                 <h2
                   data-design-text-token="display-md"

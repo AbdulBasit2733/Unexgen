@@ -1,6 +1,6 @@
 "use client";
 import { useState, type ComponentProps } from "react";
-import { salesEmail, whatsapp } from "@/lib/contact";
+import { salesEmail, trackGaEvent, whatsapp } from "@/lib/contact";
 export function ManagedForm({
   kind,
   children,
@@ -20,9 +20,14 @@ export function ManagedForm({
           );
           return;
         }
+        const formData = new FormData(event.currentTarget);
         const lines = ["Unexgen | Engineering consultation request"];
-        new FormData(event.currentTarget).forEach((value, key) => {
+        formData.forEach((value, key) => {
           if (String(value).trim()) lines.push(`${key}: ${value}`);
+        });
+        trackGaEvent("generate_lead", {
+          service: String(formData.get("Required service") || ""),
+          industry: String(formData.get("Industry") || ""),
         });
         window.open(
           whatsapp(lines.join("\n")),

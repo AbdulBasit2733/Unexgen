@@ -1,6 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { salesEmail, socialLinks, whatsapp } from "@/lib/contact";
+import {
+  companyProfile,
+  salesEmail,
+  socialLinks,
+  whatsapp,
+} from "@/lib/contact";
 
 const groups = [
   {
@@ -16,11 +21,11 @@ const groups = [
   {
     title: "Engineering Solutions",
     links: [
-      ["Industrial Manufacturing", "#solutions"],
-      ["HVAC & Industrial Cooling", "#solutions"],
-      ["Green Cold Storage", "#solutions"],
-      ["Thermal Energy Storage", "#solutions"],
-      ["Solar EPC & Consultancy", "#solutions"],
+      ["Industrial Manufacturing", "/#solutions"],
+      ["HVAC & Industrial Cooling", "/services/hvac-solutions"],
+      ["Green Cold Storage", "/services/green-cold-storage"],
+      ["Thermal Energy Storage", "/services/thermal-energy-storage"],
+      ["Solar Consultation & Installation", "/services/solar-epc"],
     ],
   },
   {
@@ -158,7 +163,7 @@ export function SiteFooter() {
               {group.links.map(([label, href]) => (
                 <Link
                   key={label}
-                  href={"/" + href}
+                  href={href.startsWith("/") ? href : "/" + href}
                   className="font-body text-body-sm text-mint-surface hover:text-lime-accent"
                 >
                   {label}
@@ -170,10 +175,10 @@ export function SiteFooter() {
           <div className="flex flex-col gap-gutter-sm">
             <h3 className="font-title text-title-lg">Contact Details</h3>
             <a
-              href="tel:+917972745051"
+              href={companyProfile.phoneHref}
               className="font-body text-body-sm text-mint-surface hover:text-lime-accent"
             >
-              +91 79727 45051
+              {companyProfile.phoneDisplay}
             </a>
             <a
               href={whatsapp()}
@@ -181,7 +186,7 @@ export function SiteFooter() {
               rel="noopener noreferrer"
               className="font-body text-body-sm text-mint-surface hover:text-lime-accent"
             >
-              WhatsApp: +91 82755 82562
+              WhatsApp: {companyProfile.whatsappDisplay}
             </a>
             <a
               href={"mailto:" + salesEmail}
@@ -190,17 +195,18 @@ export function SiteFooter() {
               {salesEmail}
             </a>
             <span className="font-body text-body-sm text-mint-surface">
-              Chikalthana MIDC, Chhatrapati Sambhajinagar, Maharashtra
+              {companyProfile.address.shortLine}
             </span>
           </div>
         </div>
 
         <div className="flex flex-col items-center justify-between gap-gutter-md border-t border-primary pt-8 text-mint-surface sm:flex-row">
           <span className="font-body text-body-sm">
-            © 2026 Unexgen Technology Pvt. Ltd.
+            © 2026 {companyProfile.legalName}
           </span>
           <span className="font-body text-body-sm">
-            Chhatrapati Sambhajinagar, Maharashtra, India
+            {companyProfile.address.localityDisplay},{" "}
+            {companyProfile.address.region}, {companyProfile.address.countryName}
           </span>
         </div>
       </div>

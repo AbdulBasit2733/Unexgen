@@ -5,6 +5,20 @@ export const services = [
     image: "greencoldstorage1.png",
     description:
       "Keep produce at its target temperature with insulated cold rooms, solar power and thermal storage.",
+    seoTitle:
+      "Solar Cold Storage & Cold Room Engineering in Chhatrapati Sambhajinagar (Aurangabad)",
+    seoDescription:
+      "Design and installation of solar-integrated PUF cold rooms, ripening chambers, and 20 MT green cold storage in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra.",
+    keywords: [
+      "Green cold storage Aurangabad",
+      "Solar cold storage Chhatrapati Sambhajinagar",
+      "PUF cold room Maharashtra",
+    ],
+    localHighlights: [
+      "Solar-integrated refrigeration sizing for agricultural and food-processing facilities in Marathwada",
+      "PUF insulated cold rooms, multi-commodity storage, and thermal backup planning",
+      "Site feasibility, load estimation, and turnkey installation from Chikalthana MIDC",
+    ],
     applications: [
       "Multi-commodity cold rooms",
       "Ripening chambers",
@@ -18,6 +32,20 @@ export const services = [
     image: "hvac1.jpg",
     description:
       "Control temperature and airflow across production floors, commercial buildings and institutions.",
+    seoTitle:
+      "Industrial HVAC & Cooling Engineering in Chhatrapati Sambhajinagar (Aurangabad)",
+    seoDescription:
+      "Industrial HVAC systems, VRF commissioning, water chillers, and custom ducting fabrication across Chikalthana MIDC, Waluj MIDC, and Chhatrapati Sambhajinagar, Maharashtra.",
+    keywords: [
+      "Industrial HVAC Aurangabad",
+      "HVAC engineering Chhatrapati Sambhajinagar",
+      "Industrial chiller installation MIDC Maharashtra",
+    ],
+    localHighlights: [
+      "Heat-load calculations, VRF commissioning, and shop-fabricated GI ducting",
+      "Process water chillers, oil chillers, and ventilation for MIDC manufacturing plants",
+      "End-to-end mechanical execution across Chikalthana, Waluj, and Shendra MIDC",
+    ],
     applications: [
       "Industrial cooling",
       "Commercial air conditioning",
@@ -31,6 +59,20 @@ export const services = [
     image: "hero-facility.png",
     description:
       "Store cooling during solar generation or off-peak hours and release it when demand rises.",
+    seoTitle:
+      "Thermal Energy Storage Systems in Chhatrapati Sambhajinagar (Aurangabad)",
+    seoDescription:
+      "Thermal energy storage and heat-exchange integration for industrial chillers and solar-cooled plants in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra.",
+    keywords: [
+      "Thermal energy storage Maharashtra",
+      "Industrial cooling storage Aurangabad",
+      "Peak load shifting Chhatrapati Sambhajinagar",
+    ],
+    localHighlights: [
+      "Peak electrical demand shifting paired with rooftop solar generation windows",
+      "Chilled-water and phase-change thermal buffering for continuous plant cooling",
+      "Engineering consultation and chiller integration across Maharashtra",
+    ],
     applications: [
       "Thermal storage systems",
       "Industrial chillers",
@@ -44,6 +86,23 @@ export const services = [
     image: "4.png",
     description:
       "Plan, build and commission solar generation around the available space and operating load.",
+    seoTitle:
+      "Solar Consultation & Solar Installation in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra",
+    seoDescription:
+      "End-to-end solar consultation, rooftop solar site survey, and commercial & industrial solar installation in Chhatrapati Sambhajinagar (Aurangabad), Chikalthana, Waluj & Shendra MIDC.",
+    keywords: [
+      "Solar consultation in Aurangabad",
+      "Solar installation in Aurangabad Maharashtra",
+      "Solar consultation Chhatrapati Sambhajinagar",
+      "Solar installation Chhatrapati Sambhajinagar",
+      "Rooftop solar EPC Chikalthana MIDC",
+      "Industrial solar company Waluj MIDC",
+    ],
+    localHighlights: [
+      "On-site solar consultation, roof-fit layout modelling, and daytime load audit in Chhatrapati Sambhajinagar (Aurangabad)",
+      "Turnkey rooftop and ground-mounted solar EPC installation for factories, warehouses, cold storages, and institutions",
+      "Serving Chikalthana MIDC, Waluj MIDC, Shendra MIDC (AURIC), Jalna, and industrial corridors across Maharashtra",
+    ],
     applications: [
       "Rooftop solar",
       "Ground-mounted arrays",

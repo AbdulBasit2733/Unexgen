@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Brand } from "./nav-brand";
 type NavLink = { label: string; href: string; description: string };
 type NavItem = { label: string; href?: string; children?: NavLink[] };
@@ -81,10 +81,8 @@ export const nav: NavItem[] = [
   { label: "Contact", href: "/#contact" },
 ];
 export function SiteHeader() {
-  const [mobileOpen, setMobileOpen] = useState(false),
-    [open, setOpen] = useState<string | null>(null);
+  const [open, setOpen] = useState<string | null>(null);
   const header = useRef<HTMLElement>(null),
-    mobileButton = useRef<HTMLButtonElement>(null),
     triggers = useRef<Record<string, HTMLButtonElement | null>>({}),
     timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const cancel = () => {
@@ -94,7 +92,6 @@ export function SiteHeader() {
   const close = () => {
     cancel();
     setOpen(null);
-    setMobileOpen(false);
   };
   const delayedClose = (label: string) => {
     cancel();
@@ -108,13 +105,11 @@ export function SiteHeader() {
       if (!header.current?.contains(e.target as Node)) {
         if (timer.current) clearTimeout(timer.current);
         setOpen(null);
-        setMobileOpen(false);
       }
     };
     const media = matchMedia("(min-width:1280px)");
     const resize = () => {
       setOpen(null);
-      setMobileOpen(false);
     };
     document.addEventListener("pointerdown", outside);
     media.addEventListener("change", resize);
@@ -163,9 +158,6 @@ export function SiteHeader() {
           if (open) {
             triggers.current[open]?.focus();
             setOpen(null);
-          } else {
-            setMobileOpen(false);
-            mobileButton.current?.focus();
           }
         }
       }}
@@ -259,88 +251,6 @@ export function SiteHeader() {
           >
             Request a Consultation
           </Link>
-          <button
-            ref={mobileButton}
-            id="mobile-menu-btn"
-            type="button"
-            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-menu"
-            onClick={() => {
-              cancel();
-              setMobileOpen((o) => !o);
-              setOpen(null);
-            }}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-outline-variant text-primary xl:hidden"
-          >
-            {mobileOpen ? (
-              <X aria-hidden="true" />
-            ) : (
-              <Menu aria-hidden="true" />
-            )}
-          </button>
-        </div>
-      </div>
-      <div
-        id="mobile-menu"
-        aria-hidden={!mobileOpen}
-        inert={!mobileOpen}
-        className={`grid overflow-hidden transition-[grid-template-rows,opacity,visibility] duration-150 motion-reduce:transition-none xl:hidden ${mobileOpen ? "visible grid-rows-[1fr] opacity-100" : "invisible grid-rows-[0fr] opacity-0"}`}
-      >
-        <div className="min-h-0 overflow-hidden">
-          <nav
-            aria-label="Mobile navigation"
-            className="flex max-h-[calc(100svh-5rem)] flex-col gap-2 overflow-y-auto border-t border-outline-variant bg-surface p-5"
-          >
-            {nav.map((item) =>
-              !item.children ? (
-                <Link
-                  key={item.label}
-                  href={item.href!}
-                  className={link}
-                  onClick={close}
-                >
-                  {item.label}
-                </Link>
-              ) : (
-                <div key={item.label}>
-                  <button
-                    ref={(el) => {
-                      if (mobileOpen) triggers.current[item.label] = el;
-                    }}
-                    type="button"
-                    aria-expanded={open === item.label}
-                    aria-controls={`mobile-nav-panel-${item.label.toLowerCase()}`}
-                    className={`${link} w-full justify-between`}
-                    onClick={() =>
-                      setOpen((o) => (o === item.label ? null : item.label))
-                    }
-                  >
-                    {item.label}
-                    {chevron(item.label)}
-                  </button>
-                  <div
-                    id={`mobile-nav-panel-${item.label.toLowerCase()}`}
-                    aria-hidden={open !== item.label}
-                    inert={open !== item.label}
-                    className={`grid transition-[grid-template-rows,opacity] duration-150 motion-reduce:transition-none ${open === item.label ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-                  >
-                    <div className="min-h-0 overflow-hidden pl-3">
-                      {children(item)}
-                    </div>
-                  </div>
-                </div>
-              ),
-            )}
-            <Link
-              href="/#contact"
-              onClick={close}
-              className="inline-flex min-h-11 w-fit items-center gap-2 rounded-full bg-primary px-5 py-3 text-on-primary sm:hidden"
-            >
-              Request a Consultation
-              <ArrowUpRight size={16} />
-            </Link>
-          </nav>
         </div>
       </div>
     </header>

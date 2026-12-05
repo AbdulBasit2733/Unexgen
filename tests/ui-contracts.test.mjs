@@ -229,3 +229,54 @@ test("static export includes visible homepage content and the requested team", (
   assert.match(html, /Portrait to be provided/);
   assert.doesNotMatch(html, /style="[^"]*opacity:\s*0\b/);
 });
+
+test("static export includes Google tag, GBP LocalBusiness schema, consistent NAP and local solar SEO", () => {
+  const homeHtml = fs.readFileSync("out/index.html", "utf8");
+  const solarHtml = fs.readFileSync("out/services/solar-epc.html", "utf8");
+  assert.match(homeHtml, /G-NJBPJCXLT5/);
+  assert.match(homeHtml, /LocalBusiness/);
+  assert.match(homeHtml, /FAQPage/);
+  assert.match(homeHtml, /Chhatrapati Sambhajinagar/);
+  assert.match(homeHtml, /Aurangabad/);
+  assert.match(homeHtml, /Chikalthana MIDC/);
+  assert.match(solarHtml, /G-NJBPJCXLT5/);
+  assert.match(solarHtml, /"@type":"Service"/);
+  assert.match(solarHtml, /"@type":"BreadcrumbList"/);
+  assert.match(solarHtml, /Solar Consultation/i);
+  assert.match(solarHtml, /Solar Installation/i);
+  for (const dir of ["app", "components", "lib"]) {
+    for (const entry of fs.readdirSync(dir, {
+      recursive: true,
+      withFileTypes: true,
+    })) {
+      if (!entry.isFile() || !/\.(tsx|ts)$/.test(entry.name)) continue;
+      const content = fs.readFileSync(
+        `${entry.parentPath}/${entry.name}`,
+        "utf8",
+      );
+      assert.doesNotMatch(
+        content,
+        /Chilkalthana/i,
+        `Unexpected Chikalthana typo in ${entry.parentPath}/${entry.name}`,
+      );
+    }
+  }
+});
+
+test("mobile tab navigation renders 4 primary tabs + More overflow sheet when > 5 items", () => {
+  const mobileNav = fs.readFileSync("components/mobile-tab-nav.tsx", "utf8");
+  const homeHtml = fs.readFileSync("out/index.html", "utf8");
+  assert.match(mobileNav, /MAX_VISIBLE_TABS\s*=\s*5/);
+  assert.match(mobileNav, /mobileNavItems\.length\s*>\s*MAX_VISIBLE_TABS/);
+  assert.match(mobileNav, /slice\(0,\s*MAX_VISIBLE_TABS\s*-\s*1\)/);
+  assert.match(mobileNav, /sticky bottom-0/);
+  assert.match(mobileNav, /aria-label="Mobile tab navigation"/);
+  assert.match(mobileNav, /aria-expanded=\{moreOpen\}/);
+  assert.match(mobileNav, /aria-controls="mobile-more-sheet"/);
+  assert.match(mobileNav, /inert=\{!moreOpen\}/);
+  assert.match(mobileNav, /Escape/);
+  assert.match(mobileNav, /motion-reduce:transition-none/);
+  assert.match(homeHtml, /aria-label="Mobile tab navigation"/);
+  assert.match(homeHtml, /id="mobile-tab-more-btn"/);
+  assert.match(homeHtml, /id="mobile-more-sheet"/);
+});
