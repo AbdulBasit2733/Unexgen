@@ -1,15 +1,16 @@
-import { salesEmail, whatsapp } from "@/lib/contact";
+import Image from "next/image";
 import Link from "next/link";
+import { salesEmail, socialLinks, whatsapp } from "@/lib/contact";
 
 const groups = [
   {
     title: "Company",
     links: [
       ["Home", "#home"],
+      ["Projects", "#projects"],
+      ["Our Approach", "#approach"],
       ["About Us", "#about"],
       ["Our Team", "#team"],
-      ["Our Approach", "#approach"],
-      ["Projects", "#projects"],
     ],
   },
   {
@@ -25,13 +26,69 @@ const groups = [
   {
     title: "Engineering Lab",
     links: [
-      ["3D Facility Configurator", "#engineering-lab"],
       ["Manufacturing Capabilities", "#manufacturing"],
       ["Industries We Serve", "#industries"],
+      ["3D Facility Configurator", "#engineering-lab"],
       ["Technical FAQs", "#faq"],
     ],
   },
 ];
+
+function SocialIcon({ name }: { name: (typeof socialLinks)[number]["name"] }) {
+  if (name === "LinkedIn") {
+    return (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+        <rect width="4" height="12" x="2" y="9" />
+        <circle cx="4" cy="4" r="2" />
+      </svg>
+    );
+  }
+  if (name === "Instagram") {
+    return (
+      <svg
+        width="18"
+        height="18"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      </svg>
+    );
+  }
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+    </svg>
+  );
+}
 
 export function SiteFooter() {
   return (
@@ -55,26 +112,16 @@ export function SiteFooter() {
               href="/#home"
               className="inline-flex w-fit items-center gap-3"
             >
-              <svg
-                className="size-8 shrink-0 text-lime-accent"
-                viewBox="0 0 36 36"
-                fill="none"
-                aria-hidden="true"
-              >
-                <rect width="36" height="36" rx="8" fill="var(--primary)" />
-                <path
-                  d="M10 11V21C10 24.3137 12.6863 27 16 27H20C23.3137 27 26 24.3137 26 21V11"
-                  stroke="var(--lime-accent)"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
+              <span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface p-1">
+                <Image
+                  src="/logo-white-bg.png"
+                  alt=""
+                  width={28}
+                  height={28}
+                  aria-hidden="true"
+                  className="size-7 object-contain brightness-0"
                 />
-                <path
-                  d="M15 11L21 21M21 11L15 21"
-                  stroke="var(--surface)"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
+              </span>
               <span className="font-body text-body-lg font-semibold">
                 Unexgen Technology
               </span>
@@ -83,6 +130,20 @@ export function SiteFooter() {
               Industrial manufacturing, engineering consultancy, advanced
               cooling and sustainable energy solutions.
             </p>
+            <div className="flex items-center gap-2" aria-label="Social media">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="inline-flex size-11 items-center justify-center rounded-lg border border-primary bg-dark-slate text-mint-surface transition-colors duration-state-change hover:border-lime-accent hover:text-lime-accent"
+                >
+                  <SocialIcon name={social.name} />
+                </a>
+              ))}
+            </div>
             <Link
               href="/#contact"
               className="inline-flex w-fit items-center justify-center rounded-full bg-surface px-5 py-2 font-label text-label-md text-dark-slate transition-colors duration-state-change hover:bg-lime-accent"
@@ -136,7 +197,7 @@ export function SiteFooter() {
 
         <div className="flex flex-col items-center justify-between gap-gutter-md border-t border-primary pt-8 text-mint-surface sm:flex-row">
           <span className="font-body text-body-sm">
-            © 2026 Unexgen Technology Pvt. Ltd. All rights reserved.
+            © 2026 Unexgen Technology Pvt. Ltd.
           </span>
           <span className="font-body text-body-sm">
             Chhatrapati Sambhajinagar, Maharashtra, India

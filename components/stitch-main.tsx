@@ -1,452 +1,321 @@
-﻿"use client";
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  Clock,
+  Cog,
+  Globe,
+  Mail,
+  MapPin,
+  MessageCircle,
+  Phone,
+  Snowflake,
+  Thermometer,
+  Wind,
+} from "lucide-react";
+import { SectionReveal } from "./section-reveal";
+import { ClientsMarquee } from "./clients-marquee";
+import { SolarLab } from "./solar-lab";
+import { HomepageHero } from "./homepage-hero";
+import { ProjectsSection } from "./projects-section";
+import { ApproachSection } from "./approach-section";
+import { CommitmentsSection } from "./commitments-section";
+import { FaqSection } from "./faq-section";
+import { ReadinessSection } from "./readiness-section";
+import { ManagedForm } from "./managed-form";
+import { salesEmail, whatsapp } from "@/lib/contact";
 
-import dynamic from "next/dynamic";
-import Image from "next/image";
-import { ClientsMarquee } from "@/components/clients-marquee";
-import type {
-  EngineeringLabSceneProps,
-  LabConfiguration,
-  LabView,
-} from "@/components/engineering-lab-scene";
-import { useRef, type RefObject } from "react";
-import { ScrollFacilityHero } from "@/components/scroll-facility-hero";
-
-const EngineeringLabScene = dynamic<EngineeringLabSceneProps>(
-  () =>
-    import("@/components/engineering-lab-scene").then(
-      (module) => module.EngineeringLabScene,
-    ),
+const corePillars = [
   {
-    ssr: false,
-    loading: () => (
-      <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-lg bg-deep-pine text-on-deep-pine sm:h-96 lg:h-[420px]">
-        <Image
-          src="/images/4.png"
-          alt=""
-          width={1200}
-          height={630}
-          className="absolute inset-0 h-full w-full object-cover opacity-20"
-        />
-        <span className="relative rounded-full bg-deep-pine/90 px-4 py-2 font-label text-label-md">
-          Loading interactive modelâ€¦
-        </span>
-      </div>
-    ),
+    title: "Industrial Manufacturing",
+    headline: "Built with precision.",
+    description:
+      "Customized industrial equipment, fabrication and engineering solutions designed around specific project requirements.",
+    surface: "bg-neutral-card text-dark-slate",
+    titleColor: "text-primary",
+    bodyColor: "text-dark-slate",
+    href: "/services/hvac-solutions",
+    span: "lg:col-span-7",
+    icon: Cog,
   },
-);
+  {
+    title: "HVAC & Industrial Cooling",
+    headline: "Engineered for plant loads.",
+    description:
+      "Advanced HVAC systems, VRF commissioning, industrial ducting, ventilation, water chillers, oil chillers and heat pumps.",
+    surface: "bg-deep-pine text-on-deep-pine",
+    titleColor: "text-lime-accent",
+    bodyColor: "text-mint-surface",
+    href: "/services/hvac-solutions",
+    span: "lg:col-span-5",
+    icon: Wind,
+  },
+  {
+    title: "Green Cold Storage",
+    headline: "Protecting perishable produce.",
+    description:
+      "Solar-integrated cold storage, PUF insulated cold rooms and energy-efficient refrigeration solutions for agricultural and commercial applications.",
+    surface: "bg-mint-surface text-on-mint-surface",
+    titleColor: "text-primary",
+    bodyColor: "text-dark-slate",
+    href: "/services/green-cold-storage",
+    span: "lg:col-span-5",
+    icon: Snowflake,
+  },
+  {
+    title: "Thermal Energy Storage",
+    headline: "Making energy work smarter.",
+    description:
+      "Integrated thermal energy storage and heat exchange systems designed to improve industrial energy management.",
+    surface: "bg-lime-accent text-on-lime-accent",
+    titleColor: "text-primary",
+    bodyColor: "text-dark-slate",
+    href: "/services/thermal-energy-storage",
+    span: "lg:col-span-7",
+    icon: Thermometer,
+  },
+] as const;
 
-type StitchMainProps = {
-  labConfiguration: LabConfiguration;
-  labView: LabView;
-  commitmentsRef: RefObject<HTMLElement | null>;
-};
+const complementaryOfferings = [
+  {
+    title: "Solar EPC & Renewable Energy",
+    summary:
+      "Industrial and commercial rooftop solar EPC, inverter integration and sustainable power infrastructure.",
+    scope: "Commercial offering",
+    cta: "Explore Solar EPC",
+    href: "/services/solar-epc",
+  },
+  {
+    title: "Engineering Consultancy",
+    summary:
+      "Technical feasibility assessment, system design, equipment selection and project planning before execution.",
+    scope: "Commercial offering",
+    cta: "Consult an engineer",
+    href: "#contact",
+  },
+  {
+    title: "Sustainable & Emerging Technologies",
+    summary:
+      "Exploring green hydrogen, wind energy, water treatment and waste-to-resource industrial systems.",
+    scope: "R&D and emerging focus",
+    cta: "Discuss R&D",
+    href: "#contact",
+  },
+] as const;
 
-export function StitchMain({
-  labConfiguration,
-  labView,
-  commitmentsRef,
-}: StitchMainProps) {
-  const heroRef = useRef<HTMLElement>(null);
+const manufacturingSpecs = [
+  {
+    name: "Customized industrial solutions",
+    detail: "Application-specific fabrication and assembly around plant footprints",
+  },
+  {
+    name: "HVAC equipment solutions",
+    detail: "VRF systems, air handling units, water chillers and oil chillers",
+  },
+  {
+    name: "Industrial ducting & fabrication",
+    detail: "Shop-fabricated GI and insulated duct runs built for site tolerances",
+  },
+  {
+    name: "Refrigeration & cooling systems",
+    detail: "PUF cold rooms, blast cooling and multi-zone cold chain equipment",
+  },
+  {
+    name: "Thermal engineering",
+    detail: "Heat exchangers and thermal energy storage integration",
+  },
+  {
+    name: "System integration",
+    detail: "Coordinated mechanical, electrical and solar commissioning",
+  },
+] as const;
+
+const industries = [
+  {
+    name: "Industrial manufacturing",
+    scope: "Custom fabrication, process chillers, oil cooling and shop-floor ventilation.",
+  },
+  {
+    name: "Agriculture & horticulture",
+    scope: "Solar-integrated green cold storage and post-harvest preservation chambers.",
+  },
+  {
+    name: "Food processing",
+    scope: "Hygienic temperature-controlled processing lines and thermal energy storage.",
+  },
+  {
+    name: "Pharmaceutical industries",
+    scope: "Precision HVAC, clean-room air handling and controlled cold-chain storage.",
+  },
+  {
+    name: "Warehousing & logistics",
+    scope: "High-volume industrial ventilation, PUF storage zones and rooftop solar EPC.",
+  },
+  {
+    name: "Healthcare",
+    scope: "Reliable VRF commissioning, chiller plants and medical-grade air distribution.",
+  },
+  {
+    name: "Commercial infrastructure",
+    scope: "Energy-focused HVAC architecture, solar power integration and consultancy.",
+  },
+] as const;
+
+const teamMembers = [
+  { name: "Musharraf Khan", role: "CEO" },
+  { name: "Mukhtadeer Khan", role: "Team member" },
+  { name: "Mojez Khan", role: "Team member" },
+  { name: "Danish Khan", role: "Team member" },
+] as const;
+
+const engineeringUpdates = [
+  {
+    area: "HVAC & VRF Commissioning",
+    summary:
+      "Precision industrial ducting, water and oil chillers, and VRF commissioning engineered for demanding plant environments.",
+    href: "/services/hvac-solutions",
+    action: "View HVAC solutions",
+  },
+  {
+    area: "Cold Storage Systems",
+    summary:
+      "PUF insulated cold rooms and solar-integrated refrigeration engineering for agricultural and commercial storage.",
+    href: "/services/green-cold-storage",
+    action: "View cold storage",
+  },
+  {
+    area: "Solar EPC & Thermal Storage",
+    summary:
+      "Integrating industrial rooftop solar infrastructure with thermal energy storage and heat exchange systems.",
+    href: "/services/solar-epc",
+    action: "View Solar EPC",
+  },
+] as const;
+
+export function StitchMain() {
   return (
     <>
-      <section
-        ref={heroRef}
-        id="home"
-        data-scroll-state="hero-facility-intro"
-        className="hero-scroll-track relative overflow-hidden bg-neutral-card"
-      >
-        <div className="hero-scroll-content max-w-7xl mx-auto px-5 md:px-8 py-4 sm:py-5 md:py-12 lg:py-14">
-          {/* Hero narrative and interactive scene share the pinned story layout. */}
-          <ScrollFacilityHero targetRef={heroRef} />
-        </div>
-      </section>
+      <HomepageHero />
 
-      <section
+      <SectionReveal
         id="solutions"
         data-scroll-state="service-showcase-transitions"
         className="py-16 lg:py-24 bg-surface"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div className="flex flex-col gap-gutter-xs max-w-prose">
-              <span
-                data-design-text-token="label-md"
-                className="font-label text-label-md text-primary tracking-wider uppercase"
-              >
-                WHAT WE DO
-              </span>
-
-              <h2
-                data-design-text-token="display-md"
-                className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
-              >
-                We engineer every part of your industrial ecosystem.
-              </h2>
-            </div>
+            <h2
+              data-design-text-token="display-md"
+              className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance max-w-2xl"
+            >
+              We engineer every part of your industrial ecosystem.
+            </h2>
 
             <a
               href="#contact"
               data-component-id="button-primary-forest"
               data-component-type="button"
               data-component-variant="primary"
-              className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine w-fit shrink-0"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine w-fit shrink-0"
             >
-              <span data-design-text-token="label-lg">
-                Request a Consultation
-              </span>
+              Request a Consultation
             </a>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-            <article
-              data-component-id="card-pillar-neutral"
-              data-component-type="card"
-              data-component-variant="filled"
-              className="h-full rounded-xl bg-neutral-card text-on-neutral-card p-gutter-xl flex flex-col justify-between gap-gutter-xl min-h-[340px]"
-            >
-              <div className="flex flex-col gap-gutter-md">
-                <span
-                  className="material-symbols-outlined text-headline-md text-primary"
-                  aria-hidden="true"
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+            {corePillars.map((pillar) => {
+              const Icon = pillar.icon;
+              return (
+                <article
+                  key={pillar.title}
+                  className={`${pillar.span} h-full rounded-lg ${pillar.surface} p-6 md:p-8 flex flex-col justify-between gap-6`}
                 >
-                  precision_manufacturing
-                </span>
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="flex items-center gap-3">
+                      <Icon
+                        size={22}
+                        aria-hidden="true"
+                        className={pillar.titleColor}
+                      />
+                      <h3
+                        data-design-text-token="title-lg"
+                        className={`font-title text-title-lg font-medium ${pillar.titleColor}`}
+                      >
+                        {pillar.title}
+                      </h3>
+                    </div>
+                    <Link
+                      href={pillar.href}
+                      aria-label={`Explore ${pillar.title}`}
+                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-current/20 ${pillar.titleColor} transition-colors duration-state-change hover:bg-current/10`}
+                    >
+                      <ArrowUpRight size={18} aria-hidden="true" />
+                    </Link>
+                  </div>
 
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary"
-                >
-                  Industrial Manufacturing
-                </span>
-
-                <p
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm text-on-neutral-card text-pretty"
-                >
-                  Customized industrial equipment, fabrication and engineering
-                  solutions designed around specific project requirements.
-                </p>
-              </div>
-
-              <h3
-                data-design-text-token="headline-sm"
-                className="font-headline text-headline-sm text-primary text-balance"
-              >
-                Built with Precision.
-              </h3>
-            </article>
-
-            <article
-              data-component-id="card-pillar-pine"
-              data-component-type="card"
-              data-component-variant="filled"
-              className="h-full rounded-xl bg-deep-pine text-on-deep-pine p-gutter-xl flex flex-col justify-between gap-gutter-xl min-h-[340px]"
-            >
-              <div className="flex flex-col gap-gutter-md">
-                <span
-                  className="material-symbols-outlined text-headline-md text-lime-accent"
-                  aria-hidden="true"
-                >
-                  ac_unit
-                </span>
-
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-lime-accent"
-                >
-                  HVAC &amp; Industrial Cooling
-                </span>
-
-                <p
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm text-mint-surface text-pretty"
-                >
-                  Advanced HVAC systems, VRF commissioning, industrial ducting,
-                  ventilation, water chillers, oil chillers and heat pumps.
-                </p>
-              </div>
-
-              <h3
-                data-design-text-token="headline-sm"
-                className="font-headline text-headline-sm text-on-deep-pine text-balance"
-              >
-                Engineered for Performance.
-              </h3>
-            </article>
-
-            <article
-              data-component-id="card-pillar-mint"
-              data-component-type="card"
-              data-component-variant="filled"
-              className="h-full rounded-xl bg-mint-surface text-on-mint-surface p-gutter-xl flex flex-col justify-between gap-gutter-xl min-h-[340px]"
-            >
-              <div className="flex flex-col gap-gutter-md">
-                <span
-                  className="material-symbols-outlined text-headline-md text-primary"
-                  aria-hidden="true"
-                >
-                  severe_cold
-                </span>
-
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary"
-                >
-                  Green Cold Storage
-                </span>
-
-                <p
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm text-on-mint-surface text-pretty"
-                >
-                  Solar-integrated cold storage, PUF insulated cold rooms and
-                  energy-efficient refrigeration solutions for agricultural and
-                  commercial applications.
-                </p>
-              </div>
-
-              <h3
-                data-design-text-token="headline-sm"
-                className="font-headline text-headline-sm text-primary text-balance"
-              >
-                Protecting What Matters.
-              </h3>
-            </article>
-
-            <article
-              data-component-id="card-pillar-lime"
-              data-component-type="card"
-              data-component-variant="filled"
-              className="h-full rounded-xl bg-lime-accent text-on-lime-accent p-gutter-xl flex flex-col justify-between gap-gutter-xl min-h-[340px]"
-            >
-              <div className="flex flex-col gap-gutter-md">
-                <span
-                  className="material-symbols-outlined text-headline-md text-primary"
-                  aria-hidden="true"
-                >
-                  thermostat
-                </span>
-
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary"
-                >
-                  Thermal Energy Storage
-                </span>
-
-                <p
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm text-on-lime-accent text-pretty"
-                >
-                  Integrated thermal energy storage and heat exchange systems
-                  designed to improve industrial energy management.
-                </p>
-              </div>
-
-              <h3
-                data-design-text-token="headline-sm"
-                className="font-headline text-headline-sm text-primary text-balance"
-              >
-                Making Energy Work Smarter.
-              </h3>
-            </article>
+                  <div className="flex flex-col gap-2">
+                    <p
+                      data-design-text-token="headline-sm"
+                      className={`font-headline text-headline-sm text-balance ${pillar.title === "HVAC & Industrial Cooling" ? "text-on-deep-pine" : "text-primary"}`}
+                    >
+                      {pillar.headline}
+                    </p>
+                    <p
+                      data-design-text-token="body-sm"
+                      className={`font-body text-body-sm ${pillar.bodyColor} text-pretty`}
+                    >
+                      {pillar.description}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            <article
-              data-component-id="card-product"
-              data-component-type="card"
-              data-component-variant="elevated"
-              className="h-full rounded-xl bg-surface overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src="/images/4.png"
-                alt="Industrial rooftop solar PV arrays and renewable energy infrastructure"
-                className="w-full h-56 object-cover"
-              />
-
-              <div className="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
-                <div className="flex flex-col gap-gutter-xs">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary"
-                  >
-                    Solar EPC &amp; Renewable Energy
-                  </span>
-
-                  <h3
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-medium text-dark-slate"
-                  >
-                    Powering the Next Generation.
+          <div className="border-t border-outline-variant">
+            {complementaryOfferings.map((item) => (
+              <div
+                key={item.title}
+                className="grid grid-cols-1 lg:grid-cols-12 gap-4 py-6 border-b border-outline-variant items-baseline"
+              >
+                <div className="lg:col-span-4 flex flex-col gap-1">
+                  <h3 className="font-title text-title-lg font-medium text-primary">
+                    {item.title}
                   </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Industrial and commercial solar EPC solutions, renewable
-                    energy integration and sustainable power infrastructure.
-                  </p>
-                </div>
-
-                <div className="pt-3 flex items-center justify-between">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary"
-                  >
-                    Commercial Offering
+                  <span className="font-label text-label-md text-on-surface-variant">
+                    {item.scope}
                   </span>
-
-                  <a
-                    href="#contact"
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary hover:underline"
+                </div>
+                <p className="lg:col-span-6 font-body text-body-md text-on-surface text-pretty">
+                  {item.summary}
+                </p>
+                <div className="lg:col-span-2 lg:text-right">
+                  <Link
+                    href={item.href}
+                    className="inline-flex items-center gap-1.5 font-label text-label-md text-primary underline underline-offset-4 hover:text-deep-pine"
                   >
-                    Consult Engineer
-                  </a>
+                    {item.cta}
+                    <ArrowUpRight size={16} aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
-            </article>
-
-            <article
-              data-component-id="card-product"
-              data-component-type="card"
-              data-component-variant="elevated"
-              className="h-full rounded-xl bg-surface overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src="/images/1.png"
-                alt="Engineering team reviewing 3D CAD models and mechanical facility blueprints"
-                className="w-full h-56 object-cover"
-              />
-
-              <div className="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
-                <div className="flex flex-col gap-gutter-xs">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary"
-                  >
-                    Engineering Consultancy
-                  </span>
-
-                  <h3
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-medium text-dark-slate"
-                  >
-                    Engineering Before Execution.
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Technical feasibility assessment, system design, equipment
-                    selection, project planning and engineering consultancy.
-                  </p>
-                </div>
-
-                <div className="pt-3 flex items-center justify-between">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary"
-                  >
-                    Commercial Offering
-                  </span>
-
-                  <a
-                    href="#contact"
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary hover:underline"
-                  >
-                    Consult Engineer
-                  </a>
-                </div>
-              </div>
-            </article>
-
-            <article
-              data-component-id="card-product"
-              data-component-type="card"
-              data-component-variant="elevated"
-              className="h-full rounded-xl bg-surface overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src="/images/hvac1.jpg"
-                alt="Sustainable industrial technologies including wind energy, green hydrogen, water treatment, and solar-thermal systems"
-                className="w-full h-56 object-cover"
-              />
-
-              <div className="p-gutter-lg flex flex-col gap-gutter-sm flex-1 justify-between">
-                <div className="flex flex-col gap-gutter-xs">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary"
-                  >
-                    Sustainable &amp; Emerging Technologies
-                  </span>
-
-                  <h3
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-medium text-dark-slate"
-                  >
-                    Innovation Beyond Today.
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Exploring sustainable industrial technologies, green
-                    hydrogen, wind energy, water treatment and waste-to-resource
-                    opportunities.
-                  </p>
-                </div>
-
-                <div className="pt-3 flex items-center justify-between">
-                  <span
-                    data-design-text-token="label-md"
-                    className="inline-flex rounded-full bg-sage-surface px-2.5 py-0.5 font-label text-label-md text-deep-pine"
-                  >
-                    R&amp;D &amp; Emerging Focus
-                  </span>
-
-                  <a
-                    href="#contact"
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-primary hover:underline"
-                  >
-                    Discuss R&amp;D
-                  </a>
-                </div>
-              </div>
-            </article>
+            ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section
+      <SectionReveal
         id="manufacturing"
         data-scroll-state="manufacturing-exploded-view"
-        className="py-16 lg:py-24 bg-neutral-card "
+        className="py-16 lg:py-24 bg-neutral-card"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
-            <div className="flex flex-col gap-gutter-xs">
-              <span
-                data-design-text-token="label-md"
-                className="font-label text-label-md text-primary tracking-wider uppercase"
-              >
-                MANUFACTURING &amp; ENGINEERING
-              </span>
-
-              <h2
-                data-design-text-token="display-md"
-                className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
-              >
-                Precision isn&apos;t an option. It&apos;s our approach.
-              </h2>
-            </div>
+            <h2
+              data-design-text-token="display-md"
+              className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
+            >
+              Manufacturing and engineering built around site loads.
+            </h2>
 
             <p
               data-design-text-token="body-lg"
@@ -457,107 +326,25 @@ export function StitchMain({
               real operational requirements.
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-              <div className="rounded-lg bg-surface p-4 flex items-center gap-3">
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
-                  aria-hidden="true"
+            <dl className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 border-t border-outline-variant">
+              {manufacturingSpecs.map((spec) => (
+                <div
+                  key={spec.name}
+                  className="py-4 border-b border-outline-variant flex flex-col gap-1"
                 >
-                  settings_suggest
-                </span>
-
-                <span
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm font-medium text-dark-slate"
-                >
-                  Customized industrial solutions
-                </span>
-              </div>
-
-              <div className="rounded-lg bg-surface p-4 flex items-center gap-3">
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
-                  aria-hidden="true"
-                >
-                  hvac
-                </span>
-
-                <span
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm font-medium text-dark-slate"
-                >
-                  HVAC equipment solutions
-                </span>
-              </div>
-
-              <div className="rounded-lg bg-surface p-4 flex items-center gap-3">
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
-                  aria-hidden="true"
-                >
-                  construction
-                </span>
-
-                <span
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm font-medium text-dark-slate"
-                >
-                  Industrial ducting &amp; fabrication
-                </span>
-              </div>
-
-              <div className="rounded-lg bg-surface p-4 flex items-center gap-3">
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
-                  aria-hidden="true"
-                >
-                  kitchen
-                </span>
-
-                <span
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm font-medium text-dark-slate"
-                >
-                  Refrigeration &amp; cooling systems
-                </span>
-              </div>
-
-              <div className="rounded-lg bg-surface p-4 flex items-center gap-3">
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
-                  aria-hidden="true"
-                >
-                  device_thermostat
-                </span>
-
-                <span
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm font-medium text-dark-slate"
-                >
-                  Thermal engineering
-                </span>
-              </div>
-
-              <div className="rounded-lg bg-surface p-4 flex items-center gap-3">
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
-                  aria-hidden="true"
-                >
-                  hub
-                </span>
-
-                <span
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm font-medium text-dark-slate"
-                >
-                  System integration
-                </span>
-              </div>
-            </div>
+                  <dt className="font-body text-body-md font-medium text-primary">
+                    {spec.name}
+                  </dt>
+                  <dd className="font-body text-body-sm text-on-surface-variant">
+                    {spec.detail}
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
 
           <div className="lg:col-span-6">
-            <div className="rounded-xl overflow-hidden bg-surface ">
+            <div className="rounded-lg overflow-hidden bg-surface border border-outline-variant">
               <img
                 src="/images/hvac1.jpg"
                 alt="3D exploded mechanical assembly of industrial HVAC chiller, heat exchanger, pump skid, and custom fabricated ducting"
@@ -566,1451 +353,104 @@ export function StitchMain({
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section
-        id="commitments"
-        ref={commitmentsRef}
-        className="py-16 lg:py-24 bg-sage-surface"
-      >
-        <div className="commitments-scroll-stage">
-          <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl commitments-scroll-inner">
-            <div className="flex flex-col gap-gutter-md">
-              <h2
-                data-design-text-token="display-md"
-                className="font-display text-display-md-mobile lg:text-display-md text-primary"
-              >
-                Engineering you can depend on.
-              </h2>
-
-              <div
-                data-component-id="tabs-horizontal"
-                data-component-type="tabs"
-                data-component-variant="horizontal"
-                className="flex flex-col gap-gutter-xl"
-              >
-                <div
-                  role="tablist"
-                  aria-label="Engineering commitments"
-                  className="inline-flex items-center gap-gutter-sm"
-                >
-                  <button
-                    role="tab"
-                    id="tab-garantie-1"
-                    aria-selected="true"
-                    aria-controls="panel-garantie-1"
-                    tabIndex={0}
-                    className="garantie-tab w-9 h-9 rounded-sm bg-primary text-on-primary font-label text-label-lg flex items-center justify-center transition-colors duration-state-change"
-                  >
-                    <span data-design-text-token="label-lg">01</span>
-                  </button>
-
-                  <button
-                    role="tab"
-                    id="tab-garantie-2"
-                    aria-selected="false"
-                    aria-controls="panel-garantie-2"
-                    tabIndex={-1}
-                    className="garantie-tab w-9 h-9 rounded-sm bg-surface text-on-surface border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change hover:bg-surface-variant"
-                  >
-                    <span data-design-text-token="label-lg">02</span>
-                  </button>
-
-                  <button
-                    role="tab"
-                    id="tab-garantie-3"
-                    aria-selected="false"
-                    aria-controls="panel-garantie-3"
-                    tabIndex={-1}
-                    className="garantie-tab w-9 h-9 rounded-sm bg-surface text-on-surface border border-outline-variant font-label text-label-lg flex items-center justify-center transition-colors duration-state-change hover:bg-surface-variant"
-                  >
-                    <span data-design-text-token="label-lg">03</span>
-                  </button>
-                </div>
-
-                <div
-                  role="tabpanel"
-                  id="panel-garantie-1"
-                  aria-labelledby="tab-garantie-1"
-                  tabIndex={0}
-                  className="garantie-panel"
-                >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-                    <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-                      <span
-                        data-design-text-token="label-md"
-                        className="font-label text-label-md text-primary uppercase tracking-wider"
-                      >
-                        01 â€” Technical Clarity
-                      </span>
-
-                      <h3
-                        data-design-text-token="headline-md"
-                        className="font-headline text-headline-md text-primary"
-                      >
-                        Understand the Solution Before Execution.
-                      </h3>
-
-                      <p
-                        data-design-text-token="body-md"
-                        className="font-body text-body-md text-on-surface max-w-prose"
-                      >
-                        We help define project requirements, technical
-                        considerations and suitable engineering approaches.
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-5 lg:col-start-8">
-                      <p
-                        data-design-text-token="headline-sm"
-                        className="font-headline text-headline-sm text-primary text-balance"
-                      >
-                        Clear engineering specifications before fabrication or
-                        installation begins.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  role="tabpanel"
-                  id="panel-garantie-2"
-                  aria-labelledby="tab-garantie-2"
-                  tabIndex={0}
-                  className="garantie-panel hidden"
-                >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-                    <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-                      <span
-                        data-design-text-token="label-md"
-                        className="font-label text-label-md text-primary uppercase tracking-wider"
-                      >
-                        02 â€” Quality-Focused Execution
-                      </span>
-
-                      <h3
-                        data-design-text-token="headline-md"
-                        className="font-headline text-headline-md text-primary"
-                      >
-                        Designed with Purpose. Executed with Precision.
-                      </h3>
-
-                      <p
-                        data-design-text-token="body-md"
-                        className="font-body text-body-md text-on-surface max-w-prose"
-                      >
-                        Our approach emphasizes appropriate system selection,
-                        coordinated implementation and engineering quality.
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-5 lg:col-start-8">
-                      <p
-                        data-design-text-token="headline-sm"
-                        className="font-headline text-headline-sm text-primary text-balance"
-                      >
-                        Every subsystem is selected and integrated around
-                        operational requirements.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div
-                  role="tabpanel"
-                  id="panel-garantie-3"
-                  aria-labelledby="tab-garantie-3"
-                  tabIndex={0}
-                  className="garantie-panel hidden"
-                >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-                    <div className="lg:col-span-6 flex flex-col gap-gutter-md">
-                      <span
-                        data-design-text-token="label-md"
-                        className="font-label text-label-md text-primary uppercase tracking-wider"
-                      >
-                        03 â€” Integrated Project Support
-                      </span>
-
-                      <h3
-                        data-design-text-token="headline-md"
-                        className="font-headline text-headline-md text-primary"
-                      >
-                        One Engineering Partner. Multiple Capabilities.
-                      </h3>
-
-                      <p
-                        data-design-text-token="body-md"
-                        className="font-body text-body-md text-on-surface max-w-prose"
-                      >
-                        From initial consultation to commissioning, we support
-                        customers according to their agreed project
-                        requirements.
-                      </p>
-                    </div>
-
-                    <div className="lg:col-span-5 lg:col-start-8">
-                      <p
-                        data-design-text-token="headline-sm"
-                        className="font-headline text-headline-sm text-primary text-balance"
-                      >
-                        Coordinated support across manufacturing, HVAC,
-                        refrigeration, and solar systems.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="approach"
-        data-scroll-state="customer-journey-transitions"
-        className="py-16 lg:py-24 bg-surface"
-      >
-        <div className="max-w-7xl mx-auto px-5 md:px-8">
-          <div className="relative rounded-xl bg-deep-pine text-on-deep-pine p-6 md:p-12 overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-gutter-md mb-10">
-              <div
-                data-component-id="tabs-with-icon"
-                data-component-type="tabs"
-                data-component-variant="with-icon"
-                className="inline-flex flex-wrap items-center gap-gutter-sm"
-                role="tablist"
-                aria-label="Customer engineering journey"
-              >
-                <button
-                  type="button"
-                  role="tab"
-                  id="proc-tab-guide"
-                  aria-selected="true"
-                  aria-controls="proc-panel-guide"
-                  tabIndex={0}
-                  className="proc-tab inline-flex items-center gap-2 rounded-full bg-lime-accent text-on-lime-accent px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change"
-                >
-                  <span
-                    className="material-symbols-outlined text-title-lg"
-                    aria-hidden="true"
-                  >
-                    explore
-                  </span>
-
-                  <span data-design-text-token="label-lg">
-                    I need engineering guidance
-                  </span>
-                </button>
-
-                <button
-                  type="button"
-                  role="tab"
-                  id="proc-tab-clear"
-                  aria-selected="false"
-                  aria-controls="proc-panel-clear"
-                  tabIndex={-1}
-                  className="proc-tab inline-flex items-center gap-2 rounded-full bg-primary text-on-primary px-5 py-2.5 font-label text-label-lg transition-colors duration-state-change hover:bg-surface-variant hover:text-dark-slate"
-                >
-                  <span
-                    className="material-symbols-outlined text-title-lg"
-                    aria-hidden="true"
-                  >
-                    check_circle
-                  </span>
-
-                  <span data-design-text-token="label-lg">
-                    I know what I need
-                  </span>
-                </button>
-              </div>
-
-              <a
-                href="#contact"
-                data-component-id="button-primary"
-                data-component-type="button"
-                data-component-variant="primary"
-                className="inline-flex items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface"
-              >
-                <span data-design-text-token="label-lg">
-                  Start Planning My Project
-                </span>
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-              <div className="lg:col-span-5 flex flex-col gap-gutter-md">
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-lime-accent tracking-wider uppercase"
-                >
-                  OUR APPROACH
-                </span>
-
-                <h2
-                  data-design-text-token="display-md"
-                  className="font-display text-display-md-mobile lg:text-display-md text-on-deep-pine text-balance"
-                >
-                  Every great project begins with the right engineering.
-                </h2>
-
-                <p
-                  data-design-text-token="body-md"
-                  className="font-body text-body-md text-mint-surface text-pretty"
-                >
-                  Whether you have detailed technical requirements or need
-                  guidance defining your project, our engineering approach helps
-                  you move from concept to execution.
-                </p>
-              </div>
-
-              <div
-                id="proc-panel-guide"
-                role="tabpanel"
-                aria-labelledby="proc-tab-guide"
-                className="proc-panel lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
-              >
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    1. Initial consultation
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Discuss operational goals, capacity, and site constraints.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    2. Facility assessment
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Evaluate existing utilities, thermal loads, and layout.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    3. Preliminary calculations
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Model cooling capacity, airflow, and solar sizing.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    4. System recommendations
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Select optimal HVAC, cold storage, or energy architecture.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    5. Project planning
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Define engineering scope, fabrication, and execution
-                    timeline.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    6. Technical support
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Guided engineering support through commissioning.
-                  </p>
-                </div>
-              </div>
-
-              <div
-                id="proc-panel-clear"
-                role="tabpanel"
-                aria-labelledby="proc-tab-clear"
-                className="proc-panel hidden lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
-              >
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    1. Requirement assessment
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Review your technical specifications and project brief.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    2. Technical feasibility
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Validate load tolerances, space, and power integration.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    3. Equipment selection
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Match chillers, ducting, or storage units to specs.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    4. Engineering proposal
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Deliver itemized technical scope and commercial proposal.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    5. Manufacturing &amp; implementation
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Custom fabrication, installation, and system integration.
-                  </p>
-                </div>
-
-                <div className="rounded-lg bg-primary p-gutter-lg flex flex-col gap-gutter-xs">
-                  <h3
-                    data-design-text-token="body-lg"
-                    className="font-body text-body-lg font-medium text-lime-accent"
-                  >
-                    6. Testing &amp; commissioning
-                  </h3>
-
-                  <p
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-primary"
-                  >
-                    Verify system performance and operational readiness.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="engineering-lab"
-        data-scroll-state="interactive-engineering-calculator"
-        className="py-16 lg:py-24 bg-sage-surface "
-      >
+      <SectionReveal id="industries" className="py-16 lg:py-24 bg-surface">
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-            <div className="flex flex-col gap-gutter-xs max-w-prose">
-              <span
-                data-design-text-token="label-md"
-                className="font-label text-label-md text-primary tracking-wider uppercase"
-              >
-                INTERACTIVE ENGINEERING LAB
-              </span>
-
-              <h2
-                data-design-text-token="display-md"
-                className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
-              >
-                See your project before it exists.
-              </h2>
-
-              <p
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg text-on-surface"
-              >
-                Configure your facility, explore interactive interior and
-                exterior views, and visualize preliminary industrial engineering
-                requirements in real time.
-              </p>
-            </div>
-
-            <span
-              data-design-text-token="label-md"
-              className="inline-flex items-center gap-2 rounded-full bg-surface px-4 py-2 font-label text-label-md text-primary w-fit shrink-0"
-            >
-              <span
-                className="material-symbols-outlined text-title-lg"
-                aria-hidden="true"
-              >
-                view_in_ar
-              </span>
-              Preliminary Engineering Estimates
-            </span>
-          </div>
-
-          <div
-            className="flex flex-wrap items-center gap-2"
-            role="radiogroup"
-            aria-label="Industry selection"
-          >
-            <button
-              type="button"
-              aria-pressed="true"
-              className="lab-industry-btn rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md transition-colors duration-state-change"
-              data-industry="Industrial Manufacturing"
-              data-load-factor="0.045"
-            >
-              Industrial Manufacturing
-            </button>
-
-            <button
-              type="button"
-              aria-pressed="false"
-              className="lab-industry-btn rounded-full bg-surface text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-variant"
-              data-industry="Cold Storage"
-              data-load-factor="0.075"
-            >
-              Cold Storage
-            </button>
-
-            <button
-              type="button"
-              aria-pressed="false"
-              className="lab-industry-btn rounded-full bg-surface text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-variant"
-              data-industry="Food Processing"
-              data-load-factor="0.060"
-            >
-              Food Processing
-            </button>
-
-            <button
-              type="button"
-              aria-pressed="false"
-              className="lab-industry-btn rounded-full bg-surface text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-variant"
-              data-industry="Pharmaceutical Clean Room"
-              data-load-factor="0.080"
-            >
-              Pharmaceutical Clean Room
-            </button>
-
-            <button
-              type="button"
-              aria-pressed="false"
-              className="lab-industry-btn rounded-full bg-surface text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-variant"
-              data-industry="Warehouse &amp; Logistics"
-              data-load-factor="0.032"
-            >
-              Warehouse &amp; Logistics
-            </button>
-
-            <button
-              type="button"
-              aria-pressed="false"
-              className="lab-industry-btn rounded-full bg-surface text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-variant"
-              data-industry="Commercial Office"
-              data-load-factor="0.040"
-            >
-              Commercial Office
-            </button>
-
-            <button
-              type="button"
-              aria-pressed="false"
-              className="lab-industry-btn rounded-full bg-surface text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-variant"
-              data-industry="Healthcare"
-              data-load-factor="0.065"
-            >
-              Healthcare
-            </button>
-
-            <button
-              type="button"
-              aria-pressed="false"
-              className="lab-industry-btn rounded-full bg-surface text-on-surface border border-outline-variant px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-surface-variant"
-              data-industry="Industrial Solar Plant"
-              data-load-factor="0.025"
-            >
-              Industrial Solar Plant
-            </button>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
-            <div className="lg:col-span-3 rounded-xl bg-surface p-gutter-lg flex flex-col gap-gutter-md">
-              <div className="flex items-center justify-between">
-                <h3
-                  data-design-text-token="title-lg"
-                  className="font-title text-title-lg text-primary"
-                >
-                  Facility Configuration
-                </h3>
-
-                <button
-                  type="button"
-                  id="lab-mobile-toggle"
-                  className="lg:hidden font-label text-label-md text-primary underline"
-                >
-                  Toggle
-                </button>
-              </div>
-
-              <div
-                id="lab-controls-body"
-                className="grid grid-cols-2 lg:grid-cols-1 gap-gutter-sm"
-              >
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Building length (m)
-                  </span>
-
-                  <input
-                    type="number"
-                    id="lab-length"
-                    defaultValue={40}
-                    min="10"
-                    max="200"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Building width (m)
-                  </span>
-
-                  <input
-                    type="number"
-                    id="lab-width"
-                    defaultValue={25}
-                    min="10"
-                    max="150"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Building height (m)
-                  </span>
-
-                  <input
-                    type="number"
-                    id="lab-height"
-                    defaultValue={8}
-                    min="3"
-                    max="30"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Number of floors
-                  </span>
-
-                  <input
-                    type="number"
-                    id="lab-floors"
-                    defaultValue={1}
-                    min="1"
-                    max="10"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Occupancy (staff)
-                  </span>
-
-                  <input
-                    type="number"
-                    id="lab-occupancy"
-                    defaultValue={45}
-                    min="1"
-                    max="1000"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Equipment quantity
-                  </span>
-
-                  <input
-                    type="number"
-                    id="lab-equipment"
-                    defaultValue={6}
-                    min="1"
-                    max="100"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1 col-span-2 lg:col-span-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    HVAC system
-                  </span>
-
-                  <select
-                    id="lab-hvac"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  >
-                    <option value="Chilled Water + AHU">
-                      Chilled Water + AHU
-                    </option>
-
-                    <option value="VRF Commissioning">VRF Commissioning</option>
-
-                    <option value="Industrial Refrigeration">
-                      Industrial Refrigeration
-                    </option>
-                  </select>
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Storage capacity (MT)
-                  </span>
-
-                  <input
-                    type="number"
-                    id="lab-storage"
-                    defaultValue={20}
-                    min="0"
-                    max="5000"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  />
-                </label>
-
-                <label className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Solar integration
-                  </span>
-
-                  <select
-                    id="lab-solar"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  >
-                    <option value="Yes">Rooftop Solar EPC</option>
-
-                    <option value="No">Grid Only</option>
-                  </select>
-                </label>
-
-                <label className="flex flex-col gap-1 col-span-2 lg:col-span-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-dark-slate"
-                  >
-                    Thermal energy storage
-                  </span>
-
-                  <select
-                    id="lab-tes"
-                    className="rounded-lg border border-outline-variant bg-surface px-3 py-2 font-body text-body-sm text-on-surface"
-                  >
-                    <option value="Integrated">Integrated TES Tank</option>
-
-                    <option value="None">Standard Operation</option>
-                  </select>
-                </label>
-              </div>
-            </div>
-
-            <div className="lg:col-span-6 rounded-xl bg-deep-pine text-on-deep-pine p-gutter-lg flex flex-col justify-between gap-gutter-md">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div
-                  className="flex flex-wrap items-center gap-1.5"
-                  role="group"
-                  aria-label="3D facility view modes"
-                >
-                  <button
-                    type="button"
-                    aria-pressed="true"
-                    className="lab-view-btn rounded-full bg-lime-accent text-on-lime-accent px-3.5 py-1.5 font-label text-label-md transition-colors"
-                    data-view="Exterior"
-                    data-caption="Exterior concept ? Rooftop solar PV and industrial shell"
-                  >
-                    Exterior
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed="false"
-                    className="lab-view-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors hover:bg-surface hover:text-dark-slate"
-                    data-view="Interior"
-                    data-caption="Interior layout ? Configurable facility equipment"
-                  >
-                    Interior
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed="false"
-                    className="lab-view-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors hover:bg-surface hover:text-dark-slate"
-                    data-view="Cutaway"
-                    data-caption="Cutaway view ? Interior layout and visible systems"
-                  >
-                    Cutaway
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed="false"
-                    className="lab-view-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors hover:bg-surface hover:text-dark-slate"
-                    data-view="Exploded"
-                    data-caption="Exploded view ? Facility shell and configurable plant"
-                  >
-                    Exploded
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed="false"
-                    className="lab-view-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors hover:bg-surface hover:text-dark-slate"
-                    data-view="Blueprint"
-                    data-caption="Blueprint view ? Illustrative dimensional envelope"
-                  >
-                    Blueprint
-                  </button>
-
-                  <button
-                    type="button"
-                    aria-pressed="false"
-                    className="lab-view-btn rounded-full bg-primary text-on-primary px-3.5 py-1.5 font-label text-label-md transition-colors hover:bg-surface hover:text-dark-slate"
-                    data-view="Isometric"
-                    data-caption="Isometric view ? Configured facility footprint and systems"
-                  >
-                    Isometric
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative rounded-lg overflow-hidden bg-surface">
-                <EngineeringLabScene
-                  configuration={labConfiguration}
-                  view={labView}
-                />
-
-                <div className="absolute bottom-3 left-3 right-3 rounded-lg bg-deep-pine/90 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                  <span
-                    id="lab-view-caption"
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-deep-pine"
-                  >
-                    Exterior Architectural Model â€” Rooftop solar PV, chillers,
-                    and warehouse shell
-                  </span>
-
-                  <span
-                    id="lab-active-industry-badge"
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-lime-accent"
-                  >
-                    Industrial Manufacturing
-                  </span>
-                </div>
-              </div>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-mint-surface"
-              >
-                Interactive 3D geometry, equipment placement, and facility
-                envelope scale dynamically with your selected dimensions and
-                industry parameters.
-              </p>
-            </div>
-
-            <div className="lg:col-span-3 rounded-xl bg-surface p-gutter-lg flex flex-col justify-between gap-gutter-md">
-              <div className="flex flex-col gap-gutter-sm">
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary uppercase tracking-wider"
-                >
-                  Preliminary Engineering Estimates
-                </span>
-
-                <div className="rounded-lg bg-neutral-card p-3.5 flex flex-col gap-0.5">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Total facility area
-                  </span>
-
-                  <span
-                    id="res-area"
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-semibold text-primary"
-                  >
-                    1,000 mÂ²
-                  </span>
-                </div>
-
-                <div className="rounded-lg bg-neutral-card p-3.5 flex flex-col gap-0.5">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Building volume
-                  </span>
-
-                  <span
-                    id="res-volume"
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-semibold text-primary"
-                  >
-                    8,000 mÂ³
-                  </span>
-                </div>
-
-                <div className="rounded-lg bg-neutral-card p-3.5 flex flex-col gap-0.5">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Estimated cooling load
-                  </span>
-
-                  <span
-                    id="res-cooling"
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-semibold text-primary"
-                  >
-                    45 TR
-                  </span>
-                </div>
-
-                <div className="rounded-lg bg-neutral-card p-3.5 flex flex-col gap-0.5">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Airflow requirements
-                  </span>
-
-                  <span
-                    id="res-airflow"
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-semibold text-primary"
-                  >
-                    18,000 CFM
-                  </span>
-                </div>
-
-                <div className="rounded-lg bg-neutral-card p-3.5 flex flex-col gap-0.5">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Equipment requirements
-                  </span>
-
-                  <span
-                    id="res-equipment"
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm font-medium text-dark-slate"
-                  >
-                    6 units Â· Chilled Water + AHU
-                  </span>
-                </div>
-
-                <div className="rounded-lg bg-neutral-card p-3.5 flex flex-col gap-0.5">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Solar capacity
-                  </span>
-
-                  <span
-                    id="res-solar"
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-semibold text-primary"
-                  >
-                    100 kWp
-                  </span>
-                </div>
-
-                <div className="rounded-lg bg-neutral-card p-3.5 flex flex-col gap-0.5">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Storage requirements
-                  </span>
-
-                  <span
-                    id="res-storage"
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm font-medium text-dark-slate"
-                  >
-                    20 MT Cold Room Â· Integrated TES
-                  </span>
-                </div>
-              </div>
-
-              <a
-                href="#contact"
-                data-component-id="button-primary-proposal"
-                data-component-type="button"
-                data-component-variant="primary"
-                className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine text-center"
-              >
-                <span data-design-text-token="label-lg">
-                  Request Detailed Engineering Proposal
-                </span>
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="industries" className="py-16 lg:py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-xs max-w-prose">
-            <span
-              data-design-text-token="label-md"
-              className="font-label text-label-md text-primary tracking-wider uppercase"
-            >
-              INDUSTRIES WE SERVE
-            </span>
-
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <h2
               data-design-text-token="display-md"
               className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
             >
-              Engineered for Real-World Challenges.
+              Industries engineered for real-world challenges.
             </h2>
+            <p className="font-body text-body-md text-on-surface-variant max-w-md">
+              Seven industrial and commercial sectors supported across
+              fabrication, cooling, and solar power.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-            <article className="rounded-xl bg-neutral-card p-gutter-lg flex flex-col gap-gutter-sm">
-              <span
-                className="material-symbols-outlined text-headline-md text-primary"
-                aria-hidden="true"
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-outline-variant list-none p-0 m-0">
+            {industries.map((sector, index) => (
+              <li
+                key={sector.name}
+                className={`py-6 border-b border-outline-variant flex flex-col gap-2 ${index === industries.length - 1 ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-3 lg:gap-8 lg:items-baseline" : ""}`}
               >
-                factory
-              </span>
-
-              <h3
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg font-medium text-primary"
-              >
-                Industrial manufacturing
-              </h3>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-on-surface"
-              >
-                Custom fabrication, process chillers, oil cooling, and
-                shop-floor ventilation.
-              </p>
-            </article>
-
-            <article className="rounded-xl bg-neutral-card p-gutter-lg flex flex-col gap-gutter-sm">
-              <span
-                className="material-symbols-outlined text-headline-md text-primary"
-                aria-hidden="true"
-              >
-                eco
-              </span>
-
-              <h3
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg font-medium text-primary"
-              >
-                Agriculture &amp; horticulture
-              </h3>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-on-surface"
-              >
-                Solar-integrated green cold storage and post-harvest
-                preservation chambers.
-              </p>
-            </article>
-
-            <article className="rounded-xl bg-neutral-card p-gutter-lg flex flex-col gap-gutter-sm">
-              <span
-                className="material-symbols-outlined text-headline-md text-primary"
-                aria-hidden="true"
-              >
-                restaurant
-              </span>
-
-              <h3
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg font-medium text-primary"
-              >
-                Food processing
-              </h3>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-on-surface"
-              >
-                Hygienic temperature-controlled processing lines and thermal
-                energy storage.
-              </p>
-            </article>
-
-            <article className="rounded-xl bg-neutral-card p-gutter-lg flex flex-col gap-gutter-sm">
-              <span
-                className="material-symbols-outlined text-headline-md text-primary"
-                aria-hidden="true"
-              >
-                biotech
-              </span>
-
-              <h3
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg font-medium text-primary"
-              >
-                Pharmaceutical industries
-              </h3>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-on-surface"
-              >
-                Precision HVAC, clean-room air handling, and controlled
-                cold-chain storage.
-              </p>
-            </article>
-
-            <article className="rounded-xl bg-neutral-card p-gutter-lg flex flex-col gap-gutter-sm">
-              <span
-                className="material-symbols-outlined text-headline-md text-primary"
-                aria-hidden="true"
-              >
-                warehouse
-              </span>
-
-              <h3
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg font-medium text-primary"
-              >
-                Warehousing &amp; logistics
-              </h3>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-on-surface"
-              >
-                High-volume industrial ventilation, PUF storage zones, and
-                rooftop solar EPC.
-              </p>
-            </article>
-
-            <article className="rounded-xl bg-neutral-card p-gutter-lg flex flex-col gap-gutter-sm">
-              <span
-                className="material-symbols-outlined text-headline-md text-primary"
-                aria-hidden="true"
-              >
-                local_hospital
-              </span>
-
-              <h3
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg font-medium text-primary"
-              >
-                Healthcare
-              </h3>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-on-surface"
-              >
-                Reliable VRF commissioning, chiller plants, and medical-grade
-                air distribution.
-              </p>
-            </article>
-
-            <article className="rounded-xl bg-neutral-card p-gutter-lg flex flex-col gap-gutter-sm sm:col-span-2">
-              <span
-                className="material-symbols-outlined text-headline-md text-primary"
-                aria-hidden="true"
-              >
-                apartment
-              </span>
-
-              <h3
-                data-design-text-token="body-lg"
-                className="font-body text-body-lg font-medium text-primary"
-              >
-                Commercial infrastructure
-              </h3>
-
-              <p
-                data-design-text-token="body-sm"
-                className="font-body text-body-sm text-on-surface"
-              >
-                Energy-focused HVAC architecture, solar power integration, and
-                engineering consultancy.
-              </p>
-            </article>
-          </div>
+                <h3 className="font-title text-title-lg font-medium text-primary">
+                  <span className="font-label text-label-md text-on-surface-variant tabular-nums mr-2">
+                    0{index + 1}.
+                  </span>
+                  {sector.name}
+                </h3>
+                <p
+                  className={`font-body text-body-sm text-on-surface-variant ${index === industries.length - 1 ? "lg:col-span-2" : ""}`}
+                >
+                  {sector.scope}
+                </p>
+              </li>
+            ))}
+          </ol>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section id="clients" className="py-16 lg:py-20 bg-neutral-card ">
+      <SectionReveal className="py-6 bg-surface border-y border-outline-variant overflow-hidden">
+        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-wrap items-center justify-between gap-4 text-dark-slate">
+          <span className="font-body text-body-md font-medium">
+            Industrial Manufacturing
+          </span>
+          <span
+            className="font-body text-body-md font-medium sm:border-l sm:border-outline-variant sm:pl-6"
+          >
+            HVAC &amp; Chiller Systems
+          </span>
+          <span
+            className="font-body text-body-md font-medium sm:border-l sm:border-outline-variant sm:pl-6"
+          >
+            20 MT Green Cold Storage
+          </span>
+          <span
+            className="font-body text-body-md font-medium sm:border-l sm:border-outline-variant sm:pl-6"
+          >
+            Solar EPC &amp; Thermal Storage
+          </span>
+        </div>
+      </SectionReveal>
+
+      <ProjectsSection />
+
+      <SectionReveal id="clients" className="py-16 lg:py-20 bg-neutral-card">
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-xs max-w-prose">
-            <span
-              data-design-text-token="label-md"
-              className="font-label text-label-md text-primary tracking-wider uppercase"
-            >
-              OUR CLIENTS
-            </span>
-
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <h2
               data-design-text-token="headline-lg"
               className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary text-balance"
             >
               Trusted by industrial and engineering leaders.
             </h2>
+            <p className="font-body text-body-sm text-on-surface-variant">
+              Client organizations across manufacturing and cold-chain operations.
+            </p>
           </div>
 
           <ClientsMarquee />
         </div>
-      </section>
+      </SectionReveal>
 
-      <section id="projects" className="py-16 lg:py-24 bg-sage-surface ">
+      <ApproachSection />
+
+      <CommitmentsSection />
+
+      <SolarLab />
+
+      <SectionReveal id="about" className="py-16 lg:py-24 bg-surface">
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-xs max-w-prose">
-            <span
-              data-design-text-token="label-md"
-              className="font-label text-label-md text-primary tracking-wider uppercase"
-            >
-              ENGINEERING IN ACTION
-            </span>
-
-            <h2
-              data-design-text-token="display-md"
-              className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
-            >
-              Real Engineering. Real Applications.
-            </h2>
-          </div>
-
-          <div className="rounded-xl bg-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-            <div className="lg:col-span-6 relative">
-              <img
-                src="/images/greencoldstorage2.png"
-                alt="Illustrative 3D engineering model of the 20 MT Green Cold Storage facility"
-                className="w-full h-72 lg:h-full object-cover"
-              />
-
-              <span
-                data-design-text-token="label-md"
-                className="absolute top-4 left-4 rounded-full bg-deep-pine/90 text-lime-accent px-3.5 py-1.5 font-label text-label-md"
-              >
-                Illustrative 3D Engineering Model
-              </span>
-            </div>
-
-            <div className="lg:col-span-6 p-6 md:p-10 flex flex-col justify-between gap-gutter-lg">
-              <div className="flex flex-col gap-gutter-sm">
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary uppercase tracking-wider"
-                >
-                  Featured Engineering Application
-                </span>
-
-                <h3
-                  data-design-text-token="headline-md"
-                  className="font-headline text-headline-md text-primary"
-                >
-                  20 MT Green Cold Storage
-                </h3>
-
-                <p
-                  data-design-text-token="body-md"
-                  className="font-body text-body-md text-on-surface"
-                >
-                  An integrated cold storage solution combining refrigeration,
-                  insulated storage infrastructure and energy-focused
-                  engineering.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md pt-4 ">
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-on-surface-variant"
-                  >
-                    Storage capacity
-                  </span>
-
-                  <span
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-medium text-primary"
-                  >
-                    20 Metric Tonnes (MT)
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-on-surface-variant"
-                  >
-                    Engineering solution
-                  </span>
-
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-dark-slate"
-                  >
-                    PUF insulated cold rooms &amp; industrial refrigeration unit
-                  </span>
-                </div>
-
-                <div className="sm:col-span-2 flex flex-col gap-1">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-on-surface-variant"
-                  >
-                    Technology integration
-                  </span>
-
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-dark-slate"
-                  >
-                    Solar-integrated power readiness, balanced airflow
-                    distribution, and thermal load management.
-                  </span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="py-16 lg:py-24 bg-surface">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-            <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-              <span
-                data-design-text-token="label-md"
-                className="font-label text-label-md text-primary tracking-wider uppercase"
-              >
-                ABOUT US
-              </span>
-
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+            <div className="lg:col-span-6 flex flex-col gap-gutter-md">
               <h2
                 data-design-text-token="display-md"
                 className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
               >
-                Built on Engineering. Driven by Innovation.
+                Built on engineering, driven by practical execution.
               </h2>
 
               <p
@@ -2024,160 +464,117 @@ export function StitchMain({
                 cold storage, thermal energy storage and renewable energy
                 solutions to address modern industrial challenges.
               </p>
-            </div>
 
-            <div className="lg:col-span-5 rounded-xl bg-neutral-card overflow-hidden flex flex-col">
-              <img
-                src="/images/1.png"
-                alt="Unexgen Technology Pvt. Ltd. industrial manufacturing facility"
-                className="w-full h-52 object-cover bg-surface "
-              />
-
-              <div className="p-gutter-xl flex flex-col gap-gutter-md">
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary uppercase tracking-wider"
-                >
-                  Company Profile
-                </span>
-
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Organization
-                  </span>
-
-                  <span
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 pt-6 mt-4 border-t border-outline-variant">
+                <div className="flex flex-col gap-2">
+                  <h3
                     data-design-text-token="title-lg"
-                    className="font-title text-title-lg font-medium text-primary"
+                    className="font-title text-title-lg text-primary"
                   >
-                    Unexgen Technology Pvt. Ltd.
-                  </span>
+                    Our vision
+                  </h3>
+                  <p
+                    data-design-text-token="body-md"
+                    className="font-body text-body-md text-on-surface"
+                  >
+                    To advance industrial engineering through innovative,
+                    efficient and responsible technologies.
+                  </p>
                 </div>
 
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
+                <div className="flex flex-col gap-2">
+                  <h3
+                    data-design-text-token="title-lg"
+                    className="font-title text-title-lg text-primary"
                   >
-                    Established
-                  </span>
-
-                  <span
+                    Our mission
+                  </h3>
+                  <p
                     data-design-text-token="body-md"
-                    className="font-body text-body-md text-dark-slate"
+                    className="font-body text-body-md text-on-surface"
                   >
-                    November 2025
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Location
-                  </span>
-
-                  <span
-                    data-design-text-token="body-md"
-                    className="font-body text-body-md text-dark-slate"
-                  >
-                    Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India
-                  </span>
-                </div>
-
-                <div className="flex flex-col gap-1">
-                  <span
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-on-surface-variant"
-                  >
-                    Tagline
-                  </span>
-
-                  <span
-                    data-design-text-token="body-md"
-                    className="font-body text-body-md font-medium text-primary"
-                  >
-                    Engineering the Next Generation of Industry.
-                  </span>
+                    To deliver practical engineering solutions through
+                    manufacturing, technical consultancy and integrated system
+                    design.
+                  </p>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
-            <div className="rounded-xl bg-sage-surface p-gutter-xl flex flex-col gap-gutter-sm">
-              <h3
-                data-design-text-token="title-lg"
-                className="font-title text-title-lg text-primary"
-              >
-                Our vision
-              </h3>
+            <div className="lg:col-span-6 rounded-lg bg-neutral-card overflow-hidden flex flex-col border border-outline-variant">
+              <img
+                src="/images/1.png"
+                alt="Unexgen Technology Pvt. Ltd. industrial manufacturing facility"
+                className="w-full h-56 object-cover bg-surface"
+              />
 
-              <p
-                data-design-text-token="body-md"
-                className="font-body text-body-md text-on-surface"
-              >
-                To advance industrial engineering through innovative, efficient
-                and responsible technologies.
-              </p>
-            </div>
-
-            <div className="rounded-xl bg-sage-surface p-gutter-xl flex flex-col gap-gutter-sm">
-              <h3
-                data-design-text-token="title-lg"
-                className="font-title text-title-lg text-primary"
-              >
-                Our mission
-              </h3>
-
-              <p
-                data-design-text-token="body-md"
-                className="font-body text-body-md text-on-surface"
-              >
-                To deliver practical engineering solutions through
-                manufacturing, technical consultancy and integrated system
-                design.
-              </p>
+              <div className="p-6 md:p-8">
+                <h3 className="font-title text-title-lg text-primary mb-4">
+                  Company profile
+                </h3>
+                <dl className="divide-y divide-outline-variant border-t border-outline-variant">
+                  <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-body text-body-sm text-on-surface-variant">
+                      Organization
+                    </dt>
+                    <dd className="font-body text-body-md font-medium text-primary sm:text-right">
+                      Unexgen Technology Pvt. Ltd.
+                    </dd>
+                  </div>
+                  <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-body text-body-sm text-on-surface-variant">
+                      Established
+                    </dt>
+                    <dd className="font-body text-body-md text-dark-slate sm:text-right">
+                      November 2025
+                    </dd>
+                  </div>
+                  <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-body text-body-sm text-on-surface-variant">
+                      Location
+                    </dt>
+                    <dd className="font-body text-body-md text-dark-slate sm:text-right">
+                      Chhatrapati Sambhajinagar (Aurangabad), Maharashtra, India
+                    </dd>
+                  </div>
+                  <div className="py-3 flex flex-col sm:flex-row sm:justify-between gap-1">
+                    <dt className="font-body text-body-sm text-on-surface-variant">
+                      Tagline
+                    </dt>
+                    <dd className="font-body text-body-md font-medium text-primary sm:text-right">
+                      Engineering the Next Generation of Industry.
+                    </dd>
+                  </div>
+                </dl>
+              </div>
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section
+      <SectionReveal
         id="team"
         aria-labelledby="team-title"
         className="py-16 lg:py-24 bg-sage-surface"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="max-w-3xl flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-md text-primary tracking-wider uppercase">
-              OUR TEAM
-            </span>
             <h2
               id="team-title"
               className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
             >
-              Engineering minds, working together.
+              Our team: engineering minds, working together.
             </h2>
             <p className="font-body text-body-lg text-on-surface">
-              Meet the people leading Unexgenâ€™s work across industrial
+              Meet the people leading Unexgen’s work across industrial
               engineering and integrated energy solutions.
             </p>
           </div>
           <div className="grid grid-cols-1 gap-gutter-md sm:grid-cols-2 lg:grid-cols-4">
-            {[
-              { name: "Musharraf Khan", role: "CEO" },
-              { name: "Mukhtadeer Khan", role: "Team member" },
-              { name: "Mojez Khan", role: "Team member" },
-              { name: "Danish Khan", role: "Team member" },
-            ].map((member) => (
+            {teamMembers.map((member) => (
               <article
                 key={member.name}
-                className="overflow-hidden rounded-xl bg-surface"
+                className="overflow-hidden rounded-lg bg-surface border border-outline-variant"
               >
                 <div
                   className="team-portrait-placeholder"
@@ -2193,7 +590,7 @@ export function StitchMain({
                     Portrait to be provided
                   </span>
                 </div>
-                <div className="flex min-h-28 flex-col justify-center gap-1 p-gutter-lg">
+                <div className="flex min-h-24 flex-col justify-center gap-1 p-5">
                   <h3 className="font-title text-title-lg font-medium text-primary">
                     {member.name}
                   </h3>
@@ -2205,17 +602,17 @@ export function StitchMain({
             ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section id="updates" className="py-16 lg:py-24 bg-surface ">
+      <SectionReveal id="updates" className="py-16 lg:py-24 bg-surface">
         <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-wrap items-end justify-between gap-gutter-md">
-            <div className="flex flex-col gap-gutter-xs">
+            <div className="flex flex-col gap-gutter-xs max-w-2xl">
               <h2
-                data-design-text-token="headline-md"
-                className="font-headline text-headline-md text-dark-slate"
+                data-design-text-token="headline-lg"
+                className="font-headline text-headline-lg-mobile lg:text-headline-lg text-primary"
               >
-                Engineering Beyond the Drawing Board.
+                Engineering beyond the drawing board.
               </h2>
 
               <p
@@ -2232,223 +629,73 @@ export function StitchMain({
                 href="https://unexgentechnology.in/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-4 py-2 font-label text-label-md text-dark-slate hover:bg-sage-surface transition-colors duration-state-change"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface px-4 py-2 font-label text-label-md text-dark-slate hover:bg-sage-surface transition-colors duration-state-change"
               >
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
-                  aria-hidden="true"
-                >
-                  language
-                </span>
-
-                <span data-design-text-token="label-md">Website</span>
+                <Globe size={16} aria-hidden="true" className="text-primary" />
+                <span>Website</span>
               </a>
 
               <a
-                href="https://wa.me/918275582562"
+                href={whatsapp()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface px-4 py-2 font-label text-label-md text-dark-slate hover:bg-sage-surface transition-colors duration-state-change"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-outline-variant bg-surface px-4 py-2 font-label text-label-md text-dark-slate hover:bg-sage-surface transition-colors duration-state-change"
               >
-                <span
-                  className="material-symbols-outlined text-title-lg text-primary"
+                <MessageCircle
+                  size={16}
                   aria-hidden="true"
-                >
-                  chat
-                </span>
-
-                <span data-design-text-token="label-md">WhatsApp</span>
+                  className="text-primary"
+                />
+                <span>WhatsApp</span>
               </a>
             </div>
           </div>
 
           <div
             id="social-feed"
-            className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch"
+            className="grid grid-cols-1 md:grid-cols-3 gap-8 border-t border-outline-variant pt-8"
           >
-            <article
-              data-component-id="card-elevated"
-              data-component-type="card"
-              data-component-variant="elevated"
-              className="h-full rounded-xl bg-surface overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src="/images/hvac1.jpg"
-                alt="Industrial HVAC systems, chillers, and custom duct fabrication"
-                className="w-full h-72 object-cover"
-              />
-
-              <div className="p-gutter-lg flex flex-col gap-gutter-md">
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary"
+            {engineeringUpdates.map((item) => (
+              <article
+                key={item.area}
+                className="flex flex-col justify-between gap-5 border-b border-outline-variant pb-6 md:border-b-0 md:pb-0"
+              >
+                <div className="flex flex-col gap-2">
+                  <h3 className="font-title text-title-lg font-medium text-primary">
+                    {item.area}
+                  </h3>
+                  <p className="font-body text-body-sm text-on-surface">
+                    {item.summary}
+                  </p>
+                </div>
+                <Link
+                  href={item.href}
+                  className="inline-flex w-fit items-center gap-1.5 font-label text-label-md text-primary underline underline-offset-4 hover:text-deep-pine"
                 >
-                  HVAC &amp; VRF Commissioning
-                </span>
-
-                <p
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm text-on-surface"
-                >
-                  Precision industrial ducting, water and oil chillers, and VRF
-                  commissioning engineered for demanding plant environments.
-                </p>
-              </div>
-            </article>
-
-            <article
-              data-component-id="card-elevated"
-              data-component-type="card"
-              data-component-variant="elevated"
-              className="h-full rounded-xl bg-surface overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src="/images/greencoldstorage2.png"
-                alt="Solar-integrated PUF insulated cold storage system visualization"
-                className="w-full h-72 object-cover"
-              />
-
-              <div className="p-gutter-lg flex flex-col gap-gutter-md">
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary"
-                >
-                  Cold Storage Systems
-                </span>
-
-                <p
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm text-on-surface"
-                >
-                  PUF insulated cold rooms and solar-integrated refrigeration
-                  engineering for agricultural and commercial storage.
-                </p>
-              </div>
-            </article>
-
-            <article
-              data-component-id="card-elevated"
-              data-component-type="card"
-              data-component-variant="elevated"
-              className="h-full rounded-xl bg-surface overflow-hidden flex flex-col justify-between"
-            >
-              <img
-                src="/images/4.png"
-                alt="Industrial rooftop solar EPC and renewable energy infrastructure"
-                className="w-full h-72 object-cover"
-              />
-
-              <div className="p-gutter-lg flex flex-col gap-gutter-md">
-                <span
-                  data-design-text-token="label-md"
-                  className="font-label text-label-md text-primary"
-                >
-                  Solar EPC &amp; Thermal Storage
-                </span>
-
-                <p
-                  data-design-text-token="body-sm"
-                  className="font-body text-body-sm text-on-surface"
-                >
-                  Integrating industrial rooftop solar infrastructure with
-                  thermal energy storage and heat exchange systems.
-                </p>
-              </div>
-            </article>
+                  {item.action}
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
           </div>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section id="bilan" className="py-16 lg:py-24 bg-primary text-on-primary">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-            <h2
-              data-design-text-token="display-lg"
-              className="font-display text-display-lg-mobile lg:text-display-lg text-on-primary text-balance"
-            >
-              Ready to engineer your facility?
-            </h2>
+      <FaqSection />
 
-            <p
-              data-design-text-token="headline-sm"
-              className="font-headline text-headline-sm text-lime-accent"
-            >
-              Engineering the Next Generation of Industry.
-            </p>
+      <ReadinessSection />
 
-            <div className="pt-2">
-              <a
-                href="#contact"
-                data-component-id="button-primary"
-                data-component-type="button"
-                data-component-variant="primary"
-                className="inline-flex items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface"
-              >
-                <span data-design-text-token="label-lg">
-                  Request a Consultation
-                </span>
-              </a>
-            </div>
-          </div>
-
-          <div className="lg:col-span-5 rounded-xl bg-deep-pine p-gutter-xl flex flex-col gap-gutter-md">
-            <p
-              data-design-text-token="title-lg"
-              className="font-title text-title-lg text-on-deep-pine"
-            >
-              Where are you in your project?
-            </p>
-
-            <p
-              id="bilan-feedback"
-              data-design-text-token="body-sm"
-              className="font-body text-body-sm text-mint-surface"
-            >
-              Start with an initial consultation and facility assessment with
-              our engineering team.
-            </p>
-
-            <div className="flex flex-wrap gap-gutter-sm">
-              <button
-                type="button"
-                data-bilan-msg="Share your technical specificationsâ€”we will validate feasibility and prepare an engineering proposal."
-                className="bilan-choice rounded-full bg-lime-accent text-on-lime-accent px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-mint-surface"
-              >
-                <span data-design-text-token="label-md">
-                  I know what I need
-                </span>
-              </button>
-
-              <button
-                type="button"
-                data-bilan-msg="Start with an initial consultation and facility assessment with our engineering team."
-                className="bilan-choice rounded-full border border-outline text-on-deep-pine px-4 py-2 font-label text-label-md transition-colors duration-state-change hover:bg-primary"
-              >
-                <span data-design-text-token="label-md">I need guidance</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section
+      <SectionReveal
         id="newsletter"
         className="py-16 lg:py-20 bg-dark-slate text-on-dark-slate"
       >
         <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
           <div className="lg:col-span-6 flex flex-col gap-gutter-sm">
-            <span
-              data-design-text-token="label-md"
-              className="font-label text-label-md text-lime-accent"
-            >
-              Technical Briefings
-            </span>
-
             <h2
               data-design-text-token="headline-lg"
               className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-dark-slate"
             >
-              Stay updated on industrial engineering
+              Technical briefings on industrial engineering
             </h2>
 
             <p
@@ -2460,7 +707,8 @@ export function StitchMain({
             </p>
           </div>
 
-          <form
+          <ManagedForm
+            kind="newsletter"
             id="newsletter-form"
             className="lg:col-span-6 flex flex-col sm:flex-row items-stretch sm:items-end gap-gutter-sm"
           >
@@ -2484,7 +732,7 @@ export function StitchMain({
                 autoComplete="email"
                 required
                 placeholder="name@company.in"
-                className="w-full rounded-lg border border-outline bg-dark-slate px-4 py-3 font-body text-body-md text-on-dark-slate placeholder:text-outline focus:border-lime-accent focus:ring-lime-accent"
+                className="w-full min-h-[46px] rounded-lg border border-outline bg-dark-slate px-4 py-3 font-body text-body-md text-on-dark-slate placeholder:text-outline focus:border-lime-accent focus:ring-lime-accent"
               />
             </label>
 
@@ -2493,284 +741,17 @@ export function StitchMain({
               data-component-id="button-primary"
               data-component-type="button"
               data-component-variant="primary"
-              className="inline-flex items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface shrink-0"
+              className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface shrink-0"
             >
-              <span data-design-text-token="label-lg">Subscribe</span>
+              Subscribe
             </button>
-          </form>
-          <p
-            id="newsletter-status"
-            role="status"
-            className="hidden font-body text-body-sm text-mint-surface lg:col-span-6 lg:col-start-7"
-          ></p>
+          </ManagedForm>
         </div>
-      </section>
+      </SectionReveal>
 
-      <section className="py-8 bg-surface overflow-hidden">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 flex flex-wrap items-center justify-between gap-gutter-md text-dark-slate">
-          <span
-            data-design-text-token="body-md"
-            className="font-body text-body-md font-medium"
-          >
-            Industrial Manufacturing
-          </span>
-
-          <span
-            className="w-2 h-2 rounded-full bg-primary"
-            aria-hidden="true"
-          ></span>
-
-          <span
-            data-design-text-token="body-md"
-            className="font-body text-body-md font-medium"
-          >
-            HVAC &amp; Chiller Systems
-          </span>
-
-          <span
-            className="w-2 h-2 rounded-full bg-primary"
-            aria-hidden="true"
-          ></span>
-
-          <span
-            data-design-text-token="body-md"
-            className="font-body text-body-md font-medium"
-          >
-            20 MT Green Cold Storage
-          </span>
-
-          <span
-            className="w-2 h-2 rounded-full bg-primary"
-            aria-hidden="true"
-          ></span>
-
-          <span
-            data-design-text-token="body-md"
-            className="font-body text-body-md font-medium"
-          >
-            Solar EPC &amp; Thermal Storage
-          </span>
-        </div>
-      </section>
-
-      <section id="faq" className="py-16 lg:py-24 bg-surface ">
-        <div className="max-w-7xl mx-auto px-5 md:px-8 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-          <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-            <h2
-              data-design-text-token="display-md"
-              className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
-            >
-              Frequently asked questions
-            </h2>
-
-            <p
-              data-design-text-token="body-lg"
-              className="font-body text-body-lg text-on-surface-variant max-w-prose"
-            >
-              Clear answers on how Unexgen Technology Pvt. Ltd. approaches
-              engineering consultancy, manufacturing, and project execution.
-            </p>
-          </div>
-
-          <div className="lg:col-span-7 flex flex-col gap-gutter-md">
-            <div
-              className="faq-item rounded-xl bg-neutral-card overflow-hidden"
-              data-open="true"
-            >
-              <h3 className="faq-heading">
-                <button
-                  id="faq-question-1"
-                  type="button"
-                  className="faq-toggle w-full flex items-center justify-between text-left"
-                  aria-expanded="true"
-                  aria-controls="faq-answer-1"
-                >
-                  <span
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg text-primary"
-                  >
-                    What capabilities does Unexgen Technology combine under one
-                    roof?
-                  </span>
-
-                  <span
-                    className="faq-icon material-symbols-outlined text-title-lg text-primary"
-                    aria-hidden="true"
-                  >
-                    expand_more
-                  </span>
-                </button>
-              </h3>
-
-              <div
-                id="faq-answer-1"
-                className="faq-panel"
-                role="region"
-                aria-labelledby="faq-question-1"
-                aria-hidden="false"
-              >
-                <div className="faq-panel-inner">
-                  <p
-                    data-design-text-token="body-md"
-                    className="font-body text-body-md text-on-surface"
-                  >
-                    We integrate industrial manufacturing, engineering
-                    consultancy, HVAC &amp; industrial cooling, solar-integrated
-                    cold storage, thermal energy storage, and solar EPC
-                    infrastructure.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="faq-item rounded-xl bg-neutral-card overflow-hidden">
-              <h3 className="faq-heading">
-                <button
-                  id="faq-question-2"
-                  type="button"
-                  className="faq-toggle w-full flex items-center justify-between text-left"
-                  aria-expanded="false"
-                  aria-controls="faq-answer-2"
-                >
-                  <span
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg text-primary"
-                  >
-                    How accurate are the Engineering Lab calculations?
-                  </span>
-
-                  <span
-                    className="faq-icon material-symbols-outlined text-title-lg text-primary"
-                    aria-hidden="true"
-                  >
-                    expand_more
-                  </span>
-                </button>
-              </h3>
-
-              <div
-                id="faq-answer-2"
-                className="faq-panel"
-                role="region"
-                aria-labelledby="faq-question-2"
-                aria-hidden="true"
-                inert
-              >
-                <div className="faq-panel-inner">
-                  <p
-                    data-design-text-token="body-md"
-                    className="font-body text-body-md text-on-surface"
-                  >
-                    The Engineering Lab provides Preliminary Engineering
-                    Estimates based on building dimensions and industry
-                    parameters. Our engineers follow up with detailed load
-                    calculations and site feasibility assessments.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="faq-item rounded-xl bg-neutral-card overflow-hidden">
-              <h3 className="faq-heading">
-                <button
-                  id="faq-question-3"
-                  type="button"
-                  className="faq-toggle w-full flex items-center justify-between text-left"
-                  aria-expanded="false"
-                  aria-controls="faq-answer-3"
-                >
-                  <span
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg text-primary"
-                  >
-                    Do you offer both custom fabrication and engineering
-                    consultancy?
-                  </span>
-
-                  <span
-                    className="faq-icon material-symbols-outlined text-title-lg text-primary"
-                    aria-hidden="true"
-                  >
-                    expand_more
-                  </span>
-                </button>
-              </h3>
-
-              <div
-                id="faq-answer-3"
-                className="faq-panel"
-                role="region"
-                aria-labelledby="faq-question-3"
-                aria-hidden="true"
-                inert
-              >
-                <div className="faq-panel-inner">
-                  <p
-                    data-design-text-token="body-md"
-                    className="font-body text-body-md text-on-surface"
-                  >
-                    Yes. We support clients from initial technical feasibility
-                    and equipment selection through custom manufacturing,
-                    industrial ducting fabrication, installation, and
-                    commissioning.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            <div className="faq-item rounded-xl bg-neutral-card overflow-hidden">
-              <h3 className="faq-heading">
-                <button
-                  id="faq-question-4"
-                  type="button"
-                  className="faq-toggle w-full flex items-center justify-between text-left"
-                  aria-expanded="false"
-                  aria-controls="faq-answer-4"
-                >
-                  <span
-                    data-design-text-token="title-lg"
-                    className="font-title text-title-lg text-primary"
-                  >
-                    Where is Unexgen Technology Pvt. Ltd. located?
-                  </span>
-
-                  <span
-                    className="faq-icon material-symbols-outlined text-title-lg text-primary"
-                    aria-hidden="true"
-                  >
-                    expand_more
-                  </span>
-                </button>
-              </h3>
-
-              <div
-                id="faq-answer-4"
-                className="faq-panel"
-                role="region"
-                aria-labelledby="faq-question-4"
-                aria-hidden="true"
-                inert
-              >
-                <div className="faq-panel-inner">
-                  <p
-                    data-design-text-token="body-md"
-                    className="font-body text-body-md text-on-surface"
-                  >
-                    We are based in Chilkalthana MIDC, Naregaon, Chhatrapati
-                    Sambhajinagar (Aurangabad), Maharashtra, India, and work
-                    with industrial and commercial clients on project
-                    requirements.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="py-16 lg:py-24 bg-sage-surface">
+      <SectionReveal id="contact" className="py-16 lg:py-24 bg-sage-surface">
         <div className="max-w-7xl mx-auto px-5 md:px-8">
-          <div className="rounded-xl bg-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div className="rounded-lg bg-surface overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch border border-outline-variant">
             <div className="lg:col-span-5 bg-deep-pine text-on-deep-pine flex flex-col justify-between">
               <img
                 src="/images/3.png"
@@ -2779,30 +760,20 @@ export function StitchMain({
               />
 
               <div className="p-6 md:p-8 flex flex-col gap-gutter-md flex-1 justify-between">
-                <div className="flex flex-col gap-gutter-xs">
-                  <span
-                    data-design-text-token="label-md"
-                    className="font-label text-label-md text-lime-accent uppercase tracking-wider"
-                  >
-                    Direct Engineering Desk
-                  </span>
-
-                  <h3
-                    data-design-text-token="headline-sm"
-                    className="font-headline text-headline-sm text-on-deep-pine"
-                  >
-                    Unexgen Technology Pvt. Ltd.
-                  </h3>
-                </div>
+                <h3
+                  data-design-text-token="headline-sm"
+                  className="font-headline text-headline-sm text-on-deep-pine"
+                >
+                  Direct engineering desk: Unexgen Technology Pvt. Ltd.
+                </h3>
 
                 <div className="flex flex-col gap-3">
                   <div className="flex items-start gap-3">
-                    <span
-                      className="material-symbols-outlined text-title-lg text-lime-accent shrink-0"
+                    <Phone
+                      size={18}
                       aria-hidden="true"
-                    >
-                      call
-                    </span>
+                      className="text-lime-accent shrink-0 mt-0.5"
+                    />
 
                     <div className="flex flex-col">
                       <span
@@ -2823,12 +794,11 @@ export function StitchMain({
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <span
-                      className="material-symbols-outlined text-title-lg text-lime-accent shrink-0"
+                    <MessageCircle
+                      size={18}
                       aria-hidden="true"
-                    >
-                      chat
-                    </span>
+                      className="text-lime-accent shrink-0 mt-0.5"
+                    />
 
                     <div className="flex flex-col">
                       <span
@@ -2839,7 +809,7 @@ export function StitchMain({
                       </span>
 
                       <a
-                        href="https://wa.me/918275582562"
+                        href={whatsapp()}
                         target="_blank"
                         rel="noopener noreferrer"
                         data-design-text-token="body-sm"
@@ -2851,12 +821,11 @@ export function StitchMain({
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <span
-                      className="material-symbols-outlined text-title-lg text-lime-accent shrink-0"
+                    <Mail
+                      size={18}
                       aria-hidden="true"
-                    >
-                      mail
-                    </span>
+                      className="text-lime-accent shrink-0 mt-0.5"
+                    />
 
                     <div className="flex flex-col">
                       <span
@@ -2867,22 +836,21 @@ export function StitchMain({
                       </span>
 
                       <a
-                        href="mailto:office.unexgentechnology@gmail.com"
+                        href={"mailto:" + salesEmail}
                         data-design-text-token="body-sm"
                         className="font-body text-body-sm text-on-deep-pine hover:text-lime-accent break-all"
                       >
-                        office.unexgentechnology@gmail.com
+                        {salesEmail}
                       </a>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <span
-                      className="material-symbols-outlined text-title-lg text-lime-accent shrink-0"
+                    <MapPin
+                      size={18}
                       aria-hidden="true"
-                    >
-                      location_on
-                    </span>
+                      className="text-lime-accent shrink-0 mt-0.5"
+                    />
 
                     <div className="flex flex-col">
                       <span
@@ -2903,12 +871,11 @@ export function StitchMain({
                   </div>
 
                   <div className="flex items-start gap-3">
-                    <span
-                      className="material-symbols-outlined text-title-lg text-lime-accent shrink-0"
+                    <Clock
+                      size={18}
                       aria-hidden="true"
-                    >
-                      schedule
-                    </span>
+                      className="text-lime-accent shrink-0 mt-0.5"
+                    />
 
                     <div className="flex flex-col">
                       <span
@@ -2922,7 +889,7 @@ export function StitchMain({
                         data-design-text-token="body-sm"
                         className="font-body text-body-sm text-on-deep-pine"
                       >
-                        Mondayâ€“Saturday, 9 AMâ€“5 PM (subject to confirmation)
+                        Monday to Saturday, 9 AM to 5 PM (subject to confirmation)
                       </span>
                     </div>
                   </div>
@@ -2948,7 +915,8 @@ export function StitchMain({
                 </p>
               </div>
 
-              <form
+              <ManagedForm
+                kind="contact"
                 id="contact-form"
                 className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md"
               >
@@ -3063,23 +1031,17 @@ export function StitchMain({
                     <option value="Industrial Manufacturing">
                       Industrial Manufacturing
                     </option>
-
-                    <option value="Agriculture &amp; Horticulture">
+                    <option value="Agriculture & Horticulture">
                       Agriculture &amp; Horticulture
                     </option>
-
                     <option value="Food Processing">Food Processing</option>
-
                     <option value="Pharmaceutical Industries">
                       Pharmaceutical Industries
                     </option>
-
-                    <option value="Warehousing &amp; Logistics">
+                    <option value="Warehousing & Logistics">
                       Warehousing &amp; Logistics
                     </option>
-
                     <option value="Healthcare">Healthcare</option>
-
                     <option value="Commercial Infrastructure">
                       Commercial Infrastructure
                     </option>
@@ -3102,23 +1064,18 @@ export function StitchMain({
                     <option value="Industrial Manufacturing">
                       Industrial Manufacturing
                     </option>
-
-                    <option value="HVAC &amp; Industrial Cooling">
+                    <option value="HVAC & Industrial Cooling">
                       HVAC &amp; Industrial Cooling
                     </option>
-
                     <option value="Green Cold Storage">
                       Green Cold Storage
                     </option>
-
                     <option value="Thermal Energy Storage">
                       Thermal Energy Storage
                     </option>
-
-                    <option value="Solar EPC &amp; Renewable Energy">
+                    <option value="Solar EPC & Renewable Energy">
                       Solar EPC &amp; Renewable Energy
                     </option>
-
                     <option value="Engineering Consultancy">
                       Engineering Consultancy
                     </option>
@@ -3170,41 +1127,28 @@ export function StitchMain({
                     data-component-id="button-primary-forest"
                     data-component-type="button"
                     data-component-variant="primary"
-                    className="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine"
                   >
-                    <span data-design-text-token="label-lg">
-                      Request a Consultation
-                    </span>
+                    Request a Consultation
                   </button>
 
                   <a
-                    href="https://wa.me/918275582562"
+                    href={whatsapp()}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-component-id="button-secondary"
                     data-component-type="button"
                     data-component-variant="secondary"
-                    className="inline-flex items-center justify-center rounded-full bg-surface-variant text-on-surface-variant px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface"
+                    className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-surface-variant text-on-surface-variant px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-mint-surface"
                   >
-                    <span data-design-text-token="label-lg">
-                      Connect on WhatsApp
-                    </span>
+                    Connect on WhatsApp
                   </a>
-
-                  <p
-                    id="contact-status"
-                    data-design-text-token="body-sm"
-                    className="font-body text-body-sm text-primary hidden w-full"
-                  >
-                    Your enquiry is ready in WhatsApp. Review it there and tap
-                    Send to contact our team.
-                  </p>
                 </div>
-              </form>
+              </ManagedForm>
             </div>
           </div>
         </div>
-      </section>
+      </SectionReveal>
     </>
   );
 }

@@ -2,7 +2,8 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
-import { WhatsappFloat } from "@/components/whatsapp-float";
+import { FloatingActions } from "@/components/floating-actions";
+import { socialLinks } from "@/lib/contact";
 import "./globals.css";
 import { Poppins } from "next/font/google";
 import { cn } from "@/lib/utils";
@@ -119,11 +120,7 @@ export default function RootLayout({
           email: "office.unexgentechnology@gmail.com",
           availableLanguage: ["English", "Hindi", "Marathi"],
         },
-        sameAs: [
-          "https://linkedin.com",
-          "https://facebook.com",
-          "https://instagram.com",
-        ],
+        sameAs: socialLinks.map((social) => social.href),
       },
       {
         "@type": "WebSite",
@@ -144,16 +141,6 @@ export default function RootLayout({
       className={cn("light bg-background font-sans", poppins.variable)}
     >
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block"
-          rel="stylesheet"
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -163,7 +150,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
-        <WhatsappFloat />
+        <FloatingActions />
         {process.env.NODE_ENV === "production" && <Analytics />}
       </body>
     </html>

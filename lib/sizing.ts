@@ -1,3 +1,4 @@
+import { solarLayout, KW_PER_TR } from "./engineering.ts";
 import type { Kind } from "./catalogue";
 
 type Field = {
@@ -136,7 +137,14 @@ export type Model = {
   setback?: number;
 };
 type Result =
-  { model: Model; outputs: string[]; assumptions: string } | { error: string };
+  | {
+      model: Model;
+      outputs: string[];
+      assumptions: string;
+      metrics: Record<string, number>;
+      warnings: string[];
+    }
+  | { error: string };
 const format = (n: number) =>
   n.toLocaleString("en-IN", { maximumFractionDigits: 2 });
 export function size(kind: Kind, v: Values): Result {
@@ -170,17 +178,9 @@ export function size(kind: Kind, v: Values): Result {
       b = w - 2 * setback;
     if (Math.min(a, b) <= 0)
       return { error: "Edge clearance leaves no usable roof area." };
-    const watts = parseInt(v.panel),
-      long = watts === 550 ? 2.28 : 1.72,
-      short = 1.13;
-    const fit = (span: number, panel: number) =>
-      Math.floor((span + 0.02 + 1e-10) / (panel + 0.02));
-    const rotated = fit(a, short) * fit(b, long) > fit(a, long) * fit(b, short);
-    const panelLength = rotated ? short : long,
-      panelWidth = rotated ? long : short;
-    const columns = fit(a, panelLength),
-      rows = fit(b, panelWidth),
-      count = columns * rows;
+    const watts = parseInt(v.panel);
+    const layout = solarLayout(l, w, setback, watts);
+    const { panelLength, panelWidth, columns, rows, count } = layout;
     return {
       model: {
         length: l,
@@ -192,6 +192,10 @@ export function size(kind: Kind, v: Values): Result {
         panelLength,
         panelWidth,
       },
+      metrics: { panelCount: count, dcKwp: layout.kwp },
+      warnings: [
+        "Geometric fit only: roof obstacles, shading, tilt, fire/access clearances and structure are unverified.",
+      ],
       outputs: [count + " panels", format((count * watts) / 1000) + " kWp DC"],
       assumptions:
         "Flat rectangular roof, uniform orientation, 20 mm module gaps and entered edge clearance. Shading, tilt, obstacles and structural capacity require site review.",
@@ -215,7 +219,11 @@ export function size(kind: Kind, v: Values): Result {
       1000;
     return {
       model,
-      outputs: [format(kw) + " kW cooling", format(kw / 3.517) + " TR"],
+      metrics: { coolingKw: kw, coolingTr: kw / KW_PER_TR, volumeM3: volume },
+      warnings: [
+        "Sensible heat-gain estimate only. Solar, glazing, humidity, ventilation design, thermal storage and schedules are missing. Zones, airflow and equipment quantities are not sized.",
+      ],
+      outputs: [format(kw) + " kW cooling", format(kw / KW_PER_TR) + " TR"],
       assumptions:
         "Preliminary sensible load. Envelope U = 1.5 W/m²K, one air change/hour, 120 W/person and " +
         gains +
@@ -235,6 +243,14 @@ export function size(kind: Kind, v: Values): Result {
       (Number(v.mass) * cp * pullDown) / (Number(v.hours) * 3600));
   return {
     model,
+    metrics: {
+      refrigerationKw: kw,
+      volumeM3: volume,
+      incomingMassKg: Number(v.mass),
+    },
+    warnings: [
+      "Incoming mass is a batch load, not verified storage capacity. Respiration, doors, moisture, packaging, fans, defrost and operating hours need detailed design.",
+    ],
     outputs: [
       format(volume) + " m³ internal volume",
       format(kw) + " kW refrigeration",
@@ -260,6 +276,7 @@ export function estimateText(
     ),
     ...result.outputs,
     result.assumptions,
+    ...result.warnings,
     contact.trim(),
   ]
     .filter(Boolean)

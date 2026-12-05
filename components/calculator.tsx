@@ -19,7 +19,6 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
       <div className="wrap">
         <div className="section-head">
           <div className="section-head-copy">
-            <p className="kicker">Project sizing</p>
             <h2>{name} calculator</h2>
             <p>
               Enter your site conditions in metric units for a preliminary
@@ -90,9 +89,14 @@ export function Calculator({ kind, name }: { kind: Kind; name: string }) {
                 <SizingPreview model={result.model} />
                 <output aria-live="polite">{result.outputs.join(" | ")}</output>
                 <p className="fine">{result.assumptions}</p>
+                <ul className="fine list-disc pl-5">
+                  {result.warnings.map((w) => (
+                    <li key={w}>{w}</li>
+                  ))}
+                </ul>
                 <div className="actions">
                   <a
-                    className="cta"
+                    className="cta whitespace-nowrap"
                     href={whatsapp(message)}
                     target="_blank"
                     rel="noreferrer"

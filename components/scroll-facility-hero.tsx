@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type RefObject } from "react";
 import Image from "next/image";
+import { Cog, Snowflake, Sun, Thermometer, Wind } from "lucide-react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import * as THREE from "three";
@@ -53,7 +54,7 @@ const chapters = [
       <>
         Store cooling.
         <br />
-        Unlock flexibility.
+        Shift peak electrical loads.
       </>
     ),
     description:
@@ -199,13 +200,21 @@ function createFacility(
   scene.add(fill);
 
   const ground = new THREE.Mesh(
-    new THREE.PlaneGeometry(200, 200),
-    material("#f2f2f2"),
+    new THREE.CircleGeometry(11.5, 64),
+    material("#eaf4ec", 0.92),
   );
   ground.rotation.x = -Math.PI / 2;
   ground.position.y = -0.04;
   ground.receiveShadow = true;
   scene.add(ground);
+
+  const groundRing = new THREE.Mesh(
+    new THREE.RingGeometry(11.42, 11.58, 64),
+    material("#d8e6db", 0.85),
+  );
+  groundRing.rotation.x = -Math.PI / 2;
+  groundRing.position.y = -0.03;
+  scene.add(groundRing);
 
   const foundation = new THREE.Group();
   scene.add(foundation);
@@ -508,29 +517,30 @@ export function ScrollFacilityHero({
         };
         const sequence = gsap.timeline({
           defaults: { ease: "none" },
-          scrollTrigger: conditions.mobile || conditions.reduce
-            ? undefined
-            : {
-                trigger: section,
-                start: "top top+=72",
-                end: () =>
-                  conditions.desktop
-                    ? `+=${window.innerHeight * 2.8}`
-                    : "bottom bottom",
-                pin: conditions.desktop,
-                scrub: 0.8,
-                invalidateOnRefresh: true,
-                onUpdate: (self) => {
-                  const next = chapterProgress.reduce(
-                    (active, point, index) =>
-                      self.progress >= point ? index : active,
-                    0,
-                  );
-                  setActiveChapter((current) =>
-                    current === next ? current : next,
-                  );
+          scrollTrigger:
+            conditions.mobile || conditions.reduce
+              ? undefined
+              : {
+                  trigger: section,
+                  start: "top top+=72",
+                  end: () =>
+                    conditions.desktop
+                      ? `+=${window.innerHeight * 2.8}`
+                      : "bottom bottom",
+                  pin: conditions.desktop,
+                  scrub: 0.8,
+                  invalidateOnRefresh: true,
+                  onUpdate: (self) => {
+                    const next = chapterProgress.reduce(
+                      (active, point, index) =>
+                        self.progress >= point ? index : active,
+                      0,
+                    );
+                    setActiveChapter((current) =>
+                      current === next ? current : next,
+                    );
+                  },
                 },
-              },
           onUpdate: () => {
             camera.lookAt(target);
             render();
@@ -682,42 +692,64 @@ export function ScrollFacilityHero({
   }
 
   return (
-    <div className="hero-experience-grid">
-      <div className="hero-story-copy" aria-live="polite">
-        <span className="hero-story-eyebrow">
-          Industrial engineering &amp; advanced technology
-        </span>
+    <div className="hero-experience-grid grid w-full grid-cols-[minmax(0,.95fr)_minmax(0,1.05fr)] items-center gap-[clamp(1.5rem,3vw,3rem)] max-[960px]:grid-cols-1 max-[960px]:gap-3 max-md:gap-2">
+      <div
+        className="hero-story-copy grid min-w-0 grid-cols-[minmax(0,1fr)] content-center max-md:hidden"
+        aria-live="polite"
+      >
         {chapters.map((chapter, index) => (
           <div
             key={chapter.id}
             ref={(element) => {
               chapterRefs.current[index] = element;
             }}
-            className={`hero-chapter-copy${index === 0 ? " is-active" : ""}`}
+            className={`hero-chapter-copy col-start-1 row-start-1 min-w-0 self-center invisible opacity-0 first-of-type:visible first-of-type:opacity-100 motion-reduce:transition-none ${index === 0 ? " is-active" : ""}`}
             aria-hidden={activeChapter !== index}
             inert={activeChapter !== index}
           >
-            <span className="hero-chapter-kicker">
-              0{index + 1} / 05 · {chapter.label}
-            </span>
-            {index === 0 ? <h1>{chapter.title}</h1> : <h2>{chapter.title}</h2>}
-            <p>{chapter.description}</p>
+            {index === 0 ? (
+              <h1 className="my-4 font-display text-[clamp(2rem,3.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-.04em] text-balance text-primary max-[960px]:text-[clamp(2rem,6vw,3rem)]">
+                {chapter.title}
+              </h1>
+            ) : (
+              <h2 className="my-4 font-display text-[clamp(2rem,3.5vw,3.5rem)] font-semibold leading-[1.08] tracking-[-.04em] text-balance text-primary max-[960px]:text-[clamp(2rem,6vw,3rem)]">
+                {chapter.title}
+              </h2>
+            )}
+            <p className="hero-chapter-kicker mb-2 font-label text-label-md font-medium text-on-surface-variant tabular-nums">
+              Stage {index + 1} of 5, {chapter.label}
+            </p>
+            <p className="max-w-[46ch] text-[1.0625rem] leading-[1.6] text-on-surface-variant max-[960px]:text-base">
+              {chapter.description}
+            </p>
             {index === 0 && (
-              <div className="hero-final-actions">
-                <a className="hero-primary-action" href="#solutions">
+              <div className="hero-final-actions mt-5 flex flex-wrap gap-2 max-[560px]:flex-col max-[560px]:items-stretch">
+                <a
+                  className="hero-primary-action inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none"
+                  href="#solutions"
+                >
                   Explore Our Solutions
                 </a>
-                <a className="hero-secondary-action" href="#contact">
+                <a
+                  className="hero-secondary-action inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-primary transition-colors duration-150 hover:bg-sage-surface motion-reduce:transition-none"
+                  href="#contact"
+                >
                   Talk to an Engineer
                 </a>
               </div>
             )}
             {index === 4 && (
-              <div className="hero-final-actions">
-                <a className="hero-primary-action" href="#contact">
+              <div className="hero-final-actions mt-5 flex flex-wrap gap-2 max-[560px]:flex-col max-[560px]:items-stretch">
+                <a
+                  className="hero-primary-action inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none"
+                  href="#contact"
+                >
                   Request a Consultation
                 </a>
-                <a className="hero-secondary-action" href="#solutions">
+                <a
+                  className="hero-secondary-action inline-flex min-h-11 items-center justify-center rounded-full border border-outline-variant px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-primary transition-colors duration-150 hover:bg-sage-surface motion-reduce:transition-none"
+                  href="#solutions"
+                >
                   Explore Engineering Solutions
                 </a>
               </div>
@@ -725,61 +757,182 @@ export function ScrollFacilityHero({
           </div>
         ))}
       </div>
-      <div className="hero-mobile-intro">
-        <h1>Industrial challenges. Intelligent solutions.</h1>
-        <p className="hero-mobile-stage" aria-live="polite">
-          0{activeChapter + 1} / 05 · {chapters[activeChapter].label}
+      <div className="hero-mobile-intro hidden min-w-0 grid-cols-[minmax(0,1fr)] justify-items-start gap-2 max-md:grid">
+        <h1 className="m-0 max-w-[17ch] font-display text-[clamp(1.875rem,8vw,2.375rem)] font-semibold leading-[1.12] tracking-[-.03em] text-balance text-primary">
+          Industrial challenges. Intelligent solutions.
+        </h1>
+        <p
+          className="hero-mobile-stage text-label-md leading-[1.4] text-on-surface-variant tabular-nums"
+          aria-live="polite"
+        >
+          Stage {activeChapter + 1} of 5, {chapters[activeChapter].label}
         </p>
         <p className="sr-only" aria-live="polite">
           {chapters[activeChapter].description}
         </p>
-        <a className="hero-primary-action" href="#contact">
+        <a
+          className="hero-primary-action inline-flex min-h-11 min-w-11 items-center justify-center rounded-full bg-primary px-[1.2rem] py-[.7rem] font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none"
+          href="#contact"
+        >
           Talk to an Engineer
         </a>
       </div>
-      <div
-        ref={sceneHostRef}
-        className={`hero-scene-frame${sceneFailed ? " is-fallback" : sceneReady ? " is-ready" : " is-loading"}`}
-      >
-        <Image
-          src="/images/4.png"
-          alt="Conceptual integrated industrial facility with rooftop solar and energy systems"
-          fill
-          sizes="(max-width: 1024px) 100vw, 60vw"
-          className="hero-scene-fallback-image object-contain"
+      <div className="hero-scene-stage relative min-w-0 py-3 sm:p-3">
+        {/* Decorative framing shapes & technical contours around the visual stage */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-1 rounded-lg border border-outline-variant/80 bg-sage-surface/55 translate-x-2 translate-y-2 sm:inset-2"
         />
-        {!sceneFailed && (
-          <canvas
-            ref={canvasRef}
-            aria-label="Interactive conceptual industrial facility showing HVAC, solar and thermal storage systems"
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-1 right-0 hidden h-14 w-14 rounded-lg border border-outline-variant/60 bg-lime-accent/55 sm:block"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-1 left-0 hidden h-16 w-16 rounded-lg border border-outline-variant/60 bg-mint-surface/75 sm:block"
+        />
+        <svg
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-2 hidden h-[calc(100%+1rem)] w-[calc(100%+1rem)] text-primary/20 sm:block"
+          viewBox="0 0 640 520"
+          fill="none"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M24 68V24H68"
+            stroke="currentColor"
+            strokeWidth="1.5"
           />
-        )}
-        <div className="hero-scene-caption">
-          Conceptual engineering visualization
+          <path
+            d="M616 452V496H572"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <circle
+            cx="548"
+            cy="88"
+            r="44"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="4 6"
+          />
+        </svg>
+
+        {/* Stage-synced engineering icon pills around the visual perimeter */}
+        <button
+          type="button"
+          onClick={() => goToChapter(1)}
+          aria-label="Inspect HVAC & Chilled Water stage"
+          className={`absolute top-1 left-1 z-20 inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 font-label text-xs font-medium shadow-sm transition-colors duration-150 ease-out motion-reduce:transition-none sm:top-0 sm:left-0 ${
+            activeChapter === 1
+              ? "border-primary bg-lime-accent text-on-lime-accent"
+              : "border-outline-variant bg-surface/95 text-primary hover:bg-sage-surface"
+          }`}
+        >
+          <Wind size={14} aria-hidden="true" />
+          <span>HVAC</span>
+          <span className="hidden sm:inline">&amp; Chilled Water</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => goToChapter(2)}
+          aria-label="Inspect Solar EPC stage"
+          className={`absolute top-1 right-1 z-20 inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 font-label text-xs font-medium shadow-sm transition-colors duration-150 ease-out motion-reduce:transition-none sm:top-0 sm:right-0 ${
+            activeChapter === 2
+              ? "border-primary bg-lime-accent text-on-lime-accent"
+              : "border-outline-variant bg-surface/95 text-primary hover:bg-sage-surface"
+          }`}
+        >
+          <Sun size={14} aria-hidden="true" />
+          <span>Solar EPC</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => goToChapter(3)}
+          aria-label="Inspect Thermal Storage stage"
+          className={`absolute bottom-1 left-1 z-20 hidden min-h-9 items-center gap-1.5 rounded-full border px-3 py-1.5 font-label text-xs font-medium shadow-sm transition-colors duration-150 ease-out motion-reduce:transition-none sm:bottom-0 sm:left-0 sm:inline-flex ${
+            activeChapter === 3
+              ? "border-primary bg-lime-accent text-on-lime-accent"
+              : "border-outline-variant bg-surface/95 text-primary hover:bg-sage-surface"
+          }`}
+        >
+          <Thermometer size={14} aria-hidden="true" />
+          <span>Thermal Storage</span>
+        </button>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 -left-2 z-20 hidden size-9 -translate-y-1/2 items-center justify-center rounded-lg border border-outline-variant bg-surface/95 text-primary shadow-sm md:inline-flex"
+        >
+          <Cog size={16} />
+        </div>
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-[38%] -right-2 z-20 hidden size-9 items-center justify-center rounded-lg border border-outline-variant bg-mint-surface/95 text-dark-slate shadow-sm md:inline-flex"
+        >
+          <Snowflake size={16} />
+        </div>
+
+        <div
+          ref={sceneHostRef}
+          className={`hero-scene-frame relative z-10 h-[min(68svh,620px)] min-h-[400px] w-full overflow-hidden rounded-lg border border-outline-variant bg-surface/70 backdrop-blur-[2px] max-[960px]:h-[clamp(280px,58vw,440px)] max-[960px]:min-h-[280px] max-md:h-[clamp(16rem,42svh,23rem)] max-md:min-h-60 ${sceneFailed ? " is-fallback" : sceneReady ? " is-ready" : " is-loading"}`}
+        >
+          {/* Subtle viewport registration corners inside the visual frame */}
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute top-2.5 left-2.5 z-10 h-3 w-3 border-t border-l border-primary/30"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-2.5 left-2.5 z-10 h-3 w-3 border-b border-l border-primary/30"
+          />
+          <Image
+            src="/images/4.png"
+            alt="Conceptual integrated industrial facility with rooftop solar and energy systems"
+            fill
+            sizes="(max-width: 1024px) 100vw, 60vw"
+            className={`hero-scene-fallback-image object-contain transition-opacity duration-250 motion-reduce:transition-none ${sceneReady && !sceneFailed ? "opacity-0" : "opacity-100"}`}
+          />
+          {!sceneFailed && (
+            <canvas
+              className="absolute inset-0 block h-full! w-full!"
+              ref={canvasRef}
+              aria-label="Interactive conceptual industrial facility showing HVAC, solar and thermal storage systems"
+            />
+          )}
+          <div className="hero-scene-caption pointer-events-none absolute right-3 bottom-3 z-10 rounded-md border border-outline-variant bg-surface/90 px-2.5 py-1 text-[.6875rem] text-on-surface-variant">
+            Conceptual engineering visualization
+          </div>
         </div>
       </div>
-      <div className="hero-story-progress">
-        <div className="hero-story-progress-track">
+      <div className="hero-story-progress col-span-full -mt-4 w-full max-[960px]:mt-0 max-md:mt-1">
+        <div className="hero-story-progress-track h-0.5 bg-outline-variant [&>span]:block [&>span]:h-full [&>span]:w-full [&>span]:origin-left [&>span]:scale-x-0 [&>span]:bg-primary">
           <span ref={progressRef} />
         </div>
-        <nav aria-label="Engineering transformation stages">
+        <nav
+          aria-label="Engineering transformation stages"
+          className="mt-2 grid grid-cols-5 gap-2 max-[960px]:gap-[.2rem] max-md:gap-1"
+        >
           {chapters.map((chapter, index) => (
             <button
               key={chapter.id}
               type="button"
+              className="flex min-h-11 items-center gap-[.55rem] border-0 bg-transparent px-1 py-[.35rem] text-left font-label text-xs text-on-surface-variant aria-[current=step]:font-semibold aria-[current=step]:text-primary [&>span:first-child]:tabular-nums max-[960px]:justify-center max-[960px]:text-[.7rem] max-md:min-w-11"
               aria-label={`Show ${chapter.label} stage`}
               aria-current={activeChapter === index ? "step" : undefined}
               onClick={() => goToChapter(index)}
             >
               <span>0{index + 1}</span>
-              <span className="hero-step-label">{chapter.label}</span>
+              <span className="hero-step-label max-[960px]:hidden">
+                {chapter.label}
+              </span>
             </button>
           ))}
         </nav>
       </div>
-      <p className="hero-scroll-prompt">
-        Scroll or select a stage to explore the transformation
-      </p>
     </div>
   );
 }

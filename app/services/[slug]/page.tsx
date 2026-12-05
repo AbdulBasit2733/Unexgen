@@ -83,7 +83,6 @@ export default async function ServicePage({ params }: Props) {
         <div className="wrap">
           <div className="section-head">
             <div className="section-head-copy">
-              <p className="kicker">Scope &amp; deployment</p>
               <h2>Applications</h2>
             </div>
             {(s.calculator === "cold" || s.calculator === null) && (
@@ -123,7 +122,6 @@ export default async function ServicePage({ params }: Props) {
           <div className="wrap">
             <div className="section-head">
               <div className="section-head-copy">
-                <p className="kicker">Equipment</p>
                 <h2>Related products</h2>
               </div>
             </div>

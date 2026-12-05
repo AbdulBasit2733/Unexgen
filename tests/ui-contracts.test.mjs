@@ -24,17 +24,14 @@ test("layout follows the Stitch Poppins system and global chrome uses local comp
   assert.doesNotMatch(wa, /transition-all/);
 });
 
-test("header keeps five primary destinations, animated nested links and smooth reduced-motion-safe anchors", () => {
+test("header retains five destinations, hover disclosures and accessible Tailwind states", () => {
   const header = fs.readFileSync("components/site-header.tsx", "utf8");
-  const css = fs.readFileSync("app/globals.css", "utf8");
-  const design = fs.readFileSync("DESIGN.md", "utf8");
-  const nav = header.slice(
-    header.indexOf("const nav:"),
-    header.indexOf("const dropdownTransition"),
+  const data = header.slice(
+    header.indexOf("export const nav:"),
+    header.indexOf("export function SiteHeader"),
   );
-
-  assert.equal((nav.match(/^  \{/gm) || []).length, 5);
-  for (const section of [
+  assert.equal((data.match(/^  \{/gm) || []).length, 5);
+  for (const id of [
     "home",
     "solutions",
     "manufacturing",
@@ -48,21 +45,20 @@ test("header keeps five primary destinations, animated nested links and smooth r
     "updates",
     "faq",
     "contact",
-  ]) {
-    assert.match(nav, new RegExp(`/#${section}`));
-  }
-  assert.match(header, /AnimatePresence/);
-  assert.match(header, /aria-expanded=\{expanded\}/);
-  assert.match(header, /aria-controls=\{`mobile-nav-panel-\$\{id\}`\}/);
-  assert.match(header, /event\.key !== 'Escape'/);
-  assert.match(header, /Request a Consultation/);
-  assert.match(css, /html\s*\{\s*scroll-behavior:\s*smooth/);
-  assert.match(css, /html \{ scroll-behavior: auto; \}/);
-  assert.match(
-    css,
-    /\.mobile-nav-submenu\.is-open[\s\S]*grid-template-rows: minmax\(0, 1fr\)/,
-  );
-  assert.match(design, /five top-level navigation destinations/);
+  ])
+    assert.match(data, new RegExp("/#" + id));
+  for (const pattern of [
+    /onPointerEnter/,
+    /onPointerLeave/,
+    /aria-expanded/,
+    /aria-controls/,
+    /description/,
+    /motion-reduce:transition-none/,
+    /inert=/,
+    /Escape/,
+  ])
+    assert.match(header, pattern);
+  assert.doesNotMatch(header, /AnimatePresence|classList/);
 });
 
 test("client marquee loops duplicated logos accessibly and pauses on keyboard focus", () => {
@@ -77,15 +73,20 @@ test("client marquee loops duplicated logos accessibly and pauses on keyboard fo
   );
   assert.match(
     css,
-    /client-marquee-set\[aria-hidden='true'\][^{]*\{\s*display:\s*none/,
+    /client-marquee-set\[aria-hidden=['"]true['"]\][^{]*\{\s*display:\s*none/,
   );
 });
 
 test("homepage keeps section anchors, scroll commitments, live 3D lab, team profiles and product gallery", () => {
   const page = fs.readFileSync("app/page.tsx", "utf8");
-  const home = fs.readFileSync("components/stitch-main.tsx", "utf8");
+  const home =
+    fs.readFileSync("components/stitch-main.tsx", "utf8") +
+    fs.readFileSync("components/solar-lab.tsx", "utf8") +
+    fs.readFileSync("components/homepage-hero.tsx", "utf8") +
+    fs.readFileSync("components/commitments-section.tsx", "utf8") +
+    fs.readFileSync("components/projects-section.tsx", "utf8");
   const hero = fs.readFileSync("components/scroll-facility-hero.tsx", "utf8");
-  const scene = fs.readFileSync("components/engineering-lab-scene.tsx", "utf8");
+  const scene = fs.readFileSync("components/solar-scene.tsx", "utf8");
   const gallery = fs.readFileSync("components/product-gallery.tsx", "utf8");
   for (const id of [
     "home",
@@ -100,17 +101,15 @@ test("homepage keeps section anchors, scroll commitments, live 3D lab, team prof
   ]) {
     assert.match(home, new RegExp(`id="${id}"`));
   }
-  assert.match(page, /tab-garantie-\$\{step \+ 1\}/);
-  assert.match(
-    home,
-    /<EngineeringLabScene configuration=\{labConfiguration\} view=\{labView\}/,
-  );
+  assert.doesNotMatch(page, /"use client"|classList|querySelector/);
+  assert.match(home, /useMotionValueEvent/);
+  assert.match(home, /<SolarLab \/>/);
   assert.match(home, /<ScrollFacilityHero targetRef=\{heroRef\}/);
   assert.match(hero, /new THREE\.WebGLRenderer/);
   assert.match(hero, /sceneFailed/);
   assert.match(hero, /hero-scene-fallback-image/);
-  assert.match(hero, /from 'three'/);
-  assert.match(hero, /from 'gsap'/);
+  assert.match(hero, /from ['"]three['"]/);
+  assert.match(hero, /from ['"]gsap['"]/);
   assert.match(hero, /ScrollTrigger/);
   assert.match(hero, /webglcontextlost/);
   assert.match(hero, /renderer\.setAnimationLoop\(null\)/);
@@ -123,80 +122,29 @@ test("homepage keeps section anchors, scroll commitments, live 3D lab, team prof
   assert.match(home, /Danish Khan/);
   assert.match(scene, /<Canvas/);
   assert.match(scene, /OrbitControls/);
-  assert.match(scene, /configuration\.solar/);
-  assert.match(scene, /configuration\.tes/);
-  assert.match(scene, /configuration\.hvac/);
-  assert.match(scene, /3D preview unavailable/);
+  assert.match(scene, /l\.panels/);
+  assert.match(scene, /cellTexture/);
+  assert.match(scene, /SolarFacilityLayout/);
+  assert.match(home, /3D unavailable/);
   assert.match(gallery, /count\s*>\s*1/);
   assert.match(gallery, /tabular-nums/);
 });
 
-test("FAQ accordion uses independent accessible states, animated panels and stateful chevrons", () => {
-  const page = fs.readFileSync("app/page.tsx", "utf8");
-  const home = fs.readFileSync("components/stitch-main.tsx", "utf8");
-  const css = fs.readFileSync("app/globals.css", "utf8");
-  const faq = home.slice(
-    home.indexOf('<section id="faq"'),
-    home.indexOf('<section id="contact"'),
-  );
-  const panels = [
-    ...faq.matchAll(
-      /id="faq-answer-(\d+)" className="faq-panel" role="region" aria-labelledby="faq-question-(\d+)" aria-hidden="(true|false)"( inert)?/g,
-    ),
-  ];
-
-  assert.equal(panels.length, 4);
-  assert.deepEqual(
-    panels.map(([, id, labelledBy, hidden, inert]) => [
-      id,
-      labelledBy,
-      hidden,
-      Boolean(inert),
-    ]),
-    [
-      ["1", "1", "false", false],
-      ["2", "2", "true", true],
-      ["3", "3", "true", true],
-      ["4", "4", "true", true],
-    ],
-  );
-  assert.equal((faq.match(/className="faq-heading"/g) || []).length, 4);
-  assert.doesNotMatch(faq, /faq-panel hidden/);
-  assert.match(
-    page,
-    /panel\.setAttribute\('aria-hidden', String\(!expanded\)\)/,
-  );
-  assert.match(page, /panel\.inert = !expanded/);
-  assert.match(page, /setAttribute\('data-open', String\(expanded\)\)/);
-  assert.match(
-    faq,
-    /className="faq-item rounded-xl bg-neutral-card overflow-hidden" data-open="true"/,
-  );
-  assert.match(css, /grid-template-rows:\s*minmax\(0, 0fr\)/);
-  assert.match(
-    css,
-    /\.faq-panel\[aria-hidden='false'\][\s\S]*grid-template-rows:\s*minmax\(0, 1fr\)/,
-  );
-  assert.match(
-    css,
-    /\.faq-toggle\[aria-expanded='true'\] \.faq-icon[\s\S]*transform:\s*rotate\(180deg\)/,
-  );
-  assert.match(
-    css,
-    /\.faq-item\[data-open='true'\][\s\S]*border-color:\s*var\(--primary\)/,
-  );
-  assert.match(
-    css,
-    /\.faq-toggle\s*\{[\s\S]*padding:\s*var\(--space-4\) var\(--space-6\)/,
-  );
-  assert.match(
-    css,
-    /@media \(max-width: 639px\)[\s\S]*\.faq-toggle\s*\{[\s\S]*padding:\s*var\(--space-4\) var\(--space-4\)/,
-  );
-  assert.match(
-    css,
-    /@media \(prefers-reduced-motion: reduce\)[\s\S]*\.faq-panel \{ transition: none; \}/,
-  );
+test("FAQ keeps independent React state and accessible Tailwind animation", () => {
+  const faq = fs.readFileSync("components/faq-section.tsx", "utf8");
+  for (const pattern of [
+    /setOpened/,
+    /list.filter/,
+    /aria-expanded=\{open\}/,
+    /aria-hidden=\{!open\}/,
+    /inert=\{!open\}/,
+    /grid-rows-\[1fr\]/,
+    /grid-rows-\[0fr\]/,
+    /rotate-180/,
+    /motion-reduce:transition-none/,
+  ])
+    assert.match(faq, pattern);
+  assert.doesNotMatch(faq, /classList|setAttribute/);
 });
 
 test("resolvePrefill validates service and product pairs and rejects mismatched or unknown queries", () => {
@@ -238,11 +186,44 @@ test("active routes retain service UI and remove unused UI registry dependencies
   }
 });
 
+test("brand logo, max-lg radius rule, footer socials and floating controls are wired", () => {
+  const brand = fs.readFileSync("components/nav-brand.tsx", "utf8");
+  const footer = fs.readFileSync("components/site-footer.tsx", "utf8");
+  const wa = fs.readFileSync("components/whatsapp-float.tsx", "utf8");
+  const top = fs.readFileSync("components/scroll-to-top.tsx", "utf8");
+  const css = fs.readFileSync("app/globals.css", "utf8");
+  assert.match(brand, /logo-white-bg\.png/);
+  assert.match(brand, /brightness-0/);
+  assert.match(footer, /logo-white-bg\.png/);
+  assert.match(footer, /brightness-0/);
+  assert.match(footer, /aria-label="Social media"/);
+  assert.doesNotMatch(wa, /pathname\s*===\s*["']\/["']/);
+  assert.match(top, /aria-label="Scroll to top"/);
+  assert.doesNotMatch(css, /--radius-xl:/);
+  for (const dir of ["app", "components"]) {
+    for (const entry of fs.readdirSync(dir, {
+      recursive: true,
+      withFileTypes: true,
+    })) {
+      if (!entry.isFile() || !/\.(tsx|ts|css)$/.test(entry.name)) continue;
+      const content = fs.readFileSync(
+        `${entry.parentPath}/${entry.name}`,
+        "utf8",
+      );
+      assert.doesNotMatch(
+        content,
+        /\brounded-(?:xl|2xl|3xl)\b/,
+        `Unexpected radius > lg in ${entry.parentPath}/${entry.name}`,
+      );
+    }
+  }
+});
+
 test("static export includes visible homepage content and the requested team", () => {
   const html = fs.readFileSync("out/index.html", "utf8");
   assert.match(html, /"@type":"Organization"/);
   assert.match(html, /20 MT Green Cold Storage/);
-  assert.match(html, /OUR TEAM/);
+  assert.match(html, /Our team:/);
   assert.match(html, /Musharraf Khan/);
   assert.match(html, /Danish Khan/);
   assert.match(html, /Portrait to be provided/);
