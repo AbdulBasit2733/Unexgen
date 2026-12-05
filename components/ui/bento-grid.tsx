@@ -10,7 +10,7 @@ export const BentoGrid = ({
   return (
     <div
       className={cn(
-        'mx-auto grid max-w-7xl grid-cols-1 gap-4 md:auto-rows-[18rem] md:grid-cols-3',
+        'grid grid-cols-1 gap-5 md:grid-cols-12',
         className,
       )}
     >
@@ -33,17 +33,14 @@ export const BentoGridItem = ({
   icon?: React.ReactNode
 }) => {
   return (
-    <article
-      className={cn(
-        'group/bento flex flex-col rounded-lg border border-border bg-card transition-shadow hover:shadow-lg',
-        className,
-      )}
-    >
+    <article className={cn('group/bento product', className)}>
       {header}
       <div className="product-copy">
         {icon}
-        <div className="mb-2 text-foreground">{title}</div>
-        <div className="text-muted-foreground">{description}</div>
+        <div className="text-foreground">{title}</div>
+        <div className="flex flex-1 flex-col justify-between gap-3 text-muted-foreground">
+          {description}
+        </div>
       </div>
     </article>
   )
