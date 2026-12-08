@@ -5,108 +5,69 @@ import Image from 'next/image';
 
 // KPI Counter Component
 const KPICounter: React.FC<{ value: string; label: string }> = ({ value, label }) => (
-  <div className="text-center">
-    <div className="text-4xl md:text-5xl font-black text-primary mb-2">{value}</div>
-    <div className="text-sm md:text-base text-muted-foreground font-medium">{label}</div>
+  <div className="text-left">
+    <div className="mb-2 text-4xl font-black text-primary md:text-5xl">{value}</div>
+    <div className="text-sm font-medium text-white/75 md:text-base">{label}</div>
   </div>
 );
 
 export const HeroSection: React.FC = () => {
   return (
-    <section id="home" className="relative min-h-[100vh] flex items-center justify-center overflow-hidden pt-20">
-      {/* Gradient Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-secondary/20" />
+    <section id="home" className="relative flex min-h-screen items-center overflow-hidden bg-background pt-20">
+      <Image
+        src="/images/solar-home-hero.png"
+        alt="Modern solar-powered A-frame home in a mountain landscape at blue hour"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center"
+      />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-black/10" aria-hidden="true" />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/10" aria-hidden="true" />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 py-16 md:py-24 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          {/* Left Content */}
-          <div>
-            {/* Urgency Badge */}
-            <div className="flex items-center gap-3 glass-light px-6 py-3 rounded-full inline-flex mb-8 animate-float">
-              <div className="w-2 h-2 bg-primary rounded-full animate-pulse-emerald" />
-              <span className="text-sm font-semibold text-foreground">
-                ₹10+ Crore in Government Incentives
-              </span>
-            </div>
-
-            {/* Hero Headline */}
-            <h1 className="text-5xl md:text-6xl lg:text-7xl font-black leading-tight mb-6 text-balance text-foreground">
-              Power Your Future with{' '}
-              <span className="text-gradient-emerald">Sustainable</span>
-              {' '}Energy
-            </h1>
-
-            {/* Subheading */}
-            <h2 className="text-xl md:text-2xl font-bold text-muted-foreground mb-8">
-              <span className="text-primary">Hydrogen</span> • <span className="text-primary">Solar</span> • 
-              <span className="text-primary"> EV Infrastructure</span>
-            </h2>
-
-            {/* Description */}
-            <p className="text-lg md:text-xl text-muted-foreground mb-12 leading-relaxed max-w-lg">
-              Industrial-grade decarbonization infrastructure. Net-zero operations powered by AI-driven microgrids and green hydrogen technology.
-            </p>
-
-            {/* CTA Buttons */}
-            <div className="flex flex-col sm:flex-row gap-4 mb-12">
-              <Button variant="primary" icon={<LightningIcon />} className="text-lg px-8 py-4">
-                Start Energy Audit
-              </Button>
-              <Button variant="secondary" className="text-lg px-8 py-4">
-                View Case Studies
-              </Button>
-            </div>
-
-            {/* KPI Stats */}
-            <div className="grid grid-cols-3 gap-6">
-              <KPICounter value="500+" label="Active Projects" />
-              <KPICounter value="99.7%" label="System Uptime" />
-              <KPICounter value="₹2.4Cr" label="Avg Savings" />
-            </div>
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 py-16 md:py-24">
+        <div className="max-w-3xl">
+          <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-white/20 bg-black/30 px-5 py-3 backdrop-blur-sm">
+            <div className="size-2 rounded-full bg-primary" />
+            <span className="text-sm font-semibold text-white">
+              ₹10+ Crore in Government Incentives
+            </span>
           </div>
 
-          {/* Right - Hero Image */}
-          <div className="relative hidden lg:block">
-            <div className="relative h-[600px] rounded-3xl overflow-hidden shadow-2xl card-elevated">
-              <Image
-                src="/images/solar-installation.png"
-                alt="Modern solar panel installation"
-                fill
-                className="object-cover"
-                priority
-              />
-              {/* Overlay Badge */}
-              <div className="absolute top-8 right-8 glass-light px-6 py-3 rounded-full backdrop-blur-lg">
-                <span className="text-sm font-bold text-primary">Live Monitoring</span>
-              </div>
-            </div>
+          <h1 className="mb-6 text-balance text-5xl font-black leading-tight text-white md:text-6xl lg:text-7xl">
+            Power Your Future with{' '}
+            <span className="text-primary">Sustainable</span>{' '}Energy
+          </h1>
 
-            {/* Floating Stats Card */}
-            <div className="absolute -bottom-8 -left-8 p-8 rounded-2xl shadow-2xl border border-border max-w-xs" style={{ backgroundColor: '#000000' }}>
-              <h3 className="font-bold text-white mb-4">Real-time Performance</h3>
-              <div className="space-y-2">
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-400">Energy Generated </span>
-                  <span className="font-bold text-primary">2,450 kWh</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-400">Carbon Saved</span>
-                  <span className="font-bold text-primary">1.2 Tons</span>
-                </div>
-                <div className="flex justify-between text-sm">
-                  <span className="text-gray-400">System Health</span>
-                  <span className="font-bold text-primary">98.5%</span>
-                </div>
-              </div>
-            </div>
+          <h2 className="mb-8 text-xl font-bold text-white/85 md:text-2xl">
+            <span className="text-primary">Hydrogen</span> • <span className="text-primary">Solar</span> •{' '}
+            <span className="text-primary">EV Infrastructure</span>
+          </h2>
+
+          <p className="mb-10 max-w-xl text-lg leading-relaxed text-white/80 md:text-xl">
+            Industrial-grade decarbonization infrastructure. Net-zero operations powered by AI-driven microgrids and green hydrogen technology.
+          </p>
+
+          <div className="mb-12 flex flex-col gap-4 sm:flex-row">
+            <Button variant="primary" icon={<LightningIcon />} className="text-lg px-8 py-4">
+              Start Energy Audit
+            </Button>
+            <Button variant="secondary" className="border-white/30 bg-white/10 text-white text-lg px-8 py-4 hover:bg-white/20">
+              View Case Studies
+            </Button>
+          </div>
+
+          <div className="grid max-w-2xl grid-cols-3 gap-5 border-t border-white/25 pt-6 sm:gap-8">
+            <KPICounter value="500+" label="Active Projects" />
+            <KPICounter value="99.7%" label="System Uptime" />
+            <KPICounter value="₹2.4Cr" label="Avg Savings" />
           </div>
         </div>
       </div>
 
-      {/* Scroll Indicator */}
-      <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-        <div className="w-6 h-10 border-2 border-primary rounded-full flex items-start justify-center p-2">
-          <div className="w-1 h-2 bg-primary rounded-full" />
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce" aria-hidden="true">
+        <div className="flex h-10 w-6 items-start justify-center rounded-full border-2 border-white/70 p-2">
+          <div className="h-2 w-1 rounded-full bg-primary" />
         </div>
       </div>
     </section>
