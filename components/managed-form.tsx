@@ -424,7 +424,7 @@ export function ManagedForm({ id = "contact-form" }: { id?: string }) {
           data-component-id="button-primary-forest"
           data-component-type="button"
           data-component-variant="primary"
-          className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine"
+          className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary"
         >
           Request a Consultation
         </button>

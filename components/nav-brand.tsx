@@ -5,7 +5,7 @@ export function Brand() {
   return (
     <Link
       href="/#home"
-      className="inline-flex shrink-0 items-center gap-3 rounded-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+      className="inline-flex min-w-0 shrink items-center gap-2.5 rounded-sm text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
       <Image
         src="/logo-white-bg.png"
@@ -16,7 +16,7 @@ export function Brand() {
         priority
         className="size-9 shrink-0 object-contain brightness-0"
       />
-      <span className="font-title text-title-lg font-semibold tracking-tight">
+      <span className="truncate font-title text-base font-semibold tracking-tight sm:text-title-lg">
         Unexgen Technology
       </span>
     </Link>

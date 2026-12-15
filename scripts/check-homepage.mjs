@@ -130,6 +130,22 @@ try {
       "homepage render",
     );
     await sleep(2000);
+    if (width === 1440) {
+      const heading = () => evaluate(`document.querySelector('#home h1')?.textContent`);
+      const first = await heading();
+      await sleep(6000);
+      assert.notEqual(await heading(), first, "hero image and copy advance");
+      await evaluate(`document.querySelector('#home [aria-label=\"Pause slideshow\"]').click()`);
+      const paused = await heading();
+      await sleep(5200);
+      assert.equal(await heading(), paused, "hero slideshow pauses");
+      await evaluate(`document.querySelector('#home [aria-label="Show Cold storage"]').click()`);
+      const next = await heading();
+      assert.notEqual(next, paused, "slide selector changes slides");
+      assert.ok(await evaluate(`Number(getComputedStyle(document.querySelector('#home .hero-light-scrim')).zIndex) > Number(getComputedStyle(document.querySelector('#home img.opacity-100')).zIndex)`), "light overlay stays above every slide");
+      await evaluate(`document.querySelector('#home [aria-label="Hero slideshow controls"]').dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowLeft', bubbles:true}))`);
+      assert.equal(await heading(), paused, "left arrow key changes slides");
+    }
     const ids = await evaluate(
       '[...document.querySelectorAll("main section[id]")].map(s=>s.id)',
     );
@@ -142,25 +158,16 @@ try {
       "clients",
       "approach",
       "commitments",
-      "engineering-lab",
       "about",
       "team",
-      "updates",
       "faq",
-      "bilan",
-      "newsletter",
       "contact",
     ]);
     assert.ok(
       await evaluate("document.documentElement.scrollWidth<=innerWidth+1"),
       "horizontal overflow",
     );
-    const hero = await evaluate(
-      `(()=>{const frame=document.querySelector('.hero-scene-frame').getBoundingClientRect(),copy=document.querySelector('.hero-story-copy').getBoundingClientRect();return {frameWidth:frame.width,frameHeight:frame.height,copyRight:copy.right,frameLeft:frame.left,mobileHidden:getComputedStyle(document.querySelector('.hero-story-copy')).display==='none'}})()`,
-    );
-    assert.ok(hero.frameWidth > 200 && hero.frameHeight >= 240);
-    if (width === 1440) assert.ok(hero.copyRight <= hero.frameLeft + 1);
-    if (width === 390) assert.equal(hero.mobileHidden, true);
+    assert.ok(await evaluate(`!!document.querySelector('#home h1') && !!document.querySelector('#home a[href="#contact"]')`));
     const heroShot = await send("Page.captureScreenshot", { format: "png" });
     fs.writeFileSync(
       path.join(profile, `hero-${width}.png`),
@@ -195,7 +202,7 @@ try {
       );
       assert.ok(
         await evaluate(
-          'document.querySelector("#desktop-nav-panel-solutions").textContent.includes("preliminary rooftop layout")',
+          'document.querySelector("#desktop-nav-panel-solutions").textContent.includes("fabrication capabilities")',
         ),
       );
       await sleep(180);
@@ -234,39 +241,12 @@ try {
       );
       await key("Escape");
     } else {
-      await evaluate(
-        'document.querySelector("#mobile-menu-btn").focus();document.querySelector("#mobile-menu-btn").click()',
-      );
-      await sleep(200);
-      await evaluate(
-        '(()=>{const b=[...document.querySelectorAll("#mobile-menu button")].find(b=>b.textContent.includes("Solutions"));b.focus();b.click();})()',
-      );
-      await sleep(200);
-      assert.ok(
-        await evaluate(
-          '!document.querySelector("#mobile-nav-panel-solutions").inert',
-        ),
-      );
+      await evaluate('document.querySelector("#mobile-tab-more-btn").click()');
+      assert.equal(await evaluate('document.querySelector("#mobile-more-sheet").inert'), false);
       await key("Escape");
-      await key("Escape");
-      assert.equal(
-        await evaluate(
-          'document.querySelector("#mobile-menu-btn").getAttribute("aria-expanded")',
-        ),
-        "false",
-      );
-      await evaluate(
-        'document.querySelector("#mobile-menu-btn").focus();document.querySelector("#mobile-menu-btn").click()',
-      );
-      await evaluate(
-        `document.querySelector('#mobile-menu a[href="/#projects"]').click()`,
-      );
-      await sleep(250);
-      assert.equal(
-        await evaluate('document.querySelector("#mobile-menu").inert'),
-        true,
-      );
+      assert.equal(await evaluate('document.querySelector("#mobile-tab-more-btn").getAttribute("aria-expanded")'), "false");
     }
+
     await evaluate(
       'document.documentElement.style.scrollBehavior="auto";document.querySelector("#projects").scrollIntoView({behavior:"instant"});',
     );
@@ -355,14 +335,6 @@ try {
       ),
       "true",
     );
-    await evaluate(
-      'document.querySelector("#bilan button.bilan-choice").click()',
-    );
-    assert.ok(
-      await evaluate(
-        'document.querySelector("#bilan-feedback").textContent.includes("technical specifications")',
-      ),
-    );
     await send("Emulation.setEmulatedMedia", {
       features: [{ name: "prefers-reduced-motion", value: "reduce" }],
     });
@@ -388,19 +360,27 @@ try {
     assert.ok(
       await evaluate('window.__capturedEnquiry?.startsWith("https://wa.me/")'),
     );
-    await evaluate(
-      `(()=>{document.querySelector('#newsletter-email').value='review@example.com';document.querySelector('#newsletter-form').requestSubmit();})()`,
-    );
-    await waitFor(
-      () =>
-        evaluate(
-          'document.querySelector("#newsletter-status")?.textContent.includes("not available yet")',
-        ),
-      "newsletter availability feedback",
-    );
     console.log(
       `PASS ${width}px: section order, dropdown access, project gallery, keyboard/focus, React tabs and independent FAQs, overflow`,
     );
+  }
+  for (const width of [1440, 390]) {
+    await send("Emulation.setDeviceMetricsOverride", {
+      width, height: width === 390 ? 844 : 900, deviceScaleFactor: 1,
+      mobile: width === 390,
+    });
+    for (const slug of ["green-cold-storage", "hvac-solutions", "thermal-energy-storage", "solar-epc"]) {
+      await send("Page.navigate", { url: `http://127.0.0.1:${server.address().port}/services/${slug}.html` });
+      await waitFor(() => evaluate(`location.pathname.includes(${JSON.stringify(slug)}) && !!document.querySelector('main h1') && getComputedStyle(document.documentElement).getPropertyValue('--primary').trim() !== ''`), `service ${slug}`);
+      const styles = await evaluate(`(()=>{const cta=document.querySelector('main .hero .cta'); return {primary:getComputedStyle(document.documentElement).getPropertyValue('--primary').trim(), accent:getComputedStyle(cta).backgroundColor, text:getComputedStyle(cta).color, overflow:document.documentElement.scrollWidth>innerWidth+1};})()`);
+      assert.equal(styles.primary, "#102a43");
+      assert.equal(styles.accent, "rgb(244, 185, 66)");
+      assert.equal(styles.text, "rgb(16, 42, 67)");
+      assert.equal(styles.overflow, false, `${slug} overflows at ${width}px`);
+      const shot = await send("Page.captureScreenshot", { format: "png" });
+      fs.writeFileSync(path.join(profile, `service-${slug}-${width}.png`), Buffer.from(shot.data, "base64"));
+      console.log(`PASS ${slug} ${width}px: palette and layout`);
+    }
   }
   assert.deepEqual(exceptions, [], "Uncaught browser exceptions");
   console.log(`Screenshots: ${profile}`);

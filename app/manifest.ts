@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Green Cold Storage & Solar EPC Solutions",
     start_url: "/",
     display: "standalone",
-    background_color: "#FDFDFD",
-    theme_color: "#115740",
+    background_color: "#FAFAF7",
+    theme_color: "#102A43",
     icons: [
       {
         src: "/favicon-32x32.png",

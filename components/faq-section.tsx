@@ -44,7 +44,7 @@ export function FaqSection() {
                       {faq.question}
                     </span>
                     <span
-                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-250 motion-reduce:transition-none ${open ? "border-primary bg-primary text-on-primary" : "border-outline-variant bg-sage-surface text-primary"}`}
+                      className={`inline-flex size-9 shrink-0 items-center justify-center rounded-full border transition-colors duration-250 motion-reduce:transition-none ${open ? "border-lime-accent bg-lime-accent text-on-lime-accent" : "border-outline-variant bg-sage-surface text-primary"}`}
                     >
                       <ChevronDown
                         aria-hidden="true"

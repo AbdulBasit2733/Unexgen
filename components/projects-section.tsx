@@ -141,7 +141,7 @@ export function ProjectsSection({
                   </dl>
                   <a
                     href="#contact"
-                    className="inline-flex min-h-11 w-fit items-center rounded-full bg-primary px-5 py-3 text-on-primary"
+                    className="inline-flex min-h-11 w-fit items-center rounded-full bg-lime-accent px-5 py-3 text-on-lime-accent transition-colors hover:bg-primary hover:text-on-primary"
                   >
                     Discuss a similar project
                   </a>
