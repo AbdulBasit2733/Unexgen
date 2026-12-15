@@ -29,11 +29,10 @@ const groups = [
     ],
   },
   {
-    title: "Engineering Lab",
+    title: "Explore",
     links: [
       ["Manufacturing Capabilities", "#manufacturing"],
       ["Industries We Serve", "#industries"],
-      ["3D Facility Configurator", "#engineering-lab"],
       ["Technical FAQs", "#faq"],
     ],
   },

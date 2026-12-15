@@ -36,7 +36,6 @@ test("header retains five destinations, hover disclosures and accessible Tailwin
     "solutions",
     "manufacturing",
     "industries",
-    "engineering-lab",
     "approach",
     "commitments",
     "projects",
@@ -76,22 +75,19 @@ test("client marquee loops duplicated logos accessibly and pauses on keyboard fo
   );
 });
 
-test("homepage keeps section anchors, scroll commitments, live 3D lab, team profiles and product gallery", () => {
+test("homepage keeps section anchors, scroll commitments, static hero, team profiles and product gallery", () => {
   const page = fs.readFileSync("app/page.tsx", "utf8");
   const home =
     fs.readFileSync("components/stitch-main.tsx", "utf8") +
-    fs.readFileSync("components/solar-lab.tsx", "utf8") +
     fs.readFileSync("components/homepage-hero.tsx", "utf8") +
+    fs.readFileSync("components/hero-background.tsx", "utf8") +
     fs.readFileSync("components/commitments-section.tsx", "utf8") +
     fs.readFileSync("components/projects-section.tsx", "utf8");
-  const hero = fs.readFileSync("components/scroll-facility-hero.tsx", "utf8");
-  const scene = fs.readFileSync("components/solar-scene.tsx", "utf8");
   const gallery = fs.readFileSync("components/product-gallery.tsx", "utf8");
   for (const id of [
     "home",
     "solutions",
     "commitments",
-    "engineering-lab",
     "clients",
     "projects",
     "about",
@@ -102,29 +98,13 @@ test("homepage keeps section anchors, scroll commitments, live 3D lab, team prof
   }
   assert.doesNotMatch(page, /"use client"|classList|querySelector/);
   assert.match(home, /useMotionValueEvent/);
-  assert.match(home, /<SolarLab \/>/);
-  assert.match(home, /<ScrollFacilityHero targetRef=\{heroRef\}/);
-  assert.match(hero, /new THREE\.WebGLRenderer/);
-  assert.match(hero, /sceneFailed/);
-  assert.match(hero, /hero-scene-fallback-image/);
-  assert.match(hero, /from ['"]three['"]/);
-  assert.match(hero, /from ['"]gsap['"]/);
-  assert.match(hero, /ScrollTrigger/);
-  assert.match(hero, /webglcontextlost/);
-  assert.match(hero, /renderer\.setAnimationLoop\(null\)/);
-  assert.match(hero, /hvac/);
-  assert.match(hero, /solar/);
-  assert.match(hero, /storage/);
+  assert.doesNotMatch(home, /<SolarLab|ScrollFacilityHero/);
+  assert.match(home, /solar-hero-1.png/);
+  assert.match(home, /Talk to an engineer/);
   assert.match(home, /Musharraf Khan/);
   assert.match(home, /Mukhtadeer Khan/);
   assert.match(home, /Mojez Khan/);
   assert.match(home, /Danish Khan/);
-  assert.match(scene, /<Canvas/);
-  assert.match(scene, /OrbitControls/);
-  assert.match(scene, /l\.panels/);
-  assert.match(scene, /cellTexture/);
-  assert.match(scene, /SolarFacilityLayout/);
-  assert.match(home, /3D unavailable/);
   assert.match(gallery, /count\s*>\s*1/);
   assert.match(gallery, /tabular-nums/);
 });

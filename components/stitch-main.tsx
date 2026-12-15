@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { SectionReveal } from "./section-reveal";
 import { ClientsMarquee } from "./clients-marquee";
-import { SolarLab } from "./solar-lab";
 import { HomepageHero } from "./homepage-hero";
 import { ProjectsSection } from "./projects-section";
 import { ApproachSection } from "./approach-section";
@@ -64,7 +63,7 @@ const corePillars = [
     headline: "Making energy work smarter.",
     description:
       "Integrated thermal energy storage and heat exchange systems designed to improve industrial energy management.",
-    surface: "bg-lime-accent text-on-lime-accent",
+    surface: "bg-neutral-card text-on-neutral-card",
     titleColor: "text-primary",
     bodyColor: "text-dark-slate",
     href: "/services/thermal-energy-storage",
@@ -189,7 +188,7 @@ export function StitchMain() {
               data-component-id="button-primary-forest"
               data-component-type="button"
               data-component-variant="primary"
-              className="inline-flex min-h-11 items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-deep-pine w-fit shrink-0"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-lime-accent text-on-lime-accent px-6 py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-primary hover:text-on-primary w-fit shrink-0"
             >
               Request a Consultation
             </a>
@@ -329,35 +328,35 @@ export function StitchMain() {
         </div>
       </SectionReveal>
 
-      <SectionReveal id="industries" className="py-16 lg:py-24 bg-surface">
+      <SectionReveal id="industries" className="py-16 lg:py-24 bg-deep-pine text-on-deep-pine">
         <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <h2
               data-design-text-token="display-md"
-              className="font-display text-display-md-mobile lg:text-display-md text-primary text-balance"
+              className="font-display text-display-md-mobile lg:text-display-md text-on-deep-pine text-balance"
             >
               Industries engineered for real-world challenges.
             </h2>
-            <p className="font-body text-body-md text-on-surface-variant max-w-md">
+            <p className="font-body text-body-md text-mint-surface max-w-md">
               Seven industrial and commercial sectors supported across
               fabrication, cooling, and solar power.
             </p>
           </div>
 
-          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-outline-variant list-none p-0 m-0">
+          <ol className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 border-t border-on-deep-pine/20 list-none p-0 m-0">
             {industries.map((sector, index) => (
               <li
                 key={sector.name}
-                className={`py-6 border-b border-outline-variant flex flex-col gap-2 ${index === industries.length - 1 ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-3 lg:gap-8 lg:items-baseline" : ""}`}
+                className={`py-6 border-b border-on-deep-pine/20 flex flex-col gap-2 ${index === industries.length - 1 ? "sm:col-span-2 lg:col-span-3 lg:grid lg:grid-cols-3 lg:gap-8 lg:items-baseline" : ""}`}
               >
-                <h3 className="font-title text-title-lg font-medium text-primary">
-                  <span className="font-label text-label-md text-on-surface-variant tabular-nums mr-2">
+                <h3 className="font-title text-title-lg font-medium text-on-deep-pine">
+                  <span className="font-label text-label-md text-lime-accent tabular-nums mr-2">
                     0{index + 1}.
                   </span>
                   {sector.name}
                 </h3>
                 <p
-                  className={`font-body text-body-sm text-on-surface-variant ${index === industries.length - 1 ? "lg:col-span-2" : ""}`}
+                  className={`font-body text-body-sm text-mint-surface ${index === industries.length - 1 ? "lg:col-span-2" : ""}`}
                 >
                   {sector.scope}
                 </p>
@@ -391,7 +390,6 @@ export function StitchMain() {
 
       <CommitmentsSection />
 
-      <SolarLab />
 
       <SectionReveal id="about" className="py-16 lg:py-24 bg-surface">
         <div className="w-full max-w-[1440px] mx-auto px-5 md:px-8 flex flex-col gap-gutter-xl">

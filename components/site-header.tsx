@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ChevronDown } from "lucide-react";
+import { ArrowUpRight, ChevronDown } from "lucide-react";
 import { Brand } from "./nav-brand";
 type NavLink = { label: string; href: string; description: string };
 type NavItem = { label: string; href?: string; children?: NavLink[] };
@@ -27,12 +27,6 @@ export const nav: NavItem[] = [
         href: "/#industries",
         description:
           "Explore engineering applications across the industries we serve.",
-      },
-      {
-        label: "Engineering Lab",
-        href: "/#engineering-lab",
-        description:
-          "Configure a solar facility and inspect its preliminary rooftop layout.",
       },
     ],
   },
@@ -114,9 +108,9 @@ export function SiteHeader() {
     };
   }, []);
   const link =
-    "inline-flex min-h-11 items-center gap-2 rounded-full px-3 py-2 text-sm text-on-surface transition-colors duration-150 hover:bg-sage-surface hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary";
+    "inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2 font-label text-sm font-medium text-on-surface-variant transition-colors duration-150 hover:bg-surface hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none";
   const panelLink =
-    "flex min-h-11 flex-col gap-1 rounded-lg px-3 py-3 text-on-surface transition-colors duration-150 hover:bg-sage-surface focus-visible:outline-2 focus-visible:outline-primary";
+    "group flex min-h-11 flex-col gap-1 rounded-md px-4 py-3 text-on-surface transition-colors duration-150 hover:bg-sage-surface focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-primary motion-reduce:transition-none";
   const chevron = (label: string) => (
     <ChevronDown
       size={16}
@@ -133,7 +127,7 @@ export function SiteHeader() {
           onClick={close}
           className={panelLink}
         >
-          <span className="font-medium text-primary">{child.label}</span>
+          <span className="flex items-center justify-between gap-3 font-medium text-primary">{child.label}<ArrowUpRight size={15} aria-hidden="true" className="shrink-0 text-on-surface-variant transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none" /></span>
           <span className="text-sm leading-5 text-on-surface-variant">
             {child.description}
           </span>
@@ -144,7 +138,7 @@ export function SiteHeader() {
   return (
     <header
       ref={header}
-      className="sticky top-0 z-40 bg-surface/95 backdrop-blur-sm"
+      className="sticky top-0 z-40 border-b border-outline-variant/80 bg-surface/95 backdrop-blur-md"
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.preventDefault();
@@ -160,7 +154,7 @@ export function SiteHeader() {
         <Brand />
         <nav
           aria-label="Main navigation"
-          className="hidden items-center gap-1 xl:flex"
+          className="hidden items-center gap-1 rounded-full border border-outline-variant bg-neutral-card/70 p-1 xl:flex"
         >
           {nav.map((item) =>
             !item.children ? (
@@ -202,7 +196,7 @@ export function SiteHeader() {
                   type="button"
                   aria-expanded={open === item.label}
                   aria-controls={`desktop-nav-panel-${item.label.toLowerCase()}`}
-                  className={`${link} ${open === item.label ? "bg-sage-surface text-primary" : ""}`}
+                  className={`${link} ${open === item.label ? "bg-surface text-primary" : ""}`}
                   onClick={() => {
                     cancel();
                     setOpen((o) => (o === item.label ? null : item.label));
@@ -229,7 +223,7 @@ export function SiteHeader() {
                   onPointerEnter={cancel}
                   className={`absolute left-0 top-full z-50 w-80 max-w-[calc(100vw-8rem)] pt-2 transition-[opacity,transform] duration-150 motion-reduce:transition-none ${open === item.label ? "translate-y-0 opacity-100 pointer-events-auto" : "-translate-y-1 opacity-0 pointer-events-none"}`}
                 >
-                  <div className="flex max-h-[calc(100svh-6rem)] flex-col gap-1 overflow-y-auto rounded-lg border border-outline-variant bg-surface p-2">
+                  <div className="flex max-h-[calc(100svh-6rem)] flex-col gap-1 overflow-y-auto rounded-lg border border-outline-variant bg-surface p-2 shadow-[var(--shadow-nav)]">
                     {children(item)}
                   </div>
                 </div>
@@ -241,9 +235,9 @@ export function SiteHeader() {
           <Link
             href="/#contact"
             onClick={close}
-            className="hidden min-h-11 items-center rounded-full bg-primary px-5 py-3 text-sm text-on-primary transition-colors hover:bg-deep-pine sm:inline-flex"
+            className="hidden min-h-11 items-center gap-3 rounded-full bg-primary py-2 pl-5 pr-2 text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary motion-reduce:transition-none sm:inline-flex"
           >
-            Request a Consultation
+            Request a consultation <span className="inline-flex size-8 items-center justify-center rounded-full bg-lime-accent text-on-lime-accent"><ArrowUpRight size={16} aria-hidden="true" /></span>
           </Link>
         </div>
       </div>

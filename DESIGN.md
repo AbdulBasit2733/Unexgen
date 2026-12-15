@@ -8,28 +8,28 @@ Build around Unexgen's industrial engineering, solar EPC, HVAC, thermal energy s
 
 | Token                  | Value     | Usage                                                                       |
 | ---------------------- | --------- | --------------------------------------------------------------------------- |
-| `--primary`            | `#115740` | Forest green for brand headings, structural accents, and primary navigation |
-| `--on-primary`         | `#FDFDFD` | Text and icons on forest green                                              |
-| `--deep-pine`          | `#072E29` | High-contrast process surfaces and footer                                   |
-| `--on-deep-pine`       | `#FDFDFD` | Text and icons on deep pine                                                 |
-| `--dark-slate`         | `#132529` | Deep neutral surface and text on lime                                       |
-| `--on-dark-slate`      | `#FDFDFD` | Text on dark slate                                                          |
-| `--lime-accent`        | `#D3FC9C` | Primary actions and key value highlights; pair with dark slate text         |
-| `--on-lime-accent`     | `#132529` | Text and icons on lime                                                      |
-| `--surface`            | `#FDFDFD` | Main reading surface and photography ground                                 |
-| `--on-surface`         | `#333333` | Text on the main surface                                                    |
-| `--sage-surface`       | `#EAF4EC` | Soft full-width section bands                                               |
-| `--on-sage-surface`    | `#115740` | Text and icons on sage                                                      |
-| `--mint-surface`       | `#CAEDE1` | Secondary highlights and containers                                         |
-| `--on-mint-surface`    | `#132529` | Text and icons on mint                                                      |
-| `--neutral-card`       | `#F2F2F2` | Neutral card surface                                                        |
-| `--on-neutral-card`    | `#132529` | Text on neutral cards                                                       |
-| `--surface-variant`    | `#D8E6DB` | Quiet interactive and section surface                                       |
-| `--on-surface-variant` | `#425B58` | Secondary text and icons                                                    |
-| `--outline`            | `#89938D` | Accessible outlines where needed                                            |
-| `--outline-variant`    | `#DBE5DE` | Hairline borders on inputs and outlined controls                            |
+| `--primary`            | `#102A43` | Deep navy for brand headings, structural accents, and primary navigation |
+| `--on-primary`         | `#FAFAF7` | Text and icons on deep navy                                              |
+| `--deep-pine`          | `#0B1F30` | High-contrast process surfaces and footer                                   |
+| `--on-deep-pine`       | `#FAFAF7` | Text and icons on dark navy                                                 |
+| `--dark-slate`         | `#102A43` | Deep neutral surface and text on amber                                       |
+| `--on-dark-slate`      | `#FAFAF7` | Text on dark slate                                                          |
+| `--lime-accent`        | `#F4B942` | Primary actions and key value highlights; pair with dark slate text         |
+| `--on-lime-accent`     | `#102A43` | Text and icons on amber                                                      |
+| `--surface`            | `#FAFAF7` | Main reading surface and photography ground                                 |
+| `--on-surface`         | `#243442` | Text on the main surface                                                    |
+| `--sage-surface`       | `#EEF2F3` | Soft full-width section bands                                               |
+| `--on-sage-surface`    | `#102A43` | Text and icons on sage                                                      |
+| `--mint-surface`       | `#DAE4E9` | Secondary highlights and containers                                         |
+| `--on-mint-surface`    | `#102A43` | Text and icons on mint                                                      |
+| `--neutral-card`       | `#F1F1ED` | Neutral card surface                                                        |
+| `--on-neutral-card`    | `#102A43` | Text on neutral cards                                                       |
+| `--surface-variant`    | `#DCE5E9` | Quiet interactive and section surface                                       |
+| `--on-surface-variant` | `#475C6A` | Secondary text and icons                                                    |
+| `--outline`            | `#788C98` | Accessible outlines where needed                                            |
+| `--outline-variant`    | `#D5DFE3` | Hairline borders on inputs and outlined controls                            |
 
-Use semantic tokens, not repeated literal colors. Keep text contrast accessible, with lime actions using dark slate text. Use visible focus rings with sufficient contrast on both light and dark surfaces.
+Use semantic tokens, not repeated literal colors. Apply the 60–30–10 rule as a visual guideline across the homepage: light neutral surfaces dominate, navy provides secondary structure and selected dark sections, and amber is reserved for small accents, active states, and primary actions. Photography is not counted as a palette surface; do not force exact pixel percentages. Keep text contrast accessible, with amber actions using dark slate text. Use visible focus rings with sufficient contrast on both light and dark surfaces.
 
 ## Typography
 
@@ -59,11 +59,11 @@ Use a fluid full-width container capped at `1440px` (`w-full max-w-[1440px] mx-a
 
 ## Surfaces, shapes, and motion
 
-Create hierarchy through tonal surface contrast, hairline rules, and varied section compositions (editorial rows, `<dl>` specification lists, asymmetric splits, and four-tone surfaces) rather than heavy shadows or repetitive uniform card grids. Use the four-tone card palette (`#F2F2F2`, `#072E29`, `#CAEDE1`, `#D3FC9C`) and subtle `#DBE5DE` hairlines for inputs, row dividers, and outlined pill controls.
+Create hierarchy through tonal surface contrast, hairline rules, and varied section compositions (editorial rows, `<dl>` specification lists, and asymmetric splits) rather than heavy shadows or repetitive uniform card grids. Use neutral, navy, and cool grey-blue surfaces with amber accents and subtle `#D5DFE3` hairlines for inputs, row dividers, and outlined pill controls.
 
 **Corner radius cap (`max-lg`)**: Enforce `lg` (`12px`) as the maximum corner radius for cards, panels, dialogs, dropdowns, and media frames (`6px` `sm` for small controls and inputs, `8px` `md` for compact surfaces, `12px` `lg` maximum for feature cards, process surfaces, and modals; never use `xl` or `2xl` radii). Retain pill/circle shapes (`rounded-full`) for primary pill buttons, tabs, and circular floating controls.
 
-Keep interaction transitions understated: 150ms ease-out state changes and 250ms surface entrances using `cubic-bezier(0.2, 0, 0, 1)`. The homepage may use multiple purposeful section reveals, one scroll-pinned 1–2–3 commitment sequence, a continuous client-logo marquee, and the interactive engineering scene. Use opacity and transform for scroll choreography; avoid decorative motion, bounce, and layout-shifting animation. Scroll-pinned content must release cleanly into the next section and remain understandable in normal document flow on narrow screens. Respect `prefers-reduced-motion`: disable autoplay and scroll-linked movement and provide readable static content. Pause the logo marquee on hover and keyboard focus. Keep motion functional when JavaScript or WebGL is unavailable.
+Keep interaction transitions understated: 150ms ease-out state changes and 250ms surface entrances using `cubic-bezier(0.2, 0, 0, 1)`. The homepage may use multiple purposeful section reveals, one scroll-pinned 1–2–3 commitment sequence, a continuous client-logo marquee, and a synchronized image and text hero slideshow. Use opacity and transform for scroll choreography; avoid bounce and layout-shifting animation. Scroll-pinned content must release cleanly into the next section and remain understandable in normal document flow on narrow screens. Respect `prefers-reduced-motion`: disable autoplay and scroll-linked movement and provide readable static content. Pause the logo marquee on hover and keyboard focus. Keep content usable when JavaScript or WebGL is unavailable.
 
 ## Components and behavior
 
@@ -71,9 +71,9 @@ Prioritize Tailwind utilities for homepage and navigation layout, spacing, respo
 
 Implement components as local React and Tailwind CSS using the design tokens. Do not require shadcn or Aceternity UI, Magic UI, or registry-generated components. Reuse local components where they serve existing routes, but keep new and updated UI aligned with this system.
 
-The engineering lab's 3D facility is an illustrative, parametric concept model driven by the visible configuration inputs. It is not an engineering-grade CAD model and must not be presented as a construction-ready design. Lazy-load the WebGL scene and provide a static visual fallback.
+The homepage hero uses full-bleed solar imagery beneath a light neutral overlay, centered navy text, a compact service label, a subtle blueprint grid, and a three-column service summary. It uses four synchronized image and text slides with smooth transitions, a brief typewriter headline reveal, a pause control, and manual selectors. Show static content without JavaScript or under reduced motion, pause autoplay offscreen and when the page is hidden, and label illustrative imagery.
 
-Keep the homepage hero, primary enquiry action, and relevant engineering photograph prominent on first load. Preserve responsive navigation, tabs, accessible accordions, galleries, forms, and engineering calculators. Use descriptive image alternatives. Render the brand logo (`public/logo-white-bg.png`) using CSS `brightness-0` so the mark remains crisp black on light surfaces, and place it inside a compact `#FDFDFD` `rounded-lg` badge on dark surfaces. Contact and product enquiries must use the shared company contact configuration; calculations, displayed results, and enquiry drafts must share validated input values and explicit units.
+Keep the homepage hero, primary enquiry action, and relevant engineering photograph prominent on first load. Preserve responsive navigation, tabs, accessible accordions, galleries, forms, and engineering calculators. Use descriptive image alternatives. Render the brand logo (`public/logo-white-bg.png`) using CSS `brightness-0` so the mark remains crisp black on light surfaces, and place it inside a compact `#FAFAF7` `rounded-lg` badge on dark surfaces. Contact and product enquiries must use the shared company contact configuration; calculations, displayed results, and enquiry drafts must share validated input values and explicit units.
 
 Keep the primary header to five top-level navigation destinations; group additional section anchors into labeled dropdowns and keep the consultation CTA separate. Use native hash links with smooth scrolling and preserve the sticky-header scroll offset. Reduce scroll and dropdown movement for `prefers-reduced-motion` while keeping all destinations usable.
 
@@ -81,8 +81,6 @@ Use only supplied and verified names, roles, and portraits for team profiles. Wh
 
 ## Review
 
-The Engineering Lab currently presents solar configuration only. Keep its status header, viewer toolbar, calculated row summary and expanded preview within the existing green/sage system. Walls, floors, rooms, people, ducts, pipes and schematic electrical routes are illustrative context; PV dimensions, count and DC capacity derive from one validated solar result. Use Three.js with a uniform metric scale and GSAP for interruptible view transitions. Expanded preview uses a local native dialog, shares viewer state, and runs one active canvas. Respect reduced motion and provide a calculated SVG roof-plan fallback.
-
 Engineering calculator results and model geometry must share validated inputs and typed numeric results. Keep empirical coefficients and missing design inputs explicit; show unavailable values when inputs cannot establish a capacity or quantity. Model dimensions use one uniform display scale. PV module count and bounds must match the roof-fit result. Only render a water TES tank when its internal dimensions and usable temperature difference are entered. Refer to `docs/engineering-sizing-audit.md` for formulas, assumptions, corrections and remaining engineering limitations.
 
-Review desktop and narrow mobile layouts, keyboard access and visible focus, reduced motion, and text zoom. Check reading order and critical content without JavaScript. Exercise navigation, tabs, galleries, accordions, forms, enquiry journeys, calculator inputs, invalid values, and recovery. Verify the commitments sequence, marquee pause/static behavior, team profile placeholders, and lab scene fallback. Keep static-export routes and behavior working.
+Review desktop and narrow mobile layouts, keyboard access and visible focus, reduced motion, and text zoom. Check reading order and critical content without JavaScript. Exercise navigation, tabs, galleries, accordions, forms, enquiry journeys, calculator inputs, invalid values, and recovery. Verify the commitments sequence, marquee pause/static behavior, team profile placeholders, and static hero image. Keep static-export routes and behavior working.

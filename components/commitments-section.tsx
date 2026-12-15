@@ -86,7 +86,7 @@ export function CommitmentsSection() {
                       tabIndex={selected ? 0 : -1}
                       className={`inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full px-4 py-2 font-label text-label-lg transition-colors duration-150 motion-reduce:transition-none ${
                         selected
-                          ? "bg-primary text-on-primary"
+                          ? "bg-lime-accent text-on-lime-accent"
                           : "bg-surface text-primary border border-outline-variant hover:bg-sage-surface"
                       }`}
                     >

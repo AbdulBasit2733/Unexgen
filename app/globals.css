@@ -3,23 +3,44 @@
  * Hallmark · pre-emit critique: P4 H5 E5 S4 R4 V4 · weakest: S, uniform card grids across sections made Unexgen look generic; replaced with varied hairline spec sheets, asymmetric pillars, and editorial dispatch rows */
 @import "tailwindcss";
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-type-letter { animation: hero-type-reveal 1ms both; }
+  .hero-stagger-enter { animation: hero-stagger-reveal 250ms cubic-bezier(0.2, 0, 0, 1) both; }
+}
+@keyframes hero-type-reveal { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hero-stagger-reveal { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide-progress { animation: hero-progress linear both; }
+}
+@keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.hero-light-scrim {
+  background: radial-gradient(ellipse 75% 72% at 50% 48%, var(--surface) 0%, color-mix(in srgb, var(--surface) 96%, transparent) 55%, color-mix(in srgb, var(--surface) 88%, transparent) 100%);
+}
+.hero-blueprint-overlay {
+  opacity: .25;
+  background-image: linear-gradient(var(--outline-variant) 1px, transparent 1px), linear-gradient(90deg, var(--outline-variant) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: radial-gradient(ellipse 80% 70% at center, black, transparent);
+}
+
 :root {
   --brand: var(--primary);
-  --primary: #115740;
+  --primary: #102a43;
   --primary-foreground: var(--surface);
   --background: var(--surface);
-  --surface: #fdfdfd;
-  --foreground: #333333;
-  --deep-pine: #072e29;
-  --dark-slate: #132529;
-  --lime-accent: #d3fc9c;
-  --mint-surface: #caede1;
-  --sage-surface: #eaf4ec;
-  --neutral-card: #f2f2f2;
-  --surface-variant: #d8e6db;
-  --on-surface-variant: #425b58;
-  --outline: #89938d;
-  --outline-variant: #dbe5de;
+  --surface: #fafaf7;
+  --foreground: #243442;
+  --deep-pine: #0b1f30;
+  --dark-slate: #102a43;
+  --lime-accent: #f4b942;
+  --mint-surface: #dae4e9;
+  --sage-surface: #eef2f3;
+  --neutral-card: #f1f1ed;
+  --surface-variant: #dce5e9;
+  --on-surface-variant: #475c6a;
+  --outline: #788c98;
+  --outline-variant: #d5dfe3;
   --on-primary: var(--surface);
   --on-deep-pine: var(--surface);
   --on-dark-slate: var(--surface);
@@ -33,25 +54,25 @@
   --surface-subtle: var(--sage-surface);
   --surface-dark-elevated: var(--dark-slate);
   --card: var(--surface);
-  --card-foreground: #333333;
+  --card-foreground: var(--foreground);
   --popover: var(--surface);
-  --popover-foreground: #333333;
+  --popover-foreground: var(--foreground);
   --secondary: var(--sage-surface);
-  --secondary-foreground: #115740;
+  --secondary-foreground: var(--primary);
   --muted: var(--sage-surface);
-  --muted-foreground: #425b58;
-  --muted-on-dark: #caede1;
+  --muted-foreground: var(--on-surface-variant);
+  --muted-on-dark: var(--mint-surface);
   --accent: var(--mint-surface);
-  --accent-foreground: #132529;
-  --border: #dbe5de;
-  --border-strong: #89938d;
+  --accent-foreground: var(--dark-slate);
+  --border: var(--outline-variant);
+  --border-strong: var(--outline);
   --border-on-dark: color-mix(in srgb, var(--surface) 22%, transparent);
-  --input: #89938d;
-  --ring: #115740;
+  --input: var(--outline);
+  --ring: var(--primary);
   --destructive: #a12c2c;
-  --shadow-sm: 0 2px 10px color-mix(in srgb, #072e29 7%, transparent);
-  --shadow-md: 0 14px 34px -10px color-mix(in srgb, #072e29 15%, transparent);
-  --shadow-nav: 0 10px 30px -10px color-mix(in srgb, #072e29 20%, transparent);
+  --shadow-sm: 0 2px 10px color-mix(in srgb, #0b1f30 7%, transparent);
+  --shadow-md: 0 14px 34px -10px color-mix(in srgb, #0b1f30 15%, transparent);
+  --shadow-nav: 0 10px 30px -10px color-mix(in srgb, #0b1f30 20%, transparent);
   --spotlight-light: radial-gradient(
     480px circle at var(--spot-x, 50%) var(--spot-y, 50%),
     color-mix(in srgb, var(--lime-accent) 22%, transparent),
@@ -62,19 +83,19 @@
     color-mix(in srgb, var(--lime-accent) 16%, transparent),
     transparent 65%
   );
-  --chart-1: #115740;
-  --chart-2: #d3fc9c;
-  --chart-3: #425b58;
-  --chart-4: #89938d;
-  --chart-5: #dbe5de;
-  --sidebar: #ffffff;
-  --sidebar-foreground: #333333;
-  --sidebar-primary: #115740;
-  --sidebar-primary-foreground: #fdfdfd;
-  --sidebar-accent: #caede1;
-  --sidebar-accent-foreground: #132529;
-  --sidebar-border: #dbe5de;
-  --sidebar-ring: #115740;
+  --chart-1: #102a43;
+  --chart-2: #f4b942;
+  --chart-3: #475c6a;
+  --chart-4: #788c98;
+  --chart-5: #d5dfe3;
+  --sidebar: var(--surface);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--on-primary);
+  --sidebar-accent: var(--mint-surface);
+  --sidebar-accent-foreground: var(--dark-slate);
+  --sidebar-border: var(--outline-variant);
+  --sidebar-ring: var(--primary);
   --radius: 12px;
   --radius-inner: 6px;
   --space-1: 4px;

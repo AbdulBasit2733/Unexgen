@@ -41,12 +41,6 @@ const mobileNavItems: TabItem[] = [
     description: "7 industrial & commercial sectors",
   },
   {
-    id: "engineering-lab",
-    label: "Engineering Lab",
-    href: "/#engineering-lab",
-    description: "3D solar roof-fit configurator",
-  },
-  {
     id: "approach",
     label: "Our Approach",
     href: "/#approach",
@@ -262,7 +256,7 @@ export function MobileTabNav() {
               <Link
                 href="/#contact"
                 onClick={() => setMoreOpen(false)}
-                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 py-2.5 font-label text-sm font-medium text-on-primary transition-colors duration-150 hover:bg-deep-pine motion-reduce:transition-none"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-lime-accent px-5 py-2.5 font-label text-sm font-medium text-on-lime-accent transition-colors duration-150 hover:bg-primary hover:text-on-primary motion-reduce:transition-none"
               >
                 Request a Consultation
                 <ArrowUpRight size={16} aria-hidden="true" />
