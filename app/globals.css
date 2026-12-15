@@ -15,7 +15,7 @@
 }
 @keyframes hero-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .hero-light-scrim {
-  background: radial-gradient(ellipse 75% 72% at 50% 48%, var(--surface) 0%, color-mix(in srgb, var(--surface) 96%, transparent) 55%, color-mix(in srgb, var(--surface) 88%, transparent) 100%);
+  background: radial-gradient(ellipse 75% 72% at 50% 48%, var(--surface) 0%, color-mix(in srgb, var(--surface) 96%, transparent) 10%, color-mix(in srgb, var(--surface) 53%, transparent) 100%);
 }
 .hero-blueprint-overlay {
   opacity: .25;
