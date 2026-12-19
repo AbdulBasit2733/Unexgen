@@ -9,7 +9,12 @@ import {
   CircleAlert,
   LoaderCircle,
 } from "lucide-react";
-import { solutions, estimate, assumptions } from "@/lib/solar";
+import { serviceNames } from "@/lib/services";
+import {
+  solarSolutions as solutions,
+  estimate,
+  assumptions,
+} from "@/lib/solar";
 import { enquiry, fieldLimits, type Enquiry } from "@/lib/enquiry";
 import { whatsapp, trackGaEvent } from "@/lib/contact";
 export type Draft = Partial<Enquiry>;
@@ -19,7 +24,7 @@ const fields = {
   phone: "Phone",
   email: "Email (optional)",
   city: "City",
-  property: "Property type",
+  property: "Solution",
   bill: "Monthly bill (optional)",
   message: "Message",
 };
@@ -108,7 +113,7 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
       aria-labelledby="quote-title"
     >
       <h3 id="quote-title" className="wide">
-        Request a solar quote<em>.</em>
+        Request a quote<em>.</em>
       </h3>
       <input type="hidden" {...register("website")} />
       {(Object.keys(fields) as (keyof typeof fields)[]).map((k) => {
@@ -125,8 +130,19 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
             {k === "property" ? (
               <span className="select-field">
                 <select {...props}>
-                  <option value="">Select property type</option>
-                  {options}
+                  <option value="">Choose a solution</option>
+                  <optgroup label="Rooftop solar">
+                    {solutions.map((s) => (
+                      <option key={s.type} value={s.type}>
+                        {s.type} solar
+                      </option>
+                    ))}
+                  </optgroup>
+                  <optgroup label="Sustainability">
+                    {serviceNames.map((name) => (
+                      <option key={name}>{name}</option>
+                    ))}
+                  </optgroup>
                 </select>
                 <ChevronDown aria-hidden="true" />
               </span>
@@ -134,7 +150,7 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
               <textarea
                 rows={4}
                 maxLength={fieldLimits.message}
-                placeholder="Tell us about your roof, electricity use or questions."
+                placeholder="Tell us about your project and any questions."
                 {...props}
               />
             ) : (
@@ -187,7 +203,7 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
         {status === "failed" && (
           <>
             We couldn’t send your request. Please try again or{" "}
-            <a href={whatsapp("I would like a solar quote.")}>
+            <a href={whatsapp("I would like to discuss a project.")}>
               contact us on WhatsApp ↗
             </a>
           </>

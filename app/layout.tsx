@@ -1,3 +1,4 @@
+import { serviceName } from "@/lib/services";
 import Link from "next/link";
 import type { Metadata } from "next";
 import Script from "next/script";
@@ -76,7 +77,7 @@ const graph = {
     },
     ...solutions.map((s) => ({
       "@type": "Service",
-      name: s.type + " rooftop solar",
+      name: serviceName(s.type),
       provider: { "@id": org },
       areaServed: "India",
       url: siteUrl + solutionPath(s),
@@ -142,10 +143,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 ))}
               </div>
               <div>
-                <strong>Solar EPC</strong>
+                <strong>Solutions</strong>
                 {solutions.map((s) => (
                   <Link key={s.type} href={solutionPath(s)}>
-                    {s.type} solar
+                    {serviceName(s.type)}
                   </Link>
                 ))}
                 <Link href="/#contact">Operations & maintenance enquiries</Link>

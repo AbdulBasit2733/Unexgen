@@ -280,7 +280,7 @@ header .pill {
   opacity: 1;
   z-index: -1;
   background:
-    linear-gradient(90deg, #0d0f1480, transparent 73%),
+    linear-gradient(90deg, #0d0f14cf, #0d0f1477 38%, transparent 76%),
     linear-gradient(#0d0f1466, transparent 28%, transparent 75%, #0d0f1466);
 }
 .hero .wrap {
@@ -301,6 +301,10 @@ h3,
 }
 h1 {
   font-size: clamp(64px, 6.8vw, 112px);
+}
+.headline .label {
+  margin-bottom: 18px;
+  width: fit-content;
 }
 .headline h1 {
   min-height: 2.06em;
@@ -937,8 +941,8 @@ footer > svg {
   .hero:after {
     background: linear-gradient(
       #080a10aa,
-      #080a1070 42%,
-      transparent 68%,
+      #080a1099 50%,
+      #080a1022 76%,
       #080a1077
     );
   }
@@ -950,12 +954,6 @@ footer > svg {
   }
   .headline h1 {
     min-height: calc(2.06 * clamp(38px, 11vw, 64px));
-  }
-  .headline[data-slide="1"] h1 {
-    font-size: min(10vw, 64px);
-    display: flex;
-    flex-direction: column;
-    justify-content: end;
   }
   .headline p {
     font-size: 19px;

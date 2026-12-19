@@ -14,9 +14,17 @@ import {
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { solutions, metrics, solutionPath } from "@/lib/solar";
+import { services, serviceName } from "@/lib/services";
+import { ServiceCards } from "./service-cards";
+import {
+  solarSolutions as solutions,
+  metrics,
+  solutionPath,
+} from "@/lib/solar";
 import { Calculator, type Draft } from "./forms";
 gsap.registerPlugin(useGSAP, ScrollTrigger);
+// Alternate solar and sustainability services without changing calculator indexes.
+const slides = solutions.flatMap((solar, index) => [solar, services[index]]);
 const image = (name: string) => "/images/" + name + ".webp";
 function Building({ i }: { i: number }) {
   return (
@@ -96,7 +104,7 @@ export function Showcase() {
     origin = useRef<HTMLElement | null>(null),
     draft = useRef<Draft | null>(null);
   const s = solutions[index],
-    current = solutions[slide];
+    current = slides[slide];
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
@@ -118,10 +126,7 @@ export function Showcase() {
   const playing = canPlay && !paused && !panel;
   useEffect(() => {
     if (!playing) return;
-    const timer = setTimeout(
-      () => change((slide + 1) % solutions.length),
-      6000,
-    );
+    const timer = setTimeout(() => change((slide + 1) % slides.length), 6000);
     return () => clearTimeout(timer);
   }, [playing, slide]);
   function open(p: Panel, i = 0) {
@@ -135,7 +140,7 @@ export function Showcase() {
   }
   function step(d: number) {
     preload(true);
-    change((v) => (v + d + solutions.length) % solutions.length);
+    change((v) => (v + d + slides.length) % slides.length);
   }
   useGSAP(() => {
     const mm = gsap.matchMedia();
@@ -175,7 +180,7 @@ export function Showcase() {
   useGSAP(
     () => {
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
-        gsap.from(".headline span,.headline p", {
+        gsap.from(".headline .label,.headline span,.headline p", {
           y: 16,
           opacity: 0.1,
           duration: 0.55,
@@ -203,7 +208,7 @@ export function Showcase() {
       <section
         ref={hero}
         className="hero"
-        aria-label="Solar solutions slideshow"
+        aria-label="Solar and sustainability solutions slideshow"
         onTouchStart={(e) => (touch.current = e.touches[0].clientX)}
         onTouchEnd={(e) => {
           const dx = touch.current - e.changedTouches[0].clientX;
@@ -214,7 +219,7 @@ export function Showcase() {
           if (e.key === "ArrowRight") step(1);
         }}
       >
-        {solutions.map(
+        {slides.map(
           (item, i) =>
             (!i || ready || slide !== 0) && (
               <picture
@@ -228,7 +233,7 @@ export function Showcase() {
                   unoptimized={!i}
                   sizes="100vw"
                   fill
-                  fetchPriority={i ? "low" : "high"}
+                  fetchPriority={i === slide ? "high" : "low"}
                   loading="eager"
                   src={image(item.image)}
                   alt=""
@@ -243,6 +248,7 @@ export function Showcase() {
             aria-live={playing ? "off" : "polite"}
             key={slide}
           >
+            <div className="label">{serviceName(current.type)}</div>
             <h1>
               <span>{current.title[0]}</span>
               <span>
@@ -253,12 +259,31 @@ export function Showcase() {
             <p>{current.intro}</p>
           </div>
           <div className="actions">
-            <button className="pill" onClick={() => open("estimate", slide)}>
-              Estimate my savings <ArrowUpRight />
-            </button>
-            <a className="link" href="#projects">
-              View projects
-            </a>
+            {"steps" in current ? (
+              <>
+                <Link className="pill" href={solutionPath(current)}>
+                  Explore solution <ArrowUpRight />
+                </Link>
+                <Link
+                  className="link"
+                  href={solutionPath(current) + "#contact"}
+                >
+                  Get a quote
+                </Link>
+              </>
+            ) : (
+              <>
+                <button
+                  className="pill"
+                  onClick={() => open("estimate", solutions.indexOf(current))}
+                >
+                  Estimate my savings <ArrowUpRight />
+                </button>
+                <a className="link" href="#projects">
+                  View projects
+                </a>
+              </>
+            )}
           </div>
           <div className="controls">
             <button
@@ -272,7 +297,7 @@ export function Showcase() {
               <ChevronLeft />
             </button>
             {String(slide + 1).padStart(2, "0")} /{" "}
-            {String(solutions.length).padStart(2, "0")}
+            {String(slides.length).padStart(2, "0")}
             <button aria-label="Next slide" onClick={() => step(1)}>
               <ChevronRight />
             </button>
@@ -293,6 +318,7 @@ export function Showcase() {
           </div>
         </div>
       </section>
+      <ServiceCards />
       <section id="projects">
         <div className="wrap">
           <p className="label">Projects</p>

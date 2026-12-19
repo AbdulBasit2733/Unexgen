@@ -3,7 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
 import { companyProfile as company, siteUrl } from "@/lib/contact";
-import { solutions, solutionPath } from "@/lib/solar";
+import { ServiceCards } from "@/components/service-cards";
+import { solarSolutions as solutions, solutionPath } from "@/lib/solar";
 import styles from "./about.module.css";
 
 const title = "About Unexgen Technology Pvt. Ltd.";
@@ -162,10 +163,11 @@ export default function About() {
           </small>
         </div>
       </section>
+      <ServiceCards />
       <section className={styles.contact}>
         <div className="wrap">
           <h2>
-            Tell us about your roof<em>.</em>
+            Tell us about your project<em>.</em>
           </h2>
           <Link className="pill" href="/#contact">
             Request a quote <ArrowUpRight />

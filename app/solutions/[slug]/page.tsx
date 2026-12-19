@@ -1,3 +1,4 @@
+import { serviceName } from "@/lib/services";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -19,7 +20,7 @@ async function selected(params: Props["params"]) {
 }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const s = await selected(params);
-  const title = s.type + " Rooftop Solar Installation";
+  const title = "steps" in s ? s.type : s.type + " Rooftop Solar Installation";
   const url = solutionPath(s);
   const social = {
     title: title + " | Unexgen",
@@ -40,15 +41,18 @@ export default async function Solution({ params }: Props) {
   const index = solutions.indexOf(s);
   const prev = solutions[(index + solutions.length - 1) % solutions.length];
   const next = solutions[(index + 1) % solutions.length];
-  const steps = [
-    ["Review electricity use", s.assessment],
-    ["Map the roof", s.challenge],
-    ["Choose a system", s.system],
-    ["Install and commission", s.handover],
-  ];
+  const steps =
+    "steps" in s
+      ? s.steps
+      : [
+          ["Review electricity use", s.assessment],
+          ["Map the roof", s.challenge],
+          ["Choose a system", s.system],
+          ["Install and commission", s.handover],
+        ];
   return (
     <main id="main">
-      <div className={styles.cover}>
+      <div className={styles.cover} data-service={"steps" in s || undefined}>
         <Image
           src={"/images/" + s.image + ".webp"}
           alt=""
@@ -57,24 +61,27 @@ export default async function Solution({ params }: Props) {
           sizes="100vw"
         />
         <div className={"wrap " + styles.frame}>
-          <div className={styles.intro}>
-            <Link href="/#solutions" className="label">
-              <ArrowLeft size={18} /> All solutions
-            </Link>
-            <h1>
-              {s.type}
-              <br />
-              solar<em>.</em>
-            </h1>
-            <p>{s.description}</p>
-            <a className="pill" href="#contact">
-              Get a quote <ArrowUpRight />
-            </a>
+          <div className={"steps" in s ? styles.feature : styles.solar}>
+            <div className={styles.intro}>
+              <Link href="/#solutions" className="label">
+                <ArrowLeft size={18} /> All solutions
+              </Link>
+              <h1>
+                {"lines" in s ? s.lines[0] : s.type}
+                <br />
+                {"lines" in s ? s.lines[1] : "solar"}
+                <em>.</em>
+              </h1>
+              <p>{s.description}</p>
+              <a className="pill" href="#contact">
+                Get a quote <ArrowUpRight />
+              </a>
+            </div>
           </div>
           <div
             className={styles.controls}
             role="navigation"
-            aria-label="Solar solutions"
+            aria-label="Solutions"
           >
             <Link href={solutionPath(prev)} rel="prev">
               <ArrowLeft />
@@ -99,17 +106,31 @@ export default async function Solution({ params }: Props) {
       <section>
         <div className={"wrap " + styles.plan}>
           <div>
-            <p className="label">Installation plan</p>
+            <p className="label">
+              {"steps" in s ? "Our approach" : "Installation plan"}
+            </p>
             <h2>{s.heading}</h2>
-            <Image
-              data-reveal=""
-              src={"/images/" + s.detailImage + ".webp"}
-              width={800}
-              height={540}
-              sizes="(max-width: 800px) 92vw, 44vw"
-              alt={"Illustrative " + s.slug + " rooftop array"}
-            />
-            <small>Illustrative rooftop design</small>
+            {"steps" in s ? (
+              <aside className={styles.brief} data-reveal="">
+                <h3>For your first conversation</h3>
+                <p>{s.prompt}</p>
+                <a href="#contact" className="link">
+                  Start an enquiry <ArrowUpRight />
+                </a>
+              </aside>
+            ) : (
+              <>
+                <Image
+                  data-reveal=""
+                  src={"/images/" + s.detailImage + ".webp"}
+                  width={800}
+                  height={540}
+                  sizes="(max-width: 800px) 92vw, 44vw"
+                  alt={"Illustrative " + s.slug + " rooftop array"}
+                />
+                <small>Illustrative rooftop design</small>
+              </>
+            )}
           </div>
           <ol>
             {steps.map(([title, body], i) => (
@@ -127,7 +148,7 @@ export default async function Solution({ params }: Props) {
       <section className={styles.questions}>
         <div className="wrap split" data-reveal="">
           <div>
-            <p className="label">{s.type} solar</p>
+            <p className="label">{serviceName(s.type)}</p>
             <h2>
               Common questions<em>.</em>
             </h2>

@@ -69,3 +69,23 @@ test("enquiry validation, SMTP routing and rate limits", async (t) => {
   assert.equal((await submit()).status, 429);
   assert.equal(sendMail.mock.callCount(), 5);
 });
+
+test("sustainability enquiries use the selected service without solar wording", async () => {
+  const { enquiry } = await import("../lib/enquiry.ts");
+  const { enquiryMessage } = await import("../lib/enquiry-mail.ts");
+  for (const property of [
+    "Green Cold Storage",
+    "CBG Consulting",
+    "Carbon Accounting",
+  ]) {
+    const message = enquiryMessage(
+      enquiry.parse({ ...data, property, bill: "" }),
+    );
+    assert.equal(
+      message.subject,
+      "New website enquiry | " + property + " | Pune",
+    );
+    assert.ok(message.html.includes(property + " enquiry"));
+    assert.ok(message.text.includes("Solution: " + property));
+  }
+});

@@ -1,0 +1,112 @@
+.section {
+  background: var(--ivory);
+}
+section.section > :global(.wrap) {
+  padding-block: 12px clamp(36px, 4vw, 64px);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.5vw, 24px);
+  margin-top: clamp(18px, 2vw, 32px);
+}
+.cards a {
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow: hidden;
+  position: relative;
+  background: #101419;
+  border-radius: 22px;
+  color: white;
+}
+
+.cards a {
+  justify-content: flex-end;
+  min-height: clamp(350px, 33vw, 510px);
+}
+.cards img {
+  object-fit: cover;
+  object-position: 68% center;
+  z-index: -2;
+}
+.cards a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    transparent 26%,
+    rgba(9, 13, 19, 0.15) 40%,
+    rgba(9, 13, 19, 0.9) 72%,
+    #090d13
+  );
+}
+.copy {
+  padding: clamp(18px, 2vw, 32px);
+}
+.copy h3 {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  font-size: clamp(21px, 1.88vw, 31px);
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  font-weight: 650;
+  text-wrap: balance;
+}
+.copy svg {
+  border: 1px solid #ffffff66;
+  width: clamp(34px, 3vw, 48px);
+  height: auto;
+  flex: none;
+  padding: 7px;
+  border-radius: 50%;
+  transition:
+    background 0.3s,
+    color 0.3s,
+    translate 0.4s var(--ease);
+}
+.copy p {
+  margin-top: 12px;
+  color: #d4d7db;
+  line-height: 1.45;
+  font-size: clamp(15px, 1.15vw, 18px);
+  text-wrap: pretty;
+}
+.cards a:is(:hover, :focus-visible) .copy svg {
+  background: var(--orange);
+  color: var(--ink);
+  border-color: transparent;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cards img {
+    transition: scale 0.75s var(--ease);
+  }
+  .cards a:is(:hover, :focus-visible) img {
+    scale: 1.06;
+  }
+  .cards a:is(:hover, :focus-visible) .copy svg {
+    translate: 2px -2px;
+  }
+  .cards a:active {
+    scale: 0.985;
+  }
+}
+@media (max-width: 760px) {
+  .cards {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .cards a {
+    min-height: clamp(310px, 78vw, 380px);
+  }
+  .copy h3 {
+    font-size: clamp(20px, 5.5vw, 26px);
+  }
+  .copy p {
+    margin-top: 6px;
+  }
+}
