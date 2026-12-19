@@ -23,10 +23,10 @@
     "lucide-react": "^1.16.0",
     "motion": "^15.0.0",
     "next": "16.2.6",
-    "nodemailer": "^10.6.8",
+    "nodemailer": "10.6.7",
     "react": "^19",
     "react-dom": "^19",
-    "react-hook-form": "^7.94.0",
+    "react-hook-form": "7.93.0",
     "sharp": "^0.35.6",
     "tailwind-merge": "^3.3.1",
     "three": "^0.187.0",
@@ -42,11 +42,17 @@
     "@types/three": "^0.187.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.2.6",
-    "lighthouse": "^13.9.1",
+    "lighthouse": "13.8.0",
     "playwright-core": "^1.66.1",
     "postcss": "^8.5",
     "prettier": "3.10.2",
     "tailwindcss": "^4.2.0",
     "typescript": "5.7.3"
+  },
+  "pnpm": {
+    "overrides": {
+      "intl-messageformat": "12.2.1",
+      "ws": "8.23.2"
+    }
   }
 }
