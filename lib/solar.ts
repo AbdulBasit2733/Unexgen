@@ -1,4 +1,5 @@
-export const solutions = [
+import { services } from "./services.ts";
+export const solarSolutions = [
   {
     type: "Residential",
     slug: "residential",
@@ -11,7 +12,7 @@ export const solutions = [
     prompt: "Tell us about your terrace and your monthly electricity bill.",
     image: "villa",
     title: ["Your rooftop.", "Your power"],
-    intro: "Solar design and installation for homes and businesses.",
+    intro: "Generate electricity for your home with rooftop solar.",
     description:
       "Use daylight to run appliances and reduce the electricity you buy from the grid.",
     system:
@@ -41,8 +42,8 @@ export const solutions = [
     prompt:
       "Share your building type, operating hours and typical electricity bill.",
     image: "office",
-    title: ["Lower costs.", "Smarter business"],
-    intro: "Put your roof to work during business hours.",
+    title: ["Power your", "business"],
+    intro: "Use daylight to run your office, shop or hotel.",
     description:
       "Match solar generation to daytime cooling, lighting and equipment demand.",
     system:
@@ -73,7 +74,7 @@ export const solutions = [
       "Tell us about your roof, production shifts and daytime electricity use.",
     image: "factory",
     title: ["Power your", "production"],
-    intro: "Rooftop solar for factories and warehouses.",
+    intro: "Match rooftop solar to your factory’s daytime demand.",
     description:
       "Supply part of your production load locally while keeping floor space available.",
     system:
@@ -92,6 +93,7 @@ export const solutions = [
     ],
   },
 ] as const;
+export const solutions = [...solarSolutions, ...services] as const;
 export function solutionPath(solution: (typeof solutions)[number]) {
   return "/solutions/" + solution.slug;
 }

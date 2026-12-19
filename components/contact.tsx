@@ -1,3 +1,4 @@
+import { serviceName } from "@/lib/services";
 import Image from "next/image";
 import {
   ArrowUpRight,
@@ -18,14 +19,18 @@ export function Contact({
   solution?: (typeof solutions)[number];
 }) {
   const chat = whatsapp(
-    solution ? "I’m interested in " + solution.slug + " solar." : "",
+    solution ? "I’m interested in " + serviceName(solution.type) + "." : "",
   );
   return (
     <section id="contact" aria-labelledby="contact-heading">
       <div className={"wrap " + styles.grid}>
         <div className={styles.panel} data-reveal="">
           <Image
-            src="/images/plant.webp"
+            src={
+              solution && "steps" in solution
+                ? "/images/" + solution.image + ".webp"
+                : "/images/plant.webp"
+            }
             alt=""
             fill
             sizes="(max-width: 900px) 92vw, 40vw"
@@ -33,13 +38,21 @@ export function Contact({
           <div>
             <p className="label">Contact us</p>
             <h2 id="contact-heading">
-              Ready to go
-              <br />
-              solar<em>?</em>
+              {solution && !("steps" in solution) ? (
+                <>
+                  Ready to go
+                  <br />
+                  solar<em>?</em>
+                </>
+              ) : (
+                <>
+                  Tell us about your project<em>.</em>
+                </>
+              )}
             </h2>
             <p className={styles.intro}>
               {solution?.prompt ??
-                "Tell us about your roof, or talk to our team directly."}
+                "Choose a solution or talk to our team directly."}
             </p>
           </div>
           <address>

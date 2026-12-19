@@ -1,3 +1,4 @@
+import { serviceNames } from "./services.ts";
 import { z } from "zod";
 
 export const fieldLimits = {
@@ -44,9 +45,12 @@ export const enquiry = z.strictObject({
       /^(?=.*\p{L})[\p{L}\p{M}\p{N}\p{Zs}.,'’()\u200c\u200d-]+$/u,
       "Enter a city name with letters",
     ),
-  property: z.enum(["Residential", "Commercial", "Industrial"], {
-    error: "Choose a property type",
-  }),
+  property: z.enum(
+    ["Residential", "Commercial", "Industrial", ...serviceNames],
+    {
+      error: "Choose a solution",
+    },
+  ),
   bill: z
     .string()
     .trim()
@@ -58,7 +62,7 @@ export const enquiry = z.strictObject({
   message: z
     .string()
     .trim()
-    .min(3, "Tell us about your roof")
+    .min(3, "Tell us about your project")
     .max(fieldLimits.message, "Use up to 1,500 characters")
     .regex(/\p{L}/u, "Add a short description of your enquiry")
     .refine(

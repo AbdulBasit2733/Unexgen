@@ -1,4 +1,5 @@
-﻿import nodemailer from "nodemailer";
+﻿import { serviceName } from "./services.ts";
+import nodemailer from "nodemailer";
 import type { Enquiry } from "./enquiry";
 
 function escapeHtml(value: string) {
@@ -10,13 +11,14 @@ function escapeHtml(value: string) {
 
 export function enquiryMessage(data: Enquiry) {
   const phone = "+91" + data.phone.replace(/\D/g, "").slice(-10);
-  const subject = `New website enquiry | ${data.property} solar | ${data.city}`;
+  const service = serviceName(data.property);
+  const subject = `New website enquiry | ${service} | ${data.city}`;
   const rows = [
     ["Name", data.name],
     ["Phone", phone],
     ["Email", data.email],
     ["City", data.city],
-    ["Property", data.property],
+    ["Solution", service],
     ["Monthly electricity bill", data.bill && "₹" + data.bill],
     ["Message", data.message],
   ].filter(([, value]) => value);
@@ -30,7 +32,7 @@ export function enquiryMessage(data: Enquiry) {
     ].join("\n"),
     html: `<div style="font:16px/1.5 Arial,sans-serif;color:#17191c;background:#fff8f2;padding:24px;max-width:580px">
       <div style="background:#15191e;color:white;padding:18px;border-top:4px solid #ff7300"><strong>Unexgen</strong> &middot; Website enquiry</div>
-      <h2>${data.property} solar enquiry</h2>
+      <h2>${service} enquiry</h2>
       <table style="width:100%;text-align:left;border-collapse:collapse">
         ${rows.map(([label, value]) => `<tr><th style="padding:8px;vertical-align:top">${label}</th><td style="padding:8px;overflow-wrap:anywhere">${escapeHtml(value).replace(/\r\n?|\n/g, "<br>")}</td></tr>`).join("")}
       </table>
