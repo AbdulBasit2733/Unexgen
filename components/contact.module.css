@@ -1,0 +1,120 @@
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 42fr) minmax(0, 54fr);
+  gap: clamp(32px, 5vw, 88px);
+  align-items: center;
+}
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(48px, 6vw, 96px);
+  align-self: stretch;
+  padding: clamp(28px, 3vw, 52px);
+  background: var(--night);
+  color: white;
+  border-radius: 24px;
+}
+.panel img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 65% center;
+}
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(100deg, #090c12bb, transparent 95%),
+    linear-gradient(#100b0655, #0d0f1466 32%, #0d0f14ed 62%, var(--night));
+}
+.panel h2 {
+  font-size: clamp(42px, 4.5vw, 72px);
+  text-wrap: initial;
+}
+.intro {
+  font-size: clamp(17px, 1.35vw, 21px);
+  max-width: 31ch;
+  line-height: 1.45;
+  margin-top: 18px;
+  text-wrap: pretty;
+}
+.panel address {
+  color: white;
+  font-size: clamp(15px, 1.14vw, 18px);
+  letter-spacing: -0.015em;
+}
+.panel address :is(a, p) {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  padding: 12px 0;
+  border-top: 1px solid #ffffff38;
+  line-height: 1.45;
+}
+.panel address p {
+  font-size: 14px;
+  color: #e2e0dd;
+  padding-bottom: 0;
+}
+.panel address svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.7;
+  transition:
+    transform 0.2s var(--ease),
+    color 0.2s;
+}
+.panel address svg:first-child {
+  color: #ff8b42;
+}
+@media (hover: hover) and (pointer: fine) {
+  .panel address a:hover svg:last-child {
+    transform: translate(3px, -3px);
+    color: var(--orange);
+  }
+  .panel address a:hover svg:first-child {
+    transform: scale(1.12);
+  }
+}
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .panel {
+    gap: 36px;
+  }
+  .panel img {
+    object-position: center 45%;
+  }
+}
+@media (max-width: 540px) {
+  .panel {
+    padding: 24px 20px;
+    border-radius: 20px;
+  }
+  .panel address :is(a, p) {
+    gap: 10px;
+    grid-template-columns: 18px minmax(0, 1fr) auto;
+  }
+  .panel address {
+    font-size: 14px;
+  }
+  .panel address p {
+    font-size: 13px;
+  }
+}
+@media (max-width: 420px) {
+  .panel address svg:last-child:not(:first-child) {
+    display: none;
+  }
+  .panel address :is(a, p) {
+    grid-template-columns: 18px minmax(0, 1fr);
+  }
+}

@@ -6,11 +6,11 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Unexgen Technology Pvt. Ltd.",
     short_name: "Unexgen",
-    description: "Green Cold Storage & Solar EPC Solutions",
+    description: "Rooftop solar and solar EPC services",
     start_url: "/",
     display: "standalone",
-    background_color: "#FAFAF7",
-    theme_color: "#102A43",
+    background_color: "#FFFAF6",
+    theme_color: "#0D0F14",
     icons: [
       {
         src: "/favicon-32x32.png",

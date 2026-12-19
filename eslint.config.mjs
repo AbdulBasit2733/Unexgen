@@ -1,5 +1,5 @@
 import nextCoreVitals from "eslint-config-next/core-web-vitals";
 
-const config = [...nextCoreVitals];
+const config = [{ ignores: [".agents/**"] }, ...nextCoreVitals];
 
 export default config;

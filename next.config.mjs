@@ -1,9 +1,13 @@
-/** @type {import('next').NextConfig} */
-const nextConfig = {
-  output: "export",
-  images: {
-    unoptimized: true,
+const config = {
+  async redirects() {
+    return [
+      {
+        source: "/services/solar-epc",
+        destination: "/#solutions",
+        permanent: true,
+      },
+    ];
   },
 };
 
-export default nextConfig;
+export default config;
