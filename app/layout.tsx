@@ -11,6 +11,7 @@ import {
 } from "@/lib/contact";
 import { solutions, solutionPath } from "@/lib/solar";
 import { Header, Brand } from "@/components/header";
+import { PageMotion } from "@/components/page-motion";
 import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
 const title = "Unexgen | Rooftop Solar Installation & Solar EPC Services";
@@ -94,6 +95,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
           Skip to content
         </a>
         <Header />
+        <PageMotion />
         {children}
         <footer>
           <svg aria-hidden="true" viewBox="0 0 400 200">

@@ -3,13 +3,48 @@ import { salesEmail } from "@/lib/contact";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 let limiter: Ratelimit | undefined;
+const maxBytes = 16000;
 export async function POST(req: Request) {
   const fail = (status: number) => Response.json({ ok: false }, { status });
-  if (!req.headers.get("content-type")?.startsWith("application/json"))
+  if (
+    req.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !==
+    "application/json"
+  )
     return fail(415);
-  if (Number(req.headers.get("content-length")) > 16000) return fail(413);
-  const result = enquiry.safeParse(await req.json().catch(() => null));
-  if (!result.success) return fail(400);
+  if (Number(req.headers.get("content-length")) > maxBytes) return fail(413);
+  if (!req.body) return fail(400);
+  let payload: unknown;
+  try {
+    // A streamed request may not include Content-Length.
+    const reader = req.body.getReader();
+    const bytes = new Uint8Array(maxBytes);
+    let size = 0;
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if (size + value.length > maxBytes) {
+        await reader.cancel();
+        return fail(413);
+      }
+      bytes.set(value, size);
+      size += value.length;
+    }
+    payload = JSON.parse(
+      new TextDecoder("utf-8", { fatal: true }).decode(bytes.subarray(0, size)),
+    );
+  } catch {
+    return fail(400);
+  }
+  const result = enquiry.safeParse(payload);
+  if (!result.success) {
+    const errors: Record<string, string> = {};
+    for (const issue of result.error.issues) {
+      const key = issue.path[0];
+      if (typeof key === "string" && key !== "website")
+        errors[key] ??= issue.message;
+    }
+    return Response.json({ ok: false, errors }, { status: 400 });
+  }
   const {
     RESEND_API_KEY,
     ENQUIRY_FROM,

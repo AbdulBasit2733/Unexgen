@@ -102,9 +102,24 @@ export const metrics: { label: string; value: number | null; unit: string }[] =
     { label: "Cities served", value: null, unit: "" },
   ];
 export const departments = [
-  "Design & engineering",
-  "Project delivery",
-  "Operations",
+  {
+    name: "Design & engineering",
+    role: "Solar Design Engineer",
+    image: "team0",
+    work: "Reviews electricity use, maps shade and plans where panels and inverters can fit on your roof.",
+  },
+  {
+    name: "Project delivery",
+    role: "Project Manager",
+    image: "team1",
+    work: "Coordinates equipment deliveries, site access and installation schedules with your home or facility team.",
+  },
+  {
+    name: "Operations",
+    role: "Operations Engineer",
+    image: "team2",
+    work: "Checks system performance at handover and shows you how to track generation and spot changes in output.",
+  },
 ];
 export const clients = [
   ["acg.png", "ACG"],

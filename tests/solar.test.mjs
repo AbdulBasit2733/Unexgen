@@ -30,7 +30,35 @@ test("Indian phone, optional email, bot trap and bill checks", () => {
     property: "Commercial",
   };
   assert.ok(enquiry.safeParse(data).success);
+  assert.ok(
+    enquiry.safeParse({
+      ...data,
+      name: "सई देशमुख",
+      city: "छत्रपती संभाजीनगर",
+      message: "माझ्या घरासाठी सौर ऊर्जा हवी आहे.",
+    }).success,
+  );
+  assert.ok(
+    enquiry.safeParse({
+      ...data,
+      name: "O’Neil",
+      city: "Navi Mumbai",
+      bill: " 3450.50 ",
+      message: "Please review my rooftop estimate.\n25 m² available.",
+    }).success,
+  );
   for (const patch of [
+    { name: "12345" },
+    { name: "  " },
+    { city: "12345" },
+    { city: "Pune\nCity" },
+    { property: "Other" },
+    { bill: "1.123" },
+    { bill: "0" },
+    { message: "..." },
+    { message: "a".repeat(1501) },
+    { message: "hi\u0000there" },
+    { unexpected: true },
     { phone: "12345" },
     { website: "spam" },
     { bill: "-1" },

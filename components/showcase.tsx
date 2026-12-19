@@ -146,7 +146,7 @@ export function Showcase() {
         ease: "power3.out",
       });
       for (const el of document.querySelectorAll(
-        "main section:not(.hero) .label,.projects button,.departments figure,#about figure,#contact form",
+        "main section:not(.hero) .label,.projects button,#about figure",
       )) {
         gsap.from(el, {
           y: 24,

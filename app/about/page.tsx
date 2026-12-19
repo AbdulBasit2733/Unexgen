@@ -75,7 +75,7 @@ export default function About() {
         </div>
       </div>
       <section id="company">
-        <div className={"wrap " + styles.story}>
+        <div className={"wrap " + styles.story} data-reveal="">
           <div>
             <p className="label">Who we are</p>
             <h2>
@@ -114,6 +114,7 @@ export default function About() {
               From survey to switch-on<em>.</em>
             </h2>
             <Image
+              data-reveal=""
               src="/images/engineers.webp"
               alt="Illustration of engineers checking the layout of a rooftop installation"
               width={900}
@@ -123,7 +124,7 @@ export default function About() {
           </div>
           <ol>
             {stages.map(([name, copy], i) => (
-              <li key={name}>
+              <li key={name} data-reveal="">
                 <span aria-hidden="true">0{i + 1}</span>
                 <div>
                   <h3>{name}</h3>
@@ -142,7 +143,7 @@ export default function About() {
           </h2>
           <div className={styles.roofs}>
             {solutions.map((s) => (
-              <Link key={s.slug} href={solutionPath(s)}>
+              <Link key={s.slug} href={solutionPath(s)} data-reveal="">
                 <Image
                   fill
                   sizes="(max-width: 740px) 92vw, 30vw"

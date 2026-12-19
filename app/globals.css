@@ -371,21 +371,15 @@ h2 {
   height: 3px;
   background: var(--orange);
 }
-#solutions,
-#clients {
+#solutions {
   background: var(--ivory);
 }
-#solutions .wrap,
-#clients .wrap {
+#solutions .wrap {
   padding-block: clamp(32px, 3.5vw, 56px);
 }
-.logos,
 .departments {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-}
-.logos div + div {
-  border-left: 1px solid var(--line);
 }
 #solutions .label {
   margin-bottom: clamp(16px, 2vw, 32px);
@@ -472,13 +466,13 @@ h2 {
   color: white;
   background: var(--night);
 }
-.projects img,
-.departments img {
+.projects img {
   transition: scale 0.55s var(--ease);
 }
-.projects button:hover img,
-.departments figure:hover img {
-  scale: 1.045;
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .projects button:hover img {
+    scale: 1.045;
+  }
 }
 .projects span {
   position: absolute;
@@ -527,7 +521,6 @@ address {
   text-wrap: pretty;
 }
 .split img,
-.departments img,
 .dialog img {
   border-radius: 24px;
   width: 100%;
@@ -537,34 +530,6 @@ address {
 .departments {
   gap: 24px;
   margin-bottom: 16px;
-}
-.departments figure {
-  overflow: hidden;
-  border-radius: 24px;
-}
-.departments img {
-  aspect-ratio: 1.14;
-}
-figcaption {
-  font-weight: 700;
-  text-align: center;
-  font-size: clamp(18px, 1.65vw, 26px);
-  padding: 16px 0;
-}
-.logos {
-  grid-template-columns: repeat(4, 1fr);
-}
-.logos img {
-  margin: auto;
-  object-fit: contain;
-  width: 70%;
-  height: 80px;
-  filter: grayscale(1);
-  mix-blend-mode: multiply;
-  transition: filter 0.3s;
-}
-.logos img:hover {
-  filter: none;
 }
 .stats,
 footer {
@@ -930,23 +895,8 @@ footer > svg {
     font-size: 32px;
     font-weight: 600;
   }
-  .mobile a {
-    animation: appear 0.35s var(--ease) both;
-  }
-  .mobile a:nth-of-type(2) {
-    animation-delay: 60ms;
-  }
-  .mobile a:nth-of-type(3) {
-    animation-delay: 120ms;
-  }
-  .mobile a:nth-of-type(4) {
-    animation-delay: 180ms;
-  }
-  .mobile a:nth-of-type(5) {
-    animation-delay: 240ms;
-  }
-  .mobile a:nth-of-type(6) {
-    animation-delay: 300ms;
+  .mobile {
+    animation: appear 0.25s var(--ease);
   }
   .foot {
     grid-template-columns: 1fr 1fr;
@@ -1087,13 +1037,6 @@ footer > svg {
   .split h2 + p {
     margin-block: 16px;
   }
-  .logos {
-    grid-template-columns: 1fr 1fr;
-    row-gap: 16px;
-  }
-  .logos div:nth-child(3) {
-    border: none;
-  }
   .dialog {
     width: 100%;
     max-height: 94dvh;
@@ -1145,6 +1088,56 @@ footer > svg {
     padding-inline: 12px;
   }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .legal,
+  .reveal-in {
+    animation: section-in 0.55s var(--ease) backwards;
+  }
+  .legal {
+    animation-duration: 0.3s;
+  }
+  .reveal-in:focus-within {
+    animation: none;
+  }
+  @media (min-width: 761px) {
+    .reveal-in:nth-child(2) {
+      animation-delay: 60ms;
+    }
+    .reveal-in:nth-child(3) {
+      animation-delay: 100ms;
+    }
+    .reveal-in:nth-child(4) {
+      animation-delay: 130ms;
+    }
+  }
+  @keyframes section-in {
+    from {
+      opacity: 0.25;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  @supports (interpolate-size: allow-keywords) and
+    selector(details::details-content) {
+    main details::details-content {
+      interpolate-size: allow-keywords;
+      height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition:
+        height 0.25s var(--ease),
+        opacity 0.2s,
+        content-visibility 0.25s allow-discrete;
+    }
+    main details[open]::details-content {
+      height: auto;
+      opacity: 1;
+    }
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .pill:not(:disabled):hover,
   .controls button:hover svg,
@@ -1168,7 +1161,4 @@ footer > svg {
 header:not(.solid) .brand {
   background: #0d0f1401;
   text-shadow: 0 1px 6px #0008;
-}
-.departments img {
-  object-position: 50% 20%;
 }

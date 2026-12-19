@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import styles from "./about-preview.module.css";
-import { clients, departments } from "@/lib/solar";
+import { Clients } from "@/components/clients";
+import { Team } from "@/components/team";
 import { companyProfile as co } from "@/lib/contact";
 import { Showcase, Numbers } from "@/components/showcase";
 import { Contact } from "@/components/contact";
@@ -55,43 +56,8 @@ export default function Home() {
         </div>
       </section>
       <Numbers />
-      <section id="team">
-        <div className="wrap">
-          <h2 className="label">Our team</h2>
-          <div className="departments">
-            {departments.map((d, i) => (
-              <figure key={d}>
-                <Image
-                  src={"/images/team" + i + ".webp"}
-                  alt=""
-                  sizes="(max-width:740px) 92vw, 30vw"
-                  width={640}
-                  height={560}
-                />
-                <figcaption>{d}</figcaption>
-              </figure>
-            ))}
-          </div>
-          <small>Illustrative portraits of our departments</small>
-        </div>
-      </section>
-      <section id="clients">
-        <div className="wrap">
-          <h2 className="label">Our clients</h2>
-          <div className="logos">
-            {clients.map(([file, name]) => (
-              <div key={name}>
-                <Image
-                  src={"/images/clients/" + file}
-                  alt={name}
-                  width={172}
-                  height={80}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <Team />
+      <Clients />
       <Contact />
     </main>
   );

@@ -23,7 +23,7 @@ export function Contact({
   return (
     <section id="contact" aria-labelledby="contact-heading">
       <div className={"wrap " + styles.grid}>
-        <div className={styles.panel}>
+        <div className={styles.panel} data-reveal="">
           <Image
             src="/images/plant.webp"
             alt=""

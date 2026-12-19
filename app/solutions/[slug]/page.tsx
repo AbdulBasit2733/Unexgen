@@ -102,6 +102,7 @@ export default async function Solution({ params }: Props) {
             <p className="label">Installation plan</p>
             <h2>{s.heading}</h2>
             <Image
+              data-reveal=""
               src={"/images/" + s.detailImage + ".webp"}
               width={800}
               height={540}
@@ -112,7 +113,7 @@ export default async function Solution({ params }: Props) {
           </div>
           <ol>
             {steps.map(([title, body], i) => (
-              <li key={title}>
+              <li key={title} data-reveal="">
                 <span>0{i + 1}</span>
                 <div>
                   <h3>{title}</h3>
@@ -124,7 +125,7 @@ export default async function Solution({ params }: Props) {
         </div>
       </section>
       <section className={styles.questions}>
-        <div className="wrap split">
+        <div className="wrap split" data-reveal="">
           <div>
             <p className="label">{s.type} solar</p>
             <h2>
@@ -145,7 +146,7 @@ export default async function Solution({ params }: Props) {
         </div>
       </section>
       <Contact key={s.slug} solution={s} />
-      <div className={styles.more}>
+      <div className={styles.more} data-reveal="">
         {[prev, next].map((item, i) => (
           <Link
             key={item.slug}

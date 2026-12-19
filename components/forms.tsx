@@ -10,7 +10,7 @@ import {
   LoaderCircle,
 } from "lucide-react";
 import { solutions, estimate, assumptions } from "@/lib/solar";
-import { enquiry, type Enquiry } from "@/lib/enquiry";
+import { enquiry, fieldLimits, type Enquiry } from "@/lib/enquiry";
 import { whatsapp, trackGaEvent } from "@/lib/contact";
 export type Draft = Partial<Enquiry>;
 const options = solutions.map((s) => <option key={s.type}>{s.type}</option>);
@@ -42,15 +42,17 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
     register,
     handleSubmit,
     setValue,
+    setError,
     reset,
     formState: { errors, isSubmitting },
   } = useForm<Enquiry>({
     resolver: zodResolver(enquiry),
+    mode: "onTouched",
     defaultValues: { website: "", property },
   });
-  const [status, set] = useState<"idle" | "success" | "limited" | "failed">(
-    "idle",
-  );
+  const [status, set] = useState<
+    "idle" | "success" | "limited" | "failed" | "invalid"
+  >("idle");
   useEffect(() => {
     function fill(event: Event) {
       const draft = (event as CustomEvent<Draft>).detail;
@@ -74,6 +76,20 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
         body: JSON.stringify(data),
       });
       if (r.status === 429) return set("limited");
+      if (r.status === 400) {
+        const { errors: issues } = await r.json();
+        let focus = true;
+        for (const key of Object.keys(fields) as (keyof typeof fields)[]) {
+          if (typeof issues?.[key] !== "string") continue;
+          setError(
+            key,
+            { type: "server", message: issues[key] },
+            { shouldFocus: focus },
+          );
+          focus = false;
+        }
+        return set("invalid");
+      }
       if (!r.ok || !(await r.json()).ok) throw Error();
       reset();
       set("success");
@@ -117,7 +133,7 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
             ) : k === "message" ? (
               <textarea
                 rows={4}
-                maxLength={1500}
+                maxLength={fieldLimits.message}
                 placeholder="Tell us about your roof, electricity use or questions."
                 {...props}
               />
@@ -125,19 +141,16 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
               <input
                 type={k === "phone" ? "tel" : k === "email" ? "email" : "text"}
                 inputMode={k === "bill" ? "decimal" : undefined}
+                maxLength={fieldLimits[k]}
                 placeholder={hints[k]}
                 autoComplete={autocomplete[k]}
                 {...props}
               />
             )}
             {errors[k] && (
-              <span className="error" id={k + "Error"}>
+              <span className="error" role="alert" id={k + "Error"}>
                 <CircleAlert aria-hidden="true" size={15} />
-                {k === "property"
-                  ? "Choose a property type"
-                  : k === "email"
-                    ? "Enter a valid email address"
-                    : errors[k]?.message}
+                {errors[k]?.message}
               </span>
             )}
           </label>
@@ -166,6 +179,7 @@ export function Quote({ property }: { property?: Enquiry["property"] }) {
         )}
       </button>
       <div className="wide feedback" role="status">
+        {status === "invalid" && "Please check your details and try again."}
         {status === "success" &&
           "Thank you. Our team has received your request."}
         {status === "limited" &&
