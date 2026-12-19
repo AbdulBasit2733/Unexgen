@@ -1,263 +1,184 @@
-import { Analytics } from "@vercel/analytics/next";
-import type { Metadata, Viewport } from "next";
+import Link from "next/link";
+import type { Metadata } from "next";
 import Script from "next/script";
-import { SiteHeader } from "@/components/site-header";
-import { MobileTabNav } from "@/components/mobile-tab-nav";
-import { SiteFooter } from "@/components/site-footer";
-import { FloatingActions } from "@/components/floating-actions";
-import { companyProfile, gaMeasurementId, siteUrl } from "@/lib/contact";
+import { Analytics } from "@vercel/analytics/next";
+import {
+  companyProfile as co,
+  gaMeasurementId,
+  siteUrl,
+  socialLinks,
+  whatsapp,
+} from "@/lib/contact";
+import { solutions, solutionPath } from "@/lib/solar";
+import { Header, Brand } from "@/components/header";
+import { PageMotion } from "@/components/page-motion";
+import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
-import { Poppins } from "next/font/google";
-import { cn } from "@/lib/utils";
-
-const poppins = Poppins({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-poppins",
-  weight: ["400", "500", "600", "700"],
-});
-
+const title = "Unexgen | Rooftop Solar Installation & Solar EPC Services";
+const description =
+  "Explore residential, commercial and industrial rooftop solar in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra. Estimate savings and request a site consultation.";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default:
-      "Solar Consultation & Solar Installation in Chhatrapati Sambhajinagar (Aurangabad) | Unexgen Technology",
-    template: "%s | Unexgen Technology",
-  },
-  description:
-    "Industrial and commercial solar consultation, rooftop solar EPC installation, HVAC cooling, and green cold storage in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra.",
-  keywords: [
-    "Solar Consultation in Aurangabad",
-    "Solar Consultation in Chhatrapati Sambhajinagar",
-    "Solar Installation in Aurangabad Maharashtra",
-    "Solar Installation in Chhatrapati Sambhajinagar",
-    "Solar EPC Company Aurangabad",
-    "Solar EPC Company Chhatrapati Sambhajinagar",
-    "Rooftop Solar Installation Chikalthana MIDC",
-    "Industrial Solar Waluj MIDC",
-    "Solar Panel Installation Shendra MIDC",
-    "Cold Storage Company India",
-    "Solar Cold Storage Solutions",
-    "Green Cold Storage",
-    "Thermal Energy Storage",
-    "HVAC Engineering Company",
-    "Industrial Refrigeration Solutions",
-    "Renewable Energy Engineering Maharashtra",
-  ],
-  generator: "Next.js",
-  authors: [{ name: companyProfile.legalName }],
-  creator: companyProfile.shortName,
-  publisher: companyProfile.shortName,
-  alternates: {
-    canonical: "/",
-  },
+  title: { default: title, template: "%s | Unexgen" },
+  description,
+  alternates: { canonical: "/" },
+  authors: [{ name: co.legalName }],
   openGraph: {
-    title:
-      "Solar Consultation & Solar Installation in Chhatrapati Sambhajinagar (Aurangabad) | Unexgen Technology",
-    description:
-      "Industrial and commercial solar consultation, rooftop solar EPC installation, HVAC cooling, and green cold storage in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra.",
+    title,
+    description,
     url: siteUrl,
-    siteName: companyProfile.shortName,
-    images: [
-      {
-        url: "/images/greencoldstorage2.png",
-        width: 1200,
-        height: 630,
-        alt: "Unexgen Technology - Solar EPC, HVAC and Green Cold Storage in Chhatrapati Sambhajinagar",
-      },
-    ],
+    siteName: co.shortName,
     locale: "en_IN",
     type: "website",
+    images: ["/images/villa.webp"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description,
+    images: ["/images/villa.webp"],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
+    googleBot: { "max-image-preview": "large" },
+  },
+};
+export const viewport = { themeColor: "#0d0f14" };
+const org = siteUrl + "/#organization";
+const graph = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["Organization", "LocalBusiness"],
+      "@id": org,
+      name: co.legalName,
+      url: siteUrl,
+      logo: siteUrl + "/android-chrome-192x192.png",
+      image: siteUrl + "/images/villa.webp",
+      telephone: co.phoneSchema,
+      email: co.email,
+      sameAs: socialLinks.map((l) => l.href),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: co.address.streetAddress,
+        addressLocality: co.address.city,
+        addressRegion: co.address.region,
+        postalCode: co.address.postalCode,
+        addressCountry: "IN",
+      },
     },
-  },
-  twitter: {
-    card: "summary_large_image",
-    title:
-      "Solar Consultation & Solar Installation in Chhatrapati Sambhajinagar (Aurangabad) | Unexgen Technology",
-    description:
-      "Industrial and commercial solar consultation, rooftop solar EPC installation, HVAC cooling, and green cold storage in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra.",
-    images: ["/images/greencoldstorage2.png"],
-  },
+    {
+      "@type": "WebSite",
+      name: co.shortName,
+      url: siteUrl,
+      publisher: { "@id": org },
+    },
+    ...solutions.map((s) => ({
+      "@type": "Service",
+      name: s.type + " rooftop solar",
+      provider: { "@id": org },
+      areaServed: "India",
+      url: siteUrl + solutionPath(s),
+    })),
+  ],
 };
-
-export const viewport: Viewport = {
-  themeColor: "#102A43",
-  width: "device-width",
-  initialScale: 1,
-};
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const postalAddress = {
-    "@type": "PostalAddress",
-    streetAddress: companyProfile.address.streetAddress,
-    addressLocality: companyProfile.address.city,
-    addressRegion: companyProfile.address.region,
-    postalCode: companyProfile.address.postalCode,
-    addressCountry: companyProfile.address.countryCode,
-  };
-
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": `${siteUrl}/#organization`,
-        name: companyProfile.legalName,
-        alternateName: companyProfile.shortName,
-        url: siteUrl,
-        logo: `${siteUrl}/android-chrome-192x192.png`,
-        image: `${siteUrl}/images/greencoldstorage2.png`,
-        description:
-          "Solar consultation, rooftop solar EPC installation, HVAC engineering, thermal energy storage, and green cold storage in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra.",
-        address: postalAddress,
-        contactPoint: {
-          "@type": "ContactPoint",
-          telephone: companyProfile.phoneSchema,
-          contactType: "customer service",
-          email: companyProfile.email,
-          areaServed: "IN",
-          availableLanguage: ["English", "Hindi", "Marathi"],
-        },
-      },
-      {
-        "@type": ["LocalBusiness", "ProfessionalService"],
-        "@id": `${siteUrl}/#localbusiness`,
-        name: companyProfile.legalName,
-        url: siteUrl,
-        image: `${siteUrl}/images/4.png`,
-        logo: `${siteUrl}/android-chrome-192x192.png`,
-        telephone: companyProfile.phoneSchema,
-        email: companyProfile.email,
-        description:
-          "Engineering consultancy and EPC partner for solar consultation, rooftop solar installation, industrial HVAC, green cold storage, and thermal energy storage in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra.",
-        parentOrganization: {
-          "@id": `${siteUrl}/#organization`,
-        },
-        address: postalAddress,
-        areaServed: companyProfile.serviceAreas.map((area) => ({
-          "@type": "Place",
-          name: `${area}, Maharashtra, India`,
-        })),
-        openingHoursSpecification: [
-          {
-            "@type": "OpeningHoursSpecification",
-            dayOfWeek: [
-              "Monday",
-              "Tuesday",
-              "Wednesday",
-              "Thursday",
-              "Friday",
-              "Saturday",
-            ],
-            opens: "09:00",
-            closes: "17:00",
-          },
-        ],
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: "Solar & Industrial Engineering Services",
-          itemListElement: [
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Solar Consultation & Feasibility Assessment",
-                url: `${siteUrl}/services/solar-epc`,
-              },
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Rooftop & Ground-Mounted Solar EPC Installation",
-                url: `${siteUrl}/services/solar-epc`,
-              },
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "HVAC & Industrial Cooling Solutions",
-                url: `${siteUrl}/services/hvac-solutions`,
-              },
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Solar-Integrated Green Cold Storage",
-                url: `${siteUrl}/services/green-cold-storage`,
-              },
-            },
-            {
-              "@type": "Offer",
-              itemOffered: {
-                "@type": "Service",
-                name: "Thermal Energy Storage Systems",
-                url: `${siteUrl}/services/thermal-energy-storage`,
-              },
-            },
-          ],
-        },
-      },
-      {
-        "@type": "WebSite",
-        "@id": `${siteUrl}/#website`,
-        url: siteUrl,
-        name: companyProfile.legalName,
-        description:
-          "Solar Consultation, Solar EPC Installation, HVAC & Green Cold Storage in Chhatrapati Sambhajinagar (Aurangabad), Maharashtra",
-        publisher: {
-          "@id": `${siteUrl}/#organization`,
-        },
-      },
-    ],
-  };
-
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={cn("light bg-background font-sans", poppins.variable)}
-    >
-      <head>
+    <html lang="en">
+      <body id="top">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(graph) }}
         />
-      </head>
-      <body className="flex min-h-screen flex-col p-0 font-sans antialiased">
-        <Script
-          src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
-          strategy="afterInteractive"
-        />
-        <Script id="google-analytics" strategy="afterInteractive">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${gaMeasurementId}');
-          `}
-        </Script>
-        <SiteHeader />
+        <a className="skip" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <PageMotion />
         {children}
-        <SiteFooter />
-        <FloatingActions />
-        <MobileTabNav />
-        {process.env.NODE_ENV === "production" && <Analytics />}
+        <footer>
+          <svg aria-hidden="true" viewBox="0 0 400 200">
+            {Array.from({ length: 24 }, (_, i) => (
+              <path
+                key={i}
+                d={
+                  "M0 220 Q " +
+                  (60 + i * 7) +
+                  " " +
+                  i * 5 +
+                  " 420 " +
+                  (i * 7 - 60)
+                }
+              />
+            ))}
+          </svg>
+          <div className="wrap">
+            <div className="foot">
+              <div>
+                <Brand />
+                <p>Rooftop solar design and installation in India.</p>
+                {socialLinks.map((l) => (
+                  <a key={l.name} href={l.href}>
+                    {l.name}
+                  </a>
+                ))}
+              </div>
+              <div>
+                {[
+                  "Solutions",
+                  "Projects",
+                  "About",
+                  "Team",
+                  "Clients",
+                  "Contact",
+                ].map((t) => (
+                  <a
+                    key={t}
+                    href={t === "About" ? "/about" : "/#" + t.toLowerCase()}
+                  >
+                    {t}
+                  </a>
+                ))}
+              </div>
+              <div>
+                <strong>Solar EPC</strong>
+                {solutions.map((s) => (
+                  <Link key={s.type} href={solutionPath(s)}>
+                    {s.type} solar
+                  </Link>
+                ))}
+                <Link href="/#contact">Operations & maintenance enquiries</Link>
+              </div>
+              <div>
+                <a href={co.phoneHref}>{co.phoneDisplay}</a>
+                <a href={"mailto:" + co.email}>{co.email}</a>
+                <a href={whatsapp()}>WhatsApp</a>
+                {co.address.shortLine}
+              </div>
+            </div>
+            <div className="bar">
+              <small>
+                © {new Date().getFullYear()} {co.legalName}
+              </small>
+              <Link href="/privacy-policy">Privacy</Link>
+              <Link href="/terms-and-conditions">Terms</Link>
+              <a href="#top">Back to top ↑</a>
+            </div>
+          </div>
+        </footer>
+        {process.env.NODE_ENV === "production" && (
+          <>
+            {process.env.VERCEL && <Analytics />}
+            <Script
+              strategy="lazyOnload"
+              src={
+                "https://www.googletagmanager.com/gtag/js?id=" + gaMeasurementId
+              }
+            />
+            <Script id="ga">{`window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments)} gtag('js',new Date());gtag('config','${gaMeasurementId}');`}</Script>
+          </>
+        )}
       </body>
     </html>
   );
