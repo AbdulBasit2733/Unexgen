@@ -6,7 +6,7 @@ export const whatsappDisplay = "+91 82755 82562";
 export const primaryPhoneHref = "tel:+917972745051";
 export const primaryPhoneDisplay = "+91 79727 45051";
 export const primaryPhoneSchema = "+91-7972745051";
-export const salesEmail = "office.unexgentechnology@gmail.com";
+export const salesEmail = "info@unexgentechnology.in";
 
 export const companyProfile = {
   legalName: "Unexgen Technology Pvt. Ltd.",

@@ -1,5 +1,5 @@
-import { enquiry } from "@/lib/enquiry";
-import { salesEmail } from "@/lib/contact";
+﻿import { enquiry } from "../../../lib/enquiry.ts";
+import { sendEnquiry } from "../../../lib/enquiry-mail.ts";
 import { Redis } from "@upstash/redis";
 import { Ratelimit } from "@upstash/ratelimit";
 let limiter: Ratelimit | undefined;
@@ -45,60 +45,59 @@ export async function POST(req: Request) {
     }
     return Response.json({ ok: false, errors }, { status: 400 });
   }
-  const {
-    RESEND_API_KEY,
-    ENQUIRY_FROM,
-    ENQUIRY_TO,
-    UPSTASH_REDIS_REST_URL,
-    UPSTASH_REDIS_REST_TOKEN,
-  } = process.env;
-  if (
-    !RESEND_API_KEY ||
-    !ENQUIRY_FROM ||
-    !UPSTASH_REDIS_REST_URL ||
-    !UPSTASH_REDIS_REST_TOKEN
-  )
-    return fail(503);
+  const password = process.env.SMTP_PASS;
+  if (!password) return fail(503);
+  const ip =
+    (
+      req.headers.get("x-vercel-forwarded-for") ??
+      req.headers.get("x-forwarded-for")
+    )
+      ?.split(",")[0]
+      .trim() || "local";
   try {
+    if (!(await allowSubmission(ip))) return fail(429);
+  } catch {
+    console.error("Enquiry rate limiter unavailable");
+    return fail(503);
+  }
+  try {
+    await sendEnquiry(result.data, password);
+    return Response.json({ ok: true });
+  } catch (error) {
+    // Avoid logging credentials, SMTP responses or customer details.
+    console.error(
+      "Enquiry delivery failed",
+      error instanceof Error && "code" in error ? error.code : "SMTP",
+    );
+    return fail(502);
+  }
+}
+
+// Single-instance fallback when shared Redis limits are not configured.
+const attempts = new Map<string, number[]>();
+async function allowSubmission(ip: string) {
+  const { UPSTASH_REDIS_REST_URL, UPSTASH_REDIS_REST_TOKEN } = process.env;
+  if (UPSTASH_REDIS_REST_URL || UPSTASH_REDIS_REST_TOKEN) {
+    if (!UPSTASH_REDIS_REST_URL || !UPSTASH_REDIS_REST_TOKEN)
+      throw new Error("Incomplete Redis configuration");
     limiter ??= new Ratelimit({
       redis: Redis.fromEnv(),
       limiter: Ratelimit.slidingWindow(5, "10 m"),
       prefix: "solar",
     });
-    const ip =
-      req.headers.get("x-vercel-forwarded-for") ??
-      req.headers.get("x-forwarded-for")?.split(",")[0] ??
-      "local";
-    if (!(await limiter.limit(ip)).success) return fail(429);
-    const data = result.data;
-    const response = await fetch("https://api.resend.com/emails", {
-      method: "POST",
-      signal: AbortSignal.timeout(10000),
-      headers: {
-        Authorization: "Bearer " + RESEND_API_KEY,
-        "Content-Type": "application/json",
-        "Idempotency-Key":
-          "solar-" +
-          Buffer.from(
-            await crypto.subtle.digest(
-              "SHA-256",
-              new TextEncoder().encode(JSON.stringify(data)),
-            ),
-          ).toString("hex"),
-      },
-      body: JSON.stringify({
-        from: ENQUIRY_FROM,
-        to: [ENQUIRY_TO || salesEmail],
-        subject: data.property + " solar enquiry",
-        text: Object.entries(data)
-          .filter(([, v]) => v)
-          .map(([k, v]) => k + ": " + v)
-          .join("\n"),
-      }),
-    });
-    if (!response.ok || !(await response.json()).id) return fail(502);
-    return Response.json({ ok: true });
-  } catch {
-    return fail(502);
+    return (await limiter.limit(ip)).success;
   }
+  const now = Date.now();
+  const cutoff = now - 600000;
+  // Map order tracks the last accepted attempt for each address.
+  for (const [key, times] of attempts) {
+    if (times[times.length - 1] > cutoff) break;
+    attempts.delete(key);
+  }
+  const recent = (attempts.get(ip) ?? []).filter((time) => time > cutoff);
+  if (recent.length >= 5 || (!recent.length && attempts.size >= 10000))
+    return false;
+  attempts.delete(ip);
+  attempts.set(ip, [...recent, now]);
+  return true;
 }
