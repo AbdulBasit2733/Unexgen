@@ -1,0 +1,10 @@
+packages:
+  - "."
+
+overrides:
+  intl-messageformat: "12.2.1"
+  ws: "8.23.2"
+
+# Next.js image optimization uses this optional native dependency.
+allowBuilds:
+  "sharp@0.34.5": true

@@ -1,4 +1,5 @@
 const config = {
+  ...(process.env.HOSTINGER_BUILD === "1" && { output: "standalone" }),
   async redirects() {
     return [
       {

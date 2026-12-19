@@ -1,0 +1,16 @@
+**
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.mjs
+!proxy.ts
+!tsconfig.json
+!next-env.d.ts
+!postcss.config.mjs
+!app/
+!components/
+!lib/
+!public/
+!deploy/
+**/.env*
+**/node_modules

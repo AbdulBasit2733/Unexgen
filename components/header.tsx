@@ -42,7 +42,7 @@ export function Header() {
   }, [path]);
   const solution = path.startsWith("/solutions/");
   const about = path === "/about";
-  const contact = solution ? "#contact" : "/#contact";
+  const contact = solution || path === "/contact" ? "#contact" : "/#contact";
   const links = [
     "Solutions",
     "Projects",

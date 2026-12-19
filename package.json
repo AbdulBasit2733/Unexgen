@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:hostinger": "docker buildx build --platform linux/amd64 --file deploy/hostinger.Dockerfile --output type=local,dest=out .",
     "start": "next start",
     "lint": "eslint ."
   },
@@ -48,11 +49,5 @@
     "prettier": "3.10.2",
     "tailwindcss": "^4.2.0",
     "typescript": "5.7.3"
-  },
-  "pnpm": {
-    "overrides": {
-      "intl-messageformat": "12.2.1",
-      "ws": "8.23.2"
-    }
   }
 }

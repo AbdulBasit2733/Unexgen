@@ -13,6 +13,7 @@ import {
 import { solutions, solutionPath } from "@/lib/solar";
 import { Header, Brand } from "@/components/header";
 import { PageMotion } from "@/components/page-motion";
+import { WebMCP } from "@/components/web-mcp";
 import "@fontsource-variable/manrope/index.css";
 import "./globals.css";
 const title = "Unexgen | Rooftop Solar Installation & Solar EPC Services";
@@ -97,6 +98,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         </a>
         <Header />
         <PageMotion />
+        <WebMCP />
         {children}
         <footer>
           <svg aria-hidden="true" viewBox="0 0 400 200">
@@ -136,7 +138,10 @@ export default function Layout({ children }: { children: React.ReactNode }) {
                 ].map((t) => (
                   <a
                     key={t}
-                    href={t === "About" ? "/about" : "/#" + t.toLowerCase()}
+                    href={
+                      (t === "About" || t === "Contact" ? "/" : "/#") +
+                      t.toLowerCase()
+                    }
                   >
                     {t}
                   </a>
